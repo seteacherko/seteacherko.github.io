@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圓滾一圈有多長？｜圓周長與扇形周長</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* 淺色／深色：不用 light-dark()，舊平板不支援 */
+:root{--ld1:#9cc7bd;--ld2:#7fb0a5;--ld3:#fffdf5;--ld4:#d9e8f5;--ld5:#2b2118;--ld6:#6d5a45;--ld7:#1f6fb8;--ld8:#e2f1fc;--ld9:#21985a;--ld10:#dcf6e7;--ld11:#d2453b;--ld12:#fde3e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ld1:#13211e;--ld2:#0e1917;--ld3:#33281f;--ld4:#40362c;--ld5:#f6ecdc;--ld6:#c9b79f;--ld7:#7cc0f5;--ld8:#1f3346;--ld9:#5fd391;--ld10:#173a28;--ld11:#ff8a80;--ld12:#46201d}}
+:root[data-theme=dark]{--ld1:#13211e;--ld2:#0e1917;--ld3:#33281f;--ld4:#40362c;--ld5:#f6ecdc;--ld6:#c9b79f;--ld7:#7cc0f5;--ld8:#1f3346;--ld9:#5fd391;--ld10:#173a28;--ld11:#ff8a80;--ld12:#46201d}
+/* 版型沿用 scale-magic（放大圖、縮圖與比例尺）；左邊動畫、右邊題目，答對才往下 */
+:root{color-scheme:light dark;
+  --bg:var(--ld1);--bg2:var(--ld2);
+  --paper:var(--ld3);--grid:var(--ld4);
+  --ink:var(--ld5);--soft:var(--ld6);
+  --blue:var(--ld7);--blueBg:var(--ld8);
+  --yel:#ffd93b;--ok:var(--ld9);--okBg:var(--ld10);
+  --no:var(--ld11);--noBg:var(--ld12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:18px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;
+  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 80% 90%,rgba(0,0,0,.12),transparent 45%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.app{max-width:1400px;margin:0 auto;padding:12px clamp(10px,2vw,24px) 16px;min-height:100%;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:900;margin:0;flex:1 1 220px;line-height:1.2}
+.bar{flex:2 1 200px;height:18px;border-radius:99px;background:var(--bg2);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);overflow:hidden;position:relative}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:repeating-linear-gradient(45deg,var(--blue) 0 12px,#3d8fd6 12px 24px);border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.pill{min-height:44px;border-radius:99px;border:0;background:var(--paper);display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:700;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.pill svg{width:22px;height:22px}
+.pill[aria-pressed=false]{opacity:.45}
+.stars{font-weight:900;font-size:20px}
+.stars.bump{animation:bump .5s}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:center}
+.photo{position:relative;background:#fff;padding:10px;border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.3);transform:rotate(-.5deg)}
+.photo::before,.photo::after{content:"";position:absolute;width:100px;height:28px;background:rgba(170,215,240,.75);top:-12px;z-index:2}
+.photo::before{left:-16px;transform:rotate(-28deg)}.photo::after{right:-16px;transform:rotate(26deg)}
+.figt{margin:0 0 6px;font-weight:900;font-size:clamp(18px,1.8vw,22px);text-align:center;color:#2b2118}
+.frame{aspect-ratio:16/9;background:#fffdf5;border-radius:3px;overflow:hidden}
+.frame svg{width:100%;height:100%;display:block}
+.replay{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.replay button{border:0;background:var(--blueBg);color:var(--blue);font-weight:700;font-size:16px;border-radius:99px;padding:0 16px;min-height:44px}
+.enter{animation:in0 .7s cubic-bezier(.2,1.2,.4,1) both}
+.card{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;border-radius:14px;padding:clamp(16px,2vw,24px);box-shadow:0 10px 0 var(--bg2),0 14px 30px rgba(0,0,0,.25);position:relative}
+.card.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.tag{display:inline-block;background:var(--yel);color:#3b2b00;font-weight:900;font-size:15px;padding:3px 12px;border-radius:6px;transform:rotate(-2deg);margin-bottom:8px}
+.key{background:var(--blueBg);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:700;font-size:clamp(17px,1.7vw,20px);line-height:1.5;border-left:6px solid var(--blue)}
+.key em{font-style:normal;font-weight:900;color:var(--blue);margin-right:6px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>*:first-child{flex:1}
+.q{font-size:clamp(20px,2vw,25px);font-weight:900;line-height:1.45;margin:0 0 14px}
+.q b,.key b{color:var(--blue)}
+.say{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--blueBg);color:var(--blue);display:grid;place-items:center}
+.say svg{width:22px;height:22px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.08;margin:0 3px}
+.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border-radius:12px;border:3px solid var(--ink);background:var(--paper);font-size:clamp(19px,1.9vw,23px);font-weight:700;text-align:left;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+.fresh .opt{animation:slide .45s cubic-bezier(.2,1.3,.4,1) both}
+.opt>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blueBg);color:var(--blue);display:grid;place-items:center;font-size:18px}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt.ok{background:var(--okBg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok);animation:yes .5s}
+.opt.ok>b{background:var(--ok);color:#fff}
+.opt.no{background:var(--noBg);border-color:var(--no);box-shadow:none;opacity:.6}
+.opt.no span{text-decoration:line-through}
+.opt.no.just{animation:shake .45s}
+.opt.no>b{background:var(--no);color:#fff}
+.opt.cue{border-color:#d4a800;box-shadow:0 4px 0 #d4a800,0 0 0 5px rgba(255,217,59,.55);animation:pulse 1.2s ease-in-out infinite}
+.opt:disabled{cursor:default}
+.hint,.praise{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:18px;font-weight:700;line-height:1.45;animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+.hint{background:#fff6cc;color:#5a4200;border:2px dashed #d4a800}
+.praise{background:var(--okBg);color:var(--ok);border:2px solid var(--ok)}
+.stamp{position:absolute;right:14px;top:-22px;width:80px;height:80px;border-radius:50%;border:5px solid var(--no);color:var(--no);display:grid;place-items:center;font-weight:900;font-size:20px;transform:rotate(-14deg);background:var(--paper);animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both;line-height:1.1;text-align:center}
+nav{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;min-height:58px;border-radius:14px;border:0;font-weight:900;font-size:21px;padding:8px 16px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.btn:active{transform:translateY(3px)}
+.back{flex:0 0 auto;background:var(--bg2);color:var(--ink)}
+.next{background:var(--blue);color:#fff}
+.next.go{animation:pulse 1.1s ease-in-out infinite}
+.next:disabled{background:#9a8b78;color:#eee;cursor:not-allowed;box-shadow:none;opacity:.7;animation:none}
+.lock{font-size:15px;color:var(--soft);text-align:center;margin:8px 0 0;font-weight:700}
+/* menu */
+main.m{grid-template-columns:minmax(0,1fr)}
+.menu{max-width:1100px;margin:0 auto;width:100%;display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding:8px 0}
+.menu h2{grid-column:1/-1;margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;line-height:1.15;text-align:center}
+.menu p.sub{grid-column:1/-1;margin:-8px 0 4px;text-align:center;font-weight:700;color:var(--ink);opacity:.8}
+.lesson{border:0;text-align:left;background:var(--paper);border-radius:16px;padding:14px 14px 18px;box-shadow:0 8px 0 var(--bg2),0 12px 24px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.lesson:hover{transform:translateY(-4px) rotate(-.5deg)}
+.menu.two{max-width:860px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson svg{width:100%;aspect-ratio:16/9;background:#fffdf5;border-radius:8px;border:2px solid #e6dccb}
+.lesson .no{font-size:15px;font-weight:900;background:var(--yel);color:#3b2b00;align-self:flex-start;padding:2px 12px;border-radius:6px}
+.lesson .nm{font-size:clamp(21px,2.2vw,28px);font-weight:900;line-height:1.2}
+.lesson .ds{font-size:16px;font-weight:700;color:var(--soft);line-height:1.45}
+.lesson .res{font-size:16px;font-weight:900;color:var(--ok)}
+.big{font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.3;margin:0 0 10px}
+.endstars{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.endstars svg{width:44px;height:44px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+canvas#fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* svg */
+.gl{stroke:#cddff0;stroke-width:1}
+.sh{stroke:#2b2118;stroke-width:3.5;fill:rgba(31,111,184,.08);stroke-linejoin:round}
+.sh.b{stroke:#1f6fb8;fill:rgba(31,111,184,.15)}
+.sh.o{stroke:#c2410c;fill:rgba(232,121,46,.18)}
+.ol{fill:none;stroke:#1f6fb8;stroke-width:3.5;stroke-dasharray:9 7}
+.tile{fill:#e8792e;stroke:#8a3f0c;stroke-width:2.5}
+.tile.l{fill:#f6c08f}
+.edge{stroke:#1f6fb8;stroke-width:7;stroke-linecap:round;fill:none}
+.hl{stroke:#d2453b;stroke-width:8;stroke-linecap:round;fill:none}
+.hlf{fill:rgba(255,217,59,.45);stroke:#d4a800;stroke-width:3}
+.arc{fill:none;stroke:#d2453b;stroke-width:4}
+.ra{fill:none;stroke:#2b2118;stroke-width:2}
+.dot{fill:#d2453b}
+.ring{fill:none;stroke:#d2453b;stroke-width:3;animation:ring 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.num{font:700 14px "Noto Sans TC",sans-serif;fill:#6d5a45;text-anchor:middle}
+.cn{font:900 16px "Noto Sans TC",sans-serif;fill:#8a3f0c;text-anchor:middle}
+.lab{font:900 21px "Noto Sans TC",sans-serif;fill:#2b2118;text-anchor:middle;paint-order:stroke;stroke:#fffdf5;stroke-width:6px;stroke-linejoin:round}
+.bn .lab{stroke:none}.th{display:block;line-height:0}.lab.s{font-size:17px}.lab.xl{font-size:46px}.lab.bl{fill:#1f6fb8}.lab.rd{fill:#c0392b}.lab.st{text-anchor:start}.lab.gr{fill:#9a8b78}
+.ban rect{fill:#ffd93b;stroke:#8a6a00;stroke-width:2}.ban text{font:900 21px "Noto Sans TC",sans-serif;fill:#3b2b00;text-anchor:middle}
+.tn{fill:#fff;font:900 20px "Noto Sans TC",sans-serif;text-anchor:middle}
+.tc{fill:#8a3f0c}
+.arr{stroke:#2b2118;stroke-width:3.5;fill:none;stroke-linecap:round}.arrh{fill:#2b2118}
+.pa{fill:none;stroke:#d2453b;stroke-width:3;stroke-dasharray:7 6}
+.fade{opacity:.3}
+.n-pop{animation:sgrow .55s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+.n-fade{animation:fade .6s both}
+.n-draw{stroke-dasharray:1;animation:draw .9s ease-out both}
+@keyframes in0{from{opacity:0;transform:translateY(24px) rotate(2deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes yes{40%{transform:scale(1.05)}}
+@keyframes bump{40%{transform:scale(1.3)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(2.4)}}
+@keyframes pulse{50%{transform:scale(1.03)}}
+@keyframes sgrow{from{opacity:0;transform:scale(.2)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+@media (max-width:860px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);align-items:start}.menu,.menu.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){header h1{font-size:17px}.pill span{display:none}.stamp{width:64px;height:64px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="pill" id="home" aria-label="回選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>選單</span></button>
+    <h1 id="ttl">圓滾一圈有多長？</h1>
+    <div class="bar" aria-label="進度"><i id="prog" style="width:0"></i></div>
+    <div class="pill stars" aria-label="星星"><svg viewBox="0 0 24 24"><path fill="#f5b800" stroke="#a87400" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span id="starN">0</span></div>
+    <button class="pill" id="readT" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>自動朗讀</span></button>
+    <button class="pill" id="sfxT" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><span>音效</span></button>
+  </header>
+  <main id="main"></main>
+</div>
+<canvas id="fx"></canvas>
+<script>
+/* 啟動失敗時顯示原因，不要只留空白畫面（這段用舊語法寫，舊平板也能執行） */
+window.__boot=0;
+window.__bootErr=function(m){if(window.__boot||document.getElementById('bootErr'))return;var d=document.createElement('div');d.id='bootErr';d.style.cssText='position:fixed;left:5%;right:5%;top:12%;z-index:9999;padding:22px;border:3px solid #A84E00;border-radius:18px;background:#FFEFD9;color:#5a2a00;font-size:18px;line-height:1.7';d.innerHTML='<b style="font-size:22px">教材沒有順利打開</b><br>請重新整理一次。如果還是一樣，請把這個畫面截圖給老師。<br><small style="word-break:break-all"></small>';d.getElementsByTagName('small')[0].appendChild(document.createTextNode(m+' ／ '+navigator.userAgent));document.body.appendChild(d);};
+window.addEventListener('error',function(e){if(e.message)window.__bootErr(e.message+(e.lineno?' (line '+e.lineno+')':''));});
+window.addEventListener('load',function(){setTimeout(function(){window.__bootErr('畫面沒有內容');},2500);});
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fr=(n,d)=>`<span class="fr" data-s="${d}分之${n}"><i>${n}</i><i>${d}</i></span>`;
+
+/* ---------- SVG 小工具（畫布 640 × 360；紅＝圓周／弧，綠＝直徑，藍＝半徑） ---------- */
+const RD='#d2453b',GN='#1c8a55',BU='#1f6fb8',IK='#2b2118',OG='#f6c08f';
+const n2=v=>+(+v).toFixed(2);
+const pt=(cx,cy,r,a)=>{const t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]};
+const arcD=(cx,cy,r,a,b)=>{if(b-a>=360)b=a+359.99;const p=pt(cx,cy,r,a),q=pt(cx,cy,r,b);return `M${n2(p[0])} ${n2(p[1])}A${n2(r)} ${n2(r)} 0 ${b-a>180?1:0} 1 ${n2(q[0])} ${n2(q[1])}`};
+const secD=(cx,cy,r,a,b)=>`${arcD(cx,cy,r,a,b)}L${n2(cx)} ${n2(cy)}Z`;
+const id_=i=>i?` data-i="${i}"`:'';
+const PA=(d,i,fill,stroke,w,st)=>`<path${id_(i)} d="${d}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${w||0}" stroke-linecap="round" stroke-linejoin="round" ${st||''}/>`;
+const LN=(x1,y1,x2,y2,i,c,w,st)=>PA(`M${n2(x1)} ${n2(y1)}L${n2(x2)} ${n2(y2)}`,i,'none',c,w||6,st);
+const CI=(cx,cy,r,i,fill,stroke,w,st)=>`<circle${id_(i)} cx="${n2(cx)}" cy="${n2(cy)}" r="${n2(r)}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${w||0}" ${st||''}/>`;
+const RC=(x,y,w,h,i,fill,stroke,sw,st)=>`<rect${id_(i)} x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${sw||0}" ${st||''}/>`;
+const T=(x,y,t,c,i,sz,anchor)=>`<text class="lab"${id_(i)} x="${n2(x)}" y="${n2(y)}" style="fill:${c||IK};font-size:${sz||21}px;text-anchor:${anchor||'middle'}">${t}</text>`;
+const G=(i,inner,st)=>`<g${id_(i)} ${st||''}>${inner}</g>`;
+const DASH='stroke-dasharray="8 7"';
+const DR='pathLength="1" stroke-dasharray="1 2"';
+/* 直式分數的算式：'20×3.14×{1/2}＝31.4' */
+let mctx;
+const tw=(s,z)=>{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=`900 ${z}px "Noto Sans TC","PingFang TC",sans-serif`;return mctx.measureText(s).width};
+function EQ(cx,y,s,i,c,z){z=z||24;c=c||IK;const parts=s.split(/(\{\d+\/\d+\})/).filter(Boolean).map(p=>{const m=p.match(/^\{(\d+)\/(\d+)\}$/);return m?{n:m[1],d:m[2],w:Math.max(tw(m[1],z*.8),tw(m[2],z*.8))+8}:{t:p,w:tw(p,z)}});
+  let x=cx-parts.reduce((a,p)=>a+p.w,0)/2;
+  return G(i,parts.map(p=>{const x0=x;x+=p.w;return p.t?T(x0,y,p.t,c,'',z,'start'):T(x0+p.w/2,y-z*.48,p.n,c,'',z*.8)+T(x0+p.w/2,y+z*.5,p.d,c,'',z*.8)+LN(x0+3,y-z*.32,x0+p.w-3,y-z*.32,'',c,2.6)}).join(''))}
+const BAN=(cx,y,s,i,z)=>{z=z||22;const w=tw(s.replace(/\{(\d+)\/\d+\}/g,'$1'),z)+36;return G(i,RC(cx-w/2,y-z*1.35,w,z*2.1,'','#ffd93b','#8a6a00',2,'rx="10"')+EQ(cx,y,s,'','#3b2b00',z),'class="bn"')};
+const dot=(x,y,i,c)=>CI(x,y,6,i,c||IK);
+const em=(x,y,e,z,i)=>`<text${id_(i)} x="${n2(x)}" y="${n2(y)}" font-size="${z||34}" text-anchor="middle">${e}</text>`;
+const tr=(x,y,r)=>`translate(${n2(x)} ${n2(y)})${r?` rotate(${n2(r)})`:''}`;
+
+/* 滾圓：地面 y、半徑 r、起點 x0 */
+const TAU=Math.PI*2;
+const wheel=(i,r,fill,spokes)=>G(i,CI(0,0,r,'',fill||'#ffe7c2',RD,5)+(spokes?Array.from({length:spokes},(_,k)=>{const p=pt(0,0,r-3,k*360/spokes);return LN(0,0,p[0],p[1],'','#a08a70',2)}).join(''):'')+LN(0,0,0,r,'',IK,2.5,'stroke-dasharray="5 5"')+dot(0,0)+CI(0,r,8,'',RD,'#fff',2));
+const rollF=(A,w,l,x0,y,r)=>t=>{const x=x0+t*TAU*r;A.$(w).setAttribute('transform',tr(x,y-r,t*360));A.$(l).setAttribute('d',`M${x0} ${y}L${n2(x+.01)} ${y}`)};
+/* 直徑三段＋多一點 */
+const bars=(i,x0,y,d,c)=>[0,1,2].map(k=>G(i+k,RC(x0+k*d,y,d,24,'',['#7cc79c','#a5dab9','#7cc79c'][k],GN,2)+T(x0+k*d+d/2,y+18,'直徑','#0e4f30','',d>90?16:14))).join('')+G(i+'x',RC(x0+3*d,y,c-3*d,24,'','#f3a59f',RD,2));
+const dropBars=(A,m,i)=>{[0,1,2,'x'].forEach(k=>A[m](320,t=>{const e=A.$(i+k);e.setAttribute('opacity',Math.min(1,t*2));e.setAttribute('transform',tr(0,(1-t)*-30))}))};
+
+/* ---------- 課程內容：依課本第 6 單元的題目與數字 ---------- */
+const UNIT={title:'圓滾一圈有多長？',head:'第 6 單元　圓周長與扇形周長'};
+const ck=(cx,cy,r)=>Array.from({length:12},(_,k)=>{const a=pt(cx,cy,r-6,k*30),b=pt(cx,cy,r-18,k*30);return LN(a[0],a[1],b[0],b[1],'',IK,k%3?2:5)}).join('');
+const cake=(cx,cy,r,a,b)=>PA(secD(cx,cy,r,a,b),'','#f7d58b','#b9782a',3)+Array.from({length:Math.round((b-a)/12)},(_,k)=>{const p=pt(cx,cy,r*(.28+((k*37)%60)/100),a+7+k*12);return LN(p[0]-5,p[1]-2,p[0]+5,p[1]+3,'','#5d9a4b',4)}).join('');
+/* 複合圖形的弧：四個四分之一圓搬家 */
+const astro=(cx,cy,h,i,shape)=>{ /* shape 1 圓 2 星形 3 風車形 */
+  const M=[[cx,cy-h],[cx+h,cy],[cx,cy+h],[cx-h,cy]];const q=(k,cv)=>{const p=M[(k+1)%4];return `A${h} ${h} 0 0 ${cv?1:0} ${p[0]} ${p[1]}`};
+  const cv=shape===1?[1,1,1,1]:shape===2?[0,0,0,0]:[0,1,0,1];
+  return RC(cx-h,cy-h,2*h,2*h,'','none','#8b7a66',2,DASH)+PA(`M${M[0][0]} ${M[0][1]}`+[0,1,2,3].map(k=>q(k,cv[k])).join('')+'Z','',['#cfe8f7','#fbd2a8','#cdeac9'][shape-1],IK,2)};
+
+const LESSONS=[
+{no:'6-1',name:'認識圓周率',desc:'圓的各部分、圓周長、圓周率',thumb:[2,0],pages:[
+ {title:'圓裡面有什麼？',key:'通過圓心、兩端都在圓周上的線是<b>直徑</b>。直徑 = 半徑 × 2',
+  fig:k=>{const c=320,y=180,r=135;let s=CI(c,y,r,'','#fffdf5','#8b7a66',2);
+   if(k.qi===2)s+=ck(c,y,r);
+   s+=PA(arcD(c,y,r,-90,270),'cir','none',RD,6,DR);
+   if(k.qi===0)s+=LN(c-r,y,c+r,y,'dia',GN,7,DR)+G('lb',T(c+118,58,'圓周',RD)+T(c,y+34,'圓心'))+T(c,y-14,'？',GN,'qm',34)+T(c,y-14,'直徑',GN,'ans',26);
+   if(k.qi===1)s+=LN(c,y,c+r,y,'',BU,7)+T(c+r/2,y-14,'半徑',BU)+G('r2',LN(c,y,c+r,y,'',BU,7)+'')+G('ans',T(c-r/2,y-14,'半徑',BU)+T(c,y+40,'2 條半徑 = 1 條直徑',GN));
+   if(k.qi===2)s+=LN(c-r,y,c+r,y,'dia',GN,7)+T(c,y-14,'直徑約 150 公分',GN,'lb')+G('ans',LN(c,y,c+r,y,'',BU,9)+T(c+r/2,y+34,'半徑 75',BU));
+   return s+dot(c,y)},
+  run:(k,A)=>{A.on(1100,A.draw('cir'));if(k.qi===0){A.on(700,A.draw('dia'));A.on(300,A.show('lb'));A.ok(1,t=>A.$('qm').setAttribute('opacity',1-t));A.ok(400,A.show('ans'))}
+   if(k.qi===1){A.ok(1100,t=>A.$('r2').setAttribute('transform',`rotate(${n2(-180*t)} 320 180)`));A.ok(300,A.show('ans'))}
+   if(k.qi===2)A.ok(400,A.show('ans'))},
+  qs:[{q:'綠色的線通過圓心，兩端都在圓周上。它叫做？',o:['半徑','直徑','圓周'],a:1,hint:'從圓心到圓周是半徑；穿過圓心，把圓分成兩半的是……',ok:'對！它是直徑。'},
+   {q:'直徑是半徑的幾倍？',o:['1 倍','2 倍','3 倍'],a:1,hint:'一條半徑只到圓心，還要再一條才能到另一邊。',ok:'對！直徑 = 半徑 × 2。'},
+   {q:'齊默鐘塔的中心鐘，直徑約 150 公分。半徑約是幾公分？',o:['75 公分','150 公分','300 公分'],a:0,hint:'半徑是直徑的一半：150 ÷ 2 = ？',ok:'對！150 ÷ 2 = 75，半徑約 75 公分。'}]},
+
+ {title:'圓滾一圈',key:'圓滾一圈的長度，就是圓周的長度，叫做<b>圓周長</b>。',
+  fig:k=>{if(k.qi===0){const x0=78,y=235;let s=RC(x0-22,y+6,554,56,'','#ffe9a8','#b98b1d',2,'rx="4"');
+     for(let i=0;i<=17;i++)s+=LN(x0+i*30,y+6,x0+i*30,y+20,'',IK,2)+T(x0+i*30,y+42,i,'#5a4200','',15);
+     return s+PA('','l','none',RD,8)+wheel('w',75)+T(320,330,'紅線 = 圓周長',RD,'ans')}
+   let s='';[[28,130,'小圓','#cfe8f7'],[52,290,'大圓','#ffe7c2']].forEach((w,i)=>{s+=LN(30,w[1]+5,610,w[1]+5,'',IK,3)+PA('','l'+i,'none',RD,8)+wheel('w'+i,w[0],w[3])+T(80,w[1]+34,w[2])});
+   return s+G('ans',T(400,164,'小圓滾得近','#6d5a45')+T(480,324,'大圓滾得遠',RD))},
+  run:(k,A)=>{if(k.qi===0){A.on(3600,rollF(A,'w','l',78,235,75));A.ok(400,A.show('ans'))}
+   else{[[28,130],[52,290]].forEach((w,i)=>rollF(A,'w'+i,'l'+i,80,w[1],w[0])(0));A.ok(2800,t=>[[28,130],[52,290]].forEach((w,i)=>rollF(A,'w'+i,'l'+i,80,w[1],w[0])(t)));A.ok(400,A.show('ans'))}},
+  qs:[{q:'紅點從 0 開始，滾一圈又碰到直尺。紅線的長度是圓的什麼？',o:['半徑','直徑','圓周長'],a:2,hint:'滾一圈，就像把圓的「邊」拉直來量。',ok:'對！圓滾一圈的長度就是圓周長。'},
+   {q:'小圓和大圓各滾一圈，哪一個滾得比較遠？',o:['小圓','大圓','一樣遠'],a:1,hint:'越大的圓，圓周越長，滾一圈就越……',ok:'對！越大的圓，滾一圈的距離越遠。'}]},
+
+ {title:'圓周長是直徑的幾倍？',key:'把<b>直徑</b>一段一段排在<b>圓周長</b>下面，比比看。',
+  fig:k=>{const r=k.qi?72:55,x0=84,y=k.qi?210:190,d=2*r,c=TAU*r;
+   return LN(30,y+5,625,y+5,'',IK,2)+PA('','l','none',RD,8)+wheel('w',r,k.qi?'#cfe8f7':'')+bars('b',x0,y+22,d,c)+G('ans',BAN(320,y+88,'圓周長大約是直徑的 3 倍多一點',''))},
+  run:(k,A)=>{const r=k.qi?72:55,y=k.qi?210:190,f=rollF(A,'w','l',84,y,r);
+   if(k.qi===0){A.on(2600,f);dropBars(A,'hint','b')}else{f(0);A.ok(2600,f);dropBars(A,'ok','b')}A.ok(400,A.show('ans'))},
+  qs:[{q:'紅線是圓周長。圓周長大約是直徑的幾倍？',o:['2 倍','3 倍多一點','5 倍'],a:1,hint:'看圖上綠色的直徑，排了 3 段，還多出一點點。',ok:'對！排了 3 段直徑，還多一點點。'},
+   {q:'換一個更大的圓，圓周長還是直徑的 3 倍多一點嗎？',o:['是，都是 3 倍多一點','不是，會變成 4 倍','不是，會變成 2 倍'],a:0,hint:'圓變大，圓周長變長，直徑也一起變長。',ok:'對！不管圓的大小，都是 3 倍多一點。'}]},
+
+ {title:'神奇的 3.14',key:'每一個圓的圓周長大約都是直徑的 <b>3.14 倍</b>，這個數叫做<b>圓周率</b>。',
+  fig:k=>{const X=[95,240,385,540],R=[[8,'25.1'],[9,'28.3'],[10,'31.4']];let s=RC(30,28,580,44,'','#e2f1fc','#8b7a66',2);
+   ['圓','直徑','圓周長','圓周長 ÷ 直徑'].forEach((h,i)=>s+=T(X[i],57,h,'','',19));
+   R.forEach((r,i)=>{const y=72+i*62;s+=RC(30,y,580,62,'','#fffdf5','#8b7a66',2)+CI(X[0],y+31,r[0]*2.6,'','#ffe7c2',RD,3)+T(X[1],y+39,r[0]+' 公分',GN)+T(X[2],y+39,'約 '+r[1]+' 公分',RD)+T(X[3],y+39,k.qi?'約 3.14':'？',BU,'q'+i,24)+(k.qi?'':T(X[3],y+39,'約 3.14',BU,'a'+i,24))});
+   return s+BAN(320,318,['都是 3.14 左右！','圓周長 ÷ 直徑 ＝ 圓周率','圓周長 ＝ 直徑 × 圓周率（3.14）'][k.qi],'ans')},
+  run:(k,A)=>{if(k.qi===0)[0,1,2].forEach(i=>A.ok(450,t=>{A.$('q'+i).setAttribute('opacity',t?0:1);A.$('a'+i).setAttribute('opacity',t)}));A.ok(400,A.show('ans'))},
+  qs:[{q:'25.1 ÷ 8、28.3 ÷ 9、31.4 ÷ 10，算出來大約都是多少？',o:['3.14','4.13','31.4'],a:0,hint:'最好算的是 31.4 ÷ 10，小數點往左移一位。',ok:'對！三個圓都大約是 3.14。'},
+   {q:'圓周長和直徑的比值，叫做什麼？',o:['圓心角','圓周率','半徑'],a:1,hint:'它的名字裡有「圓周」兩個字，後面是「比率」的率。',ok:'對！叫做圓周率，通常用 3.14 來表示。'},
+   {q:'知道直徑，要怎麼算圓周長？',o:['直徑 ＋ 3.14','直徑 ÷ 3.14','直徑 × 3.14'],a:2,hint:'圓周長是直徑的 3.14「倍」，倍要用什麼算？',ok:'答對！圓周長 = 直徑 × 3.14。'}]}
+]},
+
+{no:'6-2',name:'圓周長',desc:'用直徑、半徑算圓周長；用圓周長找直徑',thumb:[1,1],pages:[
+ {title:'垃圾桶蓋子',key:'知道直徑：圓周長 = <b>直徑 × 3.14</b>',
+  fig:k=>CI(190,180,130,'','#cfd9df','#7c8a94',3)+CI(190,180,96,'','#dfe7eb','#a9b5bd',2)+PA(arcD(190,180,130,-90,270),'cir','none',RD,8,DR)+LN(60,180,320,180,'dia',GN,7,DR)+dot(190,180)+T(190,165,'直徑 40 公分',GN,'lb',23)+EQ(480,170,'40×3.14'+(k.qi?'＝？':''),'e1',IK,28)+(k.qi?BAN(480,250,'約 125.6 公分','ans',24):''),
+  run:(k,A)=>{A.on(700,A.draw('dia'));A.on(300,A.show('lb'));if(k.qi===0){A.ok(1300,A.draw('cir'));A.ok(400,A.show('e1'))}else{A.on(1100,A.draw('cir'));A.ok(400,A.show('ans'))}},
+  qs:[{q:'垃圾桶蓋子的直徑是 40 公分。圓周長的算式是哪一個？',o:['40 ＋ 3.14','40 × 3.14','40 ÷ 3.14'],a:1,hint:'圓周長是直徑的 3.14 倍。',ok:'對！40 × 3.14。'},
+   {q:'40 × 3.14 = ？ 蓋子的圓周長大約是幾公分？',o:['12.56 公分','125.6 公分','1256 公分'],a:1,hint:'直徑 40 的 3 倍是 120，答案要比 120 多一點。',ok:'對！大約 125.6 公分。'}]},
+
+ {title:'倫敦眼摩天輪',key:'知道半徑：先 × 2 變成直徑，再 × 3.14。圓周長 = <b>半徑 × 2 × 3.14</b>',
+  fig:k=>{const c=185,y=165,r=130;let w=CI(0,0,r,'','none','#7fa8c9',5);for(let i=0;i<12;i++){const p=pt(0,0,r,i*30);w+=LN(0,0,p[0],p[1],'','#b9cfe0',2)+CI(p[0],p[1],10,'',['#ff9f1c','#7cc0f5','#e3584b'][i%3],'#fff',2)}
+   return LN(c,y,c-70,340,'','#8b9aa8',7)+LN(c,y,c+70,340,'','#8b9aa8',7)+LN(60,342,310,342,'','#6d8a5a',6)+G('wh',w)+LN(c,y,c+r,y,'',BU,7)+T(c+68,y-14,'半徑 60 公尺',BU,'',19)+G('d2',LN(c,y,c-r,y,'',BU,7))+dot(c,y)+EQ(480,120,'60×2＝120','e1',GN,26)+T(480,152,'直徑 120 公尺',GN,'e1b',19)+(k.qi?EQ(480,215,'60×2×3.14','e2',IK,26)+BAN(480,280,'約 376.8 公尺','ans',24):'')},
+  run:(k,A)=>{const f=t=>A.$('wh').setAttribute('transform',tr(185,165,t*120));A.on(2600,f);
+   if(k.qi===0){A.ok(500,A.show('d2'));A.ok(300,A.show('e1'));A.ok(200,A.show('e1b'))}else{A.ok(300,A.show('e2'));A.ok(400,A.show('ans'))}},
+  qs:[{q:'倫敦眼的半徑約 60 公尺，直徑約是幾公尺？',o:['30 公尺','60 公尺','120 公尺'],a:2,hint:'直徑 = 半徑 × 2，60 × 2 = ？',ok:'對！直徑約 120 公尺。'},
+   {q:'倫敦眼的圓周長，算式是哪一個？',o:['60 × 3.14','60 × 2 × 3.14','60 × 60 × 3.14'],a:1,hint:'要先把半徑變成直徑，再乘以 3.14。',ok:'對！60 × 2 × 3.14 = 376.8，約 376.8 公尺。'}]},
+
+ {title:'正方形裡最大的圓',key:'正方形裡最大的圓，<b>直徑和邊長一樣長</b>。',
+  fig:k=>{const x=70,y=40,s=250;return RC(x,y,s,s,'','#e8f3fb',BU,5)+T(x+s/2,y+s+34,'邊長 20 公分',BU)+CI(x+s/2,y+s/2,s/2,'c','#ffe7c2',RD,5)+G('d',LN(x,y+s/2,x+s,y+s/2,'',GN,6,DASH))+(k.qi?T(x+s/2,y+s/2-14,'直徑 20 公分',GN,'lb'):T(x+s/2,y+s/2-14,'直徑 = 邊長',GN,'ans'))+(k.qi?EQ(480,160,'20×3.14','e',IK,28)+BAN(480,230,'約 62.8 公分','ans',24):'')},
+  run:(k,A)=>{A.on(1500,t=>A.$('c').setAttribute('r',n2(20+105*t)));A.on(400,A.show('d'));if(k.qi===0){A.ok(1100,t=>A.$('d').setAttribute('transform',tr(0,125*Math.sin(Math.PI*t))));A.ok(300,A.show('ans'))}else{A.ok(300,A.show('e'));A.ok(400,A.show('ans'))}},
+  qs:[{q:'正方形的邊長是 20 公分。裡面最大的圓，直徑是幾公分？',o:['10 公分','20 公分','40 公分'],a:1,hint:'綠色虛線從左邊碰到右邊，和哪一條一樣長？',ok:'對！直徑和邊長一樣，都是 20 公分。'},
+   {q:'這個圓的圓周長，大約是幾公分？（20 × 3.14）',o:['62.8 公分','31.4 公分','80 公分'],a:0,hint:'20 的 3 倍是 60，答案要比 60 多一點。',ok:'對！20 × 3.14 = 62.8，約 62.8 公分。'}]},
+
+ {title:'腳踏車車輪',key:'車輪轉一圈走的長度 = 車輪的<b>圓周長</b>。',
+  fig:k=>{if(k.qi===0)return LN(20,235,620,235,'','#6d5a45',4)+PA('','l','none',RD,8)+wheel('w',62,'#eef3f6',12)+T(100,60,'半徑 25 公分',BU)+EQ(320,288,'25×2×3.14＝157','e',IK,26)+T(320,330,'車輪轉一圈約 157 公分',RD,'ans');
+   let s=LN(60,240,580,240,'','#6d5a45',6)+PA('M40 180l35-30 35 30v55h-70z','','#ffd9b0','#8a6a50',3)+T(75,275,'妮妮家')+PA('M530 160h80v75h-80z','','#cfe8f7','#5c7c94',3)+PA('M520 160l50-35 50 35z','','#e3584b','#8a2f26',3)+T(570,275,'學校')+LN(125,120,515,120,'',IK,2.5)+LN(125,110,125,130,'',IK,2.5)+LN(515,110,515,130,'',IK,2.5)+T(320,108,'800 公尺')+em(0,0,'🚲',52,'bk');
+   if(k.qi===1)s+=T(320,155,'= 80000 公分',RD,'ans',24);
+   if(k.qi===2){s+=T(320,155,'= 80000 公分',RD,'',24);for(let i=0;i<12;i++)s+=PA(`M${126+i*32} 262h19`,'t'+i,'none',RD,7);s+=T(320,295,'一段 = 轉一圈 157 公分',RD,'',18)+BAN(320,338,'大約轉 510 圈','ans')}
+   return s},
+  run:(k,A)=>{if(k.qi===0){A.on(2600,rollF(A,'w','l',90,231,62));A.ok(300,A.show('e'));A.ok(300,A.show('ans'))}
+   else{const f=t=>A.$('bk').setAttribute('transform',`translate(${n2(500-0-360*(1-t))} 232) scale(-1 1)`);A.on(2400,t=>{f(t);if(k.qi===2)for(let i=0;i<12;i++)A.$('t'+i).setAttribute('opacity',t*12>i?1:0)});A.ok(400,A.show('ans'))}},
+  qs:[{q:'車輪的半徑是 25 公分。車輪轉一圈，大約走幾公分？（25 × 2 × 3.14）',o:['78.5 公分','157 公分','314 公分'],a:1,hint:'先算直徑 25 × 2 = 50，再算 50 × 3.14。',ok:'對！轉一圈約 157 公分。'},
+   {q:'妮妮家到學校 800 公尺。車輪用「公分」算，800 公尺是幾公分？',o:['800 公分','8000 公分','80000 公分'],a:2,hint:'1 公尺 = 100 公分，800 × 100 = ？',ok:'對！800 公尺 = 80000 公分。'},
+   {q:'80000 ÷ 157 = 509.5……，用四捨五入法求到個位，車輪大約要轉幾圈？',o:['509 圈','510 圈','157 圈'],a:1,hint:'小數點後第一位是 5，要進一位。',ok:'對！大約要轉 510 圈。'}]},
+
+ {title:'直徑變 3 倍，圓周長呢？',key:'直徑變成幾倍，圓周長就<b>跟著變成幾倍</b>。',
+  fig:k=>{const a=30,b=90;let s=CI(110,180,a,'','#cfe8f7',RD,5)+LN(80,180,140,180,'',GN,5)+T(110,240,'甲　直徑 10','','',19)+CI(400,122,b,'','#ffe7c2',RD,5)+LN(310,122,490,122,'',GN,5)+T(400,240,'乙　直徑 30','','',19);
+   if(k.qi===0)s+=[0,1,2].map(i=>G('c'+i,CI(340+i*60,122,a,'','rgba(124,192,245,.55)',BU,3))).join('')+BAN(320,310,'30 ÷ 10 ＝ 3 倍','ans');
+   else s+=PA(`M38 268h${n2(TAU*b)}`,'L','none',RD,9)+[0,1,2].map(i=>PA(`M${n2(38+i*TAU*a+3)} 294h${n2(TAU*a-16)}`,'s'+i,'none',BU,9)).join('')+T(545,254,'乙的圓周長 94.2',RD,'',16)+T(100,320,'甲的圓周長 31.4',BU,'',16)+G('ans',BAN(400,332,'94.2 ÷ 31.4 ＝ 3 倍','',20));
+   return s},
+  run:(k,A)=>{if(k.qi===0)[0,1,2].forEach(i=>A.ok(500,t=>{A.$('c'+i).setAttribute('opacity',t?1:0);A.$('c'+i).setAttribute('transform',tr((110-340-i*60)*(1-t),58*(1-t)))}));
+   else [0,1,2].forEach(i=>A.ok(450,A.show('s'+i)));A.ok(400,A.show('ans'))},
+  qs:[{q:'甲圓直徑 10 公分，乙圓直徑 30 公分。乙圓的直徑是甲圓的幾倍？',o:['3 倍','6 倍','20 倍'],a:0,hint:'30 ÷ 10 = ？',ok:'對！乙圓的直徑是甲圓的 3 倍。'},
+   {q:'甲圓的圓周長 31.4 公分，乙圓的圓周長 94.2 公分。乙圓的圓周長是甲圓的幾倍？',o:['2 倍','3 倍','9 倍'],a:1,hint:'圓周長 = 直徑 × 3.14。直徑變 3 倍，圓周長也會……',ok:'對！直徑變 3 倍，圓周長也變 3 倍。'}]},
+
+ {title:'用繩子圍圓柱',key:'反過來想：直徑 = <b>圓周長 ÷ 3.14</b>',
+  fig:k=>{const d=110,c=TAU*55;return CI(130,125,55,'','#d9c3a0','#8a6a50',3)+T(130,132,k.st==='ok'&&k.qi?'':'？',GN,'',30)+PA('','rp','none',RD,7)+PA('','ln','none',RD,7)+T(395,160,'繩子長 314 公分',RD,'lb')+bars('b',130,196,d,c)+(k.qi?G('ans',LN(75,125,185,125,'',GN,6)+T(130,115,'100',GN,'',22)+BAN(320,300,'直徑約 100 公分','',24)):EQ(320,300,'314÷3.14','ans',IK,30))},
+  run:(k,A)=>{A.on(2400,t=>{const rem=360*(1-t);A.$('rp').setAttribute('d',rem<1?'M130 180h.1':arcD(130,125,55,90-0,90+rem));A.$('ln').setAttribute('d',`M130 180h${n2(TAU*55*t+.1)}`)});A.on(300,A.show('lb'));if(k.qi===0)dropBars(A,'hint','b');else dropBars(A,'on','b');A.ok(400,A.show('ans'))},
+  qs:[{q:'繩子圍圓柱一圈，剛好 314 公分。要怎麼算出直徑？',o:['314 × 3.14','314 ÷ 3.14','314 ÷ 2'],a:1,hint:'直徑 × 3.14 = 314，反過來要用除法。',ok:'對！直徑 = 圓周長 ÷ 3.14。'},
+   {q:'314 ÷ 3.14 = ？ 圓柱的直徑大約是幾公分？',o:['10 公分','100 公分','1000 公分'],a:1,hint:'哪一個數 × 3.14 會等於 314？',ok:'對！直徑大約 100 公分。'}]},
+
+ {title:'圓形池塘走一圈',key:'圓周長 <b>÷ 3.14</b> → 直徑，再 <b>÷ 2</b> → 半徑。',
+  fig:k=>{const c=180,y=180,r=120;let s=CI(c,y,r+28,'','#d9ecc4')+CI(c,y,r,'','#a9d8f0','#5c94b0',3)+PA(arcD(c,y,r+12,-90,270),'cir','none',RD,6,DR)+em(0,0,'🚶',34,'p');
+   if(k.qi>0)s+=EQ(480,110,'125.6÷3.14＝40','e1',GN,23)+G('dg',LN(c-r,y,c+r,y,'',GN,6)+T(c,y-14,'直徑 40 公尺',GN));
+   if(k.qi>1)s+=EQ(480,180,'40÷2＝20','e2',BU,23)+G('ans',LN(c,y,c+r,y,'',BU,8)+T(c+60,y+34,'半徑 20',BU));
+   if(k.qi===0)s+=T(480,150,'40 × 314 = 12560 公分','','',20)+T(480,185,'= 125.6 公尺',RD)+BAN(480,250,'這是圓周長！','ans');
+   return s+dot(c,y)},
+  run:(k,A)=>{A.on(k.qi?1200:3000,t=>{A.draw('cir')(t);const p=pt(180,180,132,-90+360*t);A.$('p').setAttribute('transform',tr(p[0],p[1]+8))});
+   if(k.qi===0)A.ok(400,A.show('ans'));if(k.qi===1){A.ok(400,A.show('e1'));A.ok(400,A.show('dg'))}if(k.qi===2){A.ok(400,A.show('e2'));A.ok(400,A.show('ans'))}},
+  qs:[{q:'妙妙一步約 40 公分，繞池塘走一圈是 314 步，約 125.6 公尺。走一圈的長度是池塘的什麼？',o:['圓周長','直徑','半徑'],a:0,hint:'她沿著池塘的「邊」走了一圈。',ok:'對！走一圈就是圓周長。'},
+   {q:'125.6 ÷ 3.14 = ？ 池塘的直徑大約是幾公尺？',o:['20 公尺','40 公尺','80 公尺'],a:1,hint:'40 × 3.14 = 125.6',ok:'對！直徑大約 40 公尺。'},
+   {q:'池塘的半徑大約是幾公尺？',o:['20 公尺','40 公尺','80 公尺'],a:0,hint:'半徑是直徑的一半：40 ÷ 2 = ？',ok:'對！半徑大約 20 公尺。'}]}
+]},
+
+{no:'6-3',name:'扇形周長',desc:'扇形弧長＋2 條半徑；複合圖形的周長',thumb:[2,2],pages:[
+ {title:'一半的蔥油餅',key:'扇形的周長 = <b>弧長</b> ＋ <b>直直的邊</b>（2 條半徑）',
+  fig:k=>{const c=185,y=205,r=140;return PA(arcD(c,y,r,0,180),'lo','none','#b9a88f',2,DASH)+cake(c,y,r,180,360)+PA(arcD(c,y,r,180,360),'arc','none',RD,8,DR)+LN(c-r,y,c+r,y,'dia',GN,8,DR)+T(c,y+36,'直徑 20 公分',GN,'lb')+EQ(488,90,'20×3.14×{1/2}','e0',RD,24)+T(488,142,'弧長 31.4 公分',RD,'e1')+T(488,190,k.qi===1&&k.st!=='ok'?'':'＋ 直徑 20 公分',GN,'e2')+(k.qi===2?BAN(488,255,'31.4＋20＝51.4','ans',22):'')+(k.qi===2?em(0,0,'🐜',30,'ant'):'')},
+  run:(k,A)=>{const sA=A.show('e0'),sB=A.show('e1'),sC=A.show('e2');sC(0);
+   if(k.qi===0){A.$('dia').setAttribute('opacity',0);A.hint(1200,A.draw('arc'));A.ok(300,sA);A.ok(300,sB)}
+   else{A.on(900,A.draw('arc'));if(k.qi===1)A.ok(900,A.draw('dia'));else A.on(600,A.draw('dia'));A[k.qi===1?'ok':'on'](300,sC)}
+   if(k.qi===2){A.ok(3000,t=>{const L=Math.PI*140,q=t*(L+280);const p=q<L?pt(185,205,146,180+q/L*180):[325-(q-L),212];A.$('ant').setAttribute('transform',tr(p[0],p[1]+6))});A.ok(400,A.show('ans'))}},
+  qs:[{q:'½ 張蔥油餅的弧長，是整個圓周長的幾分之幾？',o:[fr(1,4),fr(1,3),fr(1,2)],a:2,hint:'蔥油餅切一半，紅色的弧也剩下……',ok:'對！弧長是圓周長的一半：約 31.4 公分。'},
+   {q:'要算 ½ 張蔥油餅的周長，除了弧長，還要加上哪一段？',o:['不用再加','直徑 20 公分','半徑 10 公分'],a:1,hint:'繞蔥油餅一圈，走完彎彎的弧，還有下面直直的那一段。',ok:'對！還要加上直直的直徑 20 公分。'},
+   {q:'31.4 ＋ 20 = ？ ½ 張蔥油餅的周長大約是幾公分？',o:['31.4 公分','41.4 公分','51.4 公分'],a:2,hint:'弧長 31.4 再加上直徑 20。',ok:'對！周長大約 51.4 公分。看螞蟻走完一整圈！'}]},
+
+ {title:'四分之一的蔥油餅',key:'扇形周長 = <b>弧長 ＋ 半徑 × 2</b>，2 條半徑都不能忘記。',
+  fig:k=>{const c=90,y=290,r=215;return cake(c,y,r,270,360)+PA(arcD(c,y,r,270,360),'arc','none',RD,8,DR)+LN(c,y-r,c,y,'r1',BU,8,DR)+LN(c,y,c+r,y,'r2',BU,8,DR)+G('l1',T(50,185,'半徑','','',17)+T(50,206,'10','#1f6fb8','',20))+T(c+r/2,y+34,'半徑 10',BU,'l2')+EQ(480,80,'20×3.14×{1/4}','e0',RD,24)+T(480,132,'弧長 15.7 公分',RD)+T(480,185,'＋ 半徑 10 × 2',BU,'e2')+(k.qi?BAN(480,250,'15.7＋20＝35.7','ans'):'')},
+  run:(k,A)=>{A.on(1000,A.draw('arc'));const m=k.qi?'on':'ok';A[m](500,A.draw('r1'));A[m](1,A.show('l1'));A[m](500,A.draw('r2'));A[m](1,A.show('l2'));A[m](300,A.show('e2'));if(k.qi)A.ok(400,A.show('ans'))},
+  qs:[{q:'繞 ¼ 張蔥油餅一圈，直直的邊有幾條半徑？',o:['1 條','2 條','3 條'],a:1,hint:'看看左邊和下面，各有一條直直的邊。',ok:'對！有 2 條半徑。'},
+   {q:'弧長約 15.7 公分，半徑 10 公分。周長大約是幾公分？',o:['15.7 公分','25.7 公分','35.7 公分'],a:2,hint:'2 條半徑：10 × 2 = 20，再加上弧長 15.7。',ok:'對！15.7 ＋ 20 = 35.7，約 35.7 公分。'}]},
+
+ {title:'圓心角 60° 的扇形',key:'圓心角占 360° 的幾分之幾，弧長就占<b>圓周長</b>的幾分之幾。',
+  fig:k=>{const c=175,y=180,r=140;let s=CI(c,y,r,'','none','#b9a88f',2,DASH);for(let i=1;i<6;i++)s+=PA(secD(c,y,r,-120+i*60,-60+i*60),'p'+i,i%2?'#fdeccb':'#fff6e3','#c9a96a',2);
+   s+=PA(secD(c,y,r,-120,-60),'','#ffbf80','#b9782a',2)+PA(arcD(c,y,r,-120,-60),'','none',RD,8)+T(c,y-48,'60°')+(k.qi===2?LN(c,y,...pt(c,y,r,-120),'r1',BU,7)+LN(c,y,...pt(c,y,r,-60),'r2',BU,7)+T(c-72,y-40,'12',BU)+T(c+72,y-40,'12',BU):'');
+   if(k.qi===0)s+=EQ(480,170,'60÷360＝{1/6}','ans',IK,28);
+   if(k.qi===1)s+=EQ(480,110,'圓心角是 {1/6}','',IK,24)+EQ(480,190,'弧長也是圓周長的 {1/6}','ans',RD,22);
+   if(k.qi===2)s+=EQ(480,85,'12×2×3.14×{1/6}','',RD,23)+T(480,135,'弧長 12.56 公分',RD)+T(480,190,'＋ 半徑 12 × 2',BU)+BAN(480,255,'12.56＋24＝36.56','ans',21);
+   return s},
+  run:(k,A)=>{for(let i=1;i<6;i++){if(k.qi===0)A.hint(260,A.show('p'+i));else if(k.qi===2)A.$('p'+i).setAttribute('opacity',0)}A.ok(400,A.show('ans'))},
+  qs:[{q:'一整圈是 360°。圓心角 60° 的扇形是幾分之幾圓？',o:[fr(1,4)+' 圓',fr(1,6)+' 圓',fr(1,60)+' 圓'],a:1,hint:'數一數，60° 的扇形要幾個才能拼成一個圓？',ok:'對！6 個拼成一個圓，所以是 6 分之 1 圓。'},
+   {q:'「圓心角：周角」的比值是 '+fr(1,6)+'。「扇形弧長：圓周長」的比值是多少？',o:[fr(1,6),fr(1,3),fr(1,2)],a:0,hint:'6 個扇形一樣大，紅色的弧也平分成 6 段。',ok:'對！兩個比值相等，都是 6 分之 1。'},
+   {q:'弧長約 12.56 公分，半徑 12 公分。這個扇形的周長大約是幾公分？',o:['12.56 公分','24.56 公分','36.56 公分'],a:2,hint:'12.56 要再加上 2 條半徑：12 × 2 = 24。',ok:'對！12.56 ＋ 24 = 36.56，約 36.56 公分。'}]},
+
+ {title:'彎彎的邊，拼成一個圓',key:'算複合圖形的周長：<b>彎的邊</b>和<b>直的邊</b>分開找，再加起來。',
+  fig:k=>{const c=160,r=80,y=125,h=128;let s=PA(`M${c-r} ${y+h}V${y}A${r} ${r} 0 0 1 ${c+r} ${y}V${y+h}A${r} ${r} 0 0 0 ${c-r} ${y+h}Z`,'','#cfe8f7',IK,2)+LN(c-r,y,c-r,y+h,'s1',BU,7)+LN(c+r,y,c+r,y+h,'s2',BU,7)+T(c+r+42,y+70,'16 公分',BU,'',18)+LN(c-r,y+h+26,c+r,y+h+26,'','#6d5a45',2)+T(c,y+h+52,'20 公分','','',18)+PA(arcD(c,y,r,180,360),'','none',RD,8)+PA(arcD(c,y+h,r,180,360),'','none',RD,8);
+   s+=G('a1',PA(arcD(0,0,r,180,360),'','none',RD,8))+G('a2',PA(arcD(0,0,r,180,360),'','none',RD,8));
+   if(k.qi===0)s+=T(470,300,'1 個圓周長',RD,'ans',24);
+   if(k.qi===1)s+=G('ans',LN(420,120,420,248,'',BU,8)+LN(480,120,480,248,'',BU,8)+EQ(450,295,'16×2＝32','',BU,26));
+   if(k.qi===2)s+=T(470,90,'彎的：20 × 3.14 = 62.8',RD,'',19)+T(470,135,'直的：16 × 2 = 32',BU,'',19)+BAN(470,215,'62.8＋32＝94.8','ans',23);
+   return s},
+  run:(k,A)=>{const a1=A.$('a1'),a2=A.$('a2'),f=t=>{a1.setAttribute('transform',tr(160+310*t,125+45*t));a2.setAttribute('transform',`${tr(160+310*t,253-83*t)} scale(1 ${n2(1-2*t)})`)};
+   if(k.qi===0){f(0);A.ok(1700,f)}else{a1.setAttribute('opacity',0);a2.setAttribute('opacity',0)}A.ok(400,A.show('ans'))},
+  qs:[{q:'上、下兩條紅色的弧，都是 '+fr(1,2)+' 圓的弧。合起來是幾個圓周長？',o:['1 個','2 個','4 個'],a:0,hint:'一半加一半，等於……',ok:'對！剛好是 1 個圓周長：20 × 3.14 = 62.8。'},
+   {q:'藍色直直的邊有 2 條，每條 16 公分。一共幾公分？',o:['16 公分','20 公分','32 公分'],a:2,hint:'16 × 2 = ？',ok:'對！直直的邊一共 32 公分。'},
+   {q:'鋪色圖形的周長大約是幾公分？',o:['62.8 公分','78.8 公分','94.8 公分'],a:2,hint:'彎的 62.8 ＋ 直的 32 = ？',ok:'對！62.8 ＋ 32 = 94.8，約 94.8 公分。'}]},
+
+ {title:'水滴形的周長',key:'2 個一樣的半圓弧，可以拼成 <b>1 個圓周長</b>。',
+  fig:k=>{const c=185,y=150,r=130,h=65;let s=PA(`M${c-r} ${y}A${h} ${h} 0 0 1 ${c} ${y}A${h} ${h} 0 0 0 ${c+r} ${y}A${r} ${r} 0 0 1 ${c-r} ${y}Z`,'','#d9ecb4',IK,2)+LN(c-r,y,c+r,y,'','#8b7a66',2,DASH)+T(c-h,y+24,'10 公分','','',17)+T(c+h,y-10,'10 公分','','',17)+dot(c,y);
+   s+=PA(arcD(c-h,y,h,180,360),'','none',RD,8)+PA(arcD(c+h,y,h,0,180),'','none',RD,8)+PA(arcD(c,y,r,0,180),'','none',BU,8)+G('a1',PA(arcD(0,0,h,180,360),'','none',RD,8))+G('a2',PA(arcD(0,0,h,0,180),'','none',RD,8));
+   if(k.qi===0)s+=T(490,238,'1 個小圓的圓周長',RD,'ans');
+   if(k.qi===1)s+=T(490,110,'大半圓的直徑',BU)+T(490,142,'10 × 2 = 20 公分',BU)+EQ(490,205,'20×3.14×{1/2}＝31.4','ans',BU,22);
+   if(k.qi===2)s+=T(490,100,'紅色：31.4 公分',RD)+T(490,145,'藍色：31.4 公分',BU)+BAN(490,215,'31.4＋31.4＝62.8','ans',21);
+   return s},
+  run:(k,A)=>{const a1=A.$('a1'),a2=A.$('a2'),f=t=>{a1.setAttribute('transform',tr(120+370*t,150-20*t));a2.setAttribute('transform',tr(250+240*t,150-20*t))};if(k.qi===0){f(0);A.ok(1700,f)}else{a1.setAttribute('opacity',0);a2.setAttribute('opacity',0)}A.ok(400,A.show('ans'))},
+  qs:[{q:'紅色有 2 個小半圓的弧，直徑都是 10 公分。拼起來是什麼？',o:['1 個小圓的圓周長','2 個小圓的圓周長','半個小圓的弧長'],a:0,hint:'一個彎在上面，一個彎在下面，剛好可以合起來。',ok:'對！10 × 3.14 = 31.4 公分。'},
+   {q:'藍色是大半圓的弧，直徑是 20 公分。算式是哪一個？',o:['20 × 3.14','20 × 3.14 × '+fr(1,2),'10 × 3.14 × '+fr(1,2)],a:1,hint:'先算大圓的圓周長，再取一半。',ok:'對！大約是 31.4 公分。'},
+   {q:'整個圖形的周長，大約是幾公分？',o:['31.4 公分','62.8 公分','82.8 公分'],a:1,hint:'紅色 31.4 ＋ 藍色 31.4。中間的虛線不是外面的邊，不用加。',ok:'對！31.4 ＋ 31.4 = 62.8，約 62.8 公分。'}]},
+
+ {title:'哪一個周長最長？',key:'先看看圖形的邊<b>可以拼成什麼</b>，不用急著算。',
+  fig:k=>{if(k.qi===0){const c=170,y=180,h=110;const cs=[[c-h,y-h,0],[c+h,y-h,90],[c+h,y+h,180],[c-h,y+h,270]];return astro(c,y,h,'',2)+T(c,48,'30 公分','','',18)+cs.map((q,i)=>G('q'+i,PA(arcD(0,0,h,q[2],q[2]+90),'','none',RD,8))).join('')+T(480,330,'1 個圓周長',RD,'ans',24)}
+   return [1,2,3].map(i=>astro(115+(i-1)*205,140,80,'',i)+T(115+(i-1)*205,46,'30 公分','','',17)+T(115+(i-1)*205,254,'圖 '+i)).join('')+G('ans',[1,2,3].map(i=>T(115+(i-1)*205,290,'1 個圓周長',RD,'',19)).join('')+T(320,336,'30 × 3.14 = 94.2，都約 94.2 公分',BU))},
+  run:(k,A)=>{if(k.qi===0){const c=170,y=180,h=110,cs=[[c-h,y-h],[c+h,y-h],[c+h,y+h],[c-h,y+h]];const f=t=>cs.forEach((q,i)=>A.$('q'+i).setAttribute('transform',tr(q[0]+(480-q[0])*t,q[1]+(180-q[1])*t)));f(0);A.ok(2000,f)}A.ok(400,A.show('ans'))},
+  qs:[{q:'星形的邊是 4 個 '+fr(1,4)+' 圓的弧。把它們拼起來，會變成什麼？',o:['半圓的弧長','1 個圓周長','4 個圓周長'],a:1,hint:'4 個 4 分之 1 合起來是多少？',ok:'對！剛好拼成 1 個圓周長。'},
+   {q:'圖 1、圖 2、圖 3 鋪色部分的周長，哪一個最長？',o:['圖 1 最長','圖 2 最長','一樣長'],a:2,hint:'每一個圖的邊，拼起來都是直徑 30 公分的圓周長。',ok:'對！三個都是 1 個圓周長，一樣長。'}]},
+
+ {title:'藍色路線和紅色路線',key:'甲地到乙地：藍色走 <b>1 個大半圓</b>，紅色走 <b>2 個小半圓</b>。',
+  fig:k=>{const c=230,y=170,r=130,h=65;return LN(c-r,y,c+r,y,'','#8b7a66',2,DASH)+PA(arcD(c,y,r,180,360),'','none',BU,6)+PA(arcD(c-h,y,h,180,360),'','none',RD,6)+PA(arcD(c+h,y,h,0,180),'','none',RD,6)+T(c-r-42,y+8,'甲','','',24)+T(c+r+42,y+8,'乙','','',24)+T(c-h,y+24,'30 公尺','','',16)+T(c+h,y-10,'30 公尺','','',16)+em(0,0,'🚲',34,'b1')+em(0,0,'🚲',34,'b2')+LN(40,292,40,340,'',IK,2)+PA('','l1','none',BU,9)+PA('','l2','none',RD,9)+G('ans',T(510,120,'藍：94.2 公尺',BU)+T(510,158,'紅：94.2 公尺',RD)+BAN(510,215,'一樣遠！',''))},
+  run:(k,A)=>{const c=230,y=170,r=130,h=65;const f=t=>{const p=pt(c,y,r,180+180*t);const q=t<.5?pt(c-h,y,h,180+360*t):pt(c+h,y,h,180-360*(t-.5));A.$('b1').setAttribute('transform',tr(p[0],p[1]+8));A.$('b2').setAttribute('transform',tr(q[0],q[1]+8));A.$('l1').setAttribute('d',`M44 302h${n2(Math.PI*r*t+.1)}`);A.$('l2').setAttribute('d',`M44 328h${n2(Math.PI*r*t+.1)}`)};f(0);A.ok(3400,f);A.ok(400,A.show('ans'))},
+  qs:[{q:'奇奇去程騎藍色路線，回程騎紅色路線。哪一條比較遠？',o:['藍色比較遠','紅色比較遠','一樣遠'],a:2,hint:'藍色：60 × 3.14 ÷ 2。紅色 2 個小半圓拼成 1 個圓：30 × 3.14。算算看！',ok:'對！兩條路線都約 94.2 公尺，一樣遠。'}]}
+]}];
+
+/* ---------- 狀態 ---------- */
+let lesson=-1,cur=0,stars=0,sfx=true,autoRead=false;
+const memo=LESSONS.map(()=>null);
+let st=null; // {pi,qi,tries:{},done:Set,stars}
+const STAR='<svg viewBox="0 0 24 24"><path fill="#f5b800" stroke="#a87400" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+const main=$('main');
+const total=l=>LESSONS[l].pages.reduce((n,p)=>n+p.qs.length,0);
+const key=(pi,qi)=>pi+':'+qi;
+
+const LINES=(()=>{let g='';for(let x=0;x<=640;x+=32)g+=`<line class="gl" x1="${x}" y1="0" x2="${x}" y2="360"/>`;for(let y=0;y<=352;y+=32)g+=`<line class="gl" x1="0" y1="${y}" x2="640" y2="${y}"/>`;return g})();
+function svg(inner){return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet">${LINES}${inner}</svg>`}
+/* 動畫：on＝題目出現時播、hint＝答錯後播、ok＝答對後播；instant 直接跳到最後一格 */
+let animTok=0;
+function play(p,k,root,instant){
+  const Q=[],still=instant||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const A={$:i=>root.querySelector('[data-i="'+i+'"]'),
+    show:i=>t=>{const e=A.$(i);if(e)e.setAttribute('opacity',n2(t))},
+    draw:i=>t=>{const e=A.$(i);if(!e)return;e.setAttribute('opacity',t>0?1:0);e.setAttribute('stroke-dashoffset',n2(1-t))},
+    on:(ms,f,e)=>{f(0);Q.push([k.fr?ms:0,f,e])},
+    hint:(ms,f,e)=>{f(0);if(k.st!=='q')Q.push([ms,f,e])},
+    ok:(ms,f,e)=>{f(0);if(k.st==='ok')Q.push([ms,f,e])}};
+  p.run(k,A);const end=()=>{if(A.after)A.after()};
+  if(still){Q.forEach(q=>q[1](1));end();return}
+  const me=++animTok;let i=0,t0=0;
+  const step=now=>{if(me!==animTok)return;if(!t0)t0=now;
+    while(i<Q.length){const q=Q[i],t=q[0]?Math.min(1,(now-t0)/q[0]):1;q[1](q[2]==='lin'?t:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);if(t<1)break;i++;t0=now}
+    if(i<Q.length)requestAnimationFrame(step);else end()};
+  requestAnimationFrame(step);
+}
+function menu(){
+  lesson=-1;animTok++;stopSpeak();$('ttl').textContent=UNIT.title;$('prog').style.width='0';$('starN').textContent=memo.reduce((n,m)=>n+(m?m.stars:0),0);
+  main.className='m';main.innerHTML=`<section class="menu ${LESSONS.length===2?'two':''}"><h2>${UNIT.head}</h2><p class="sub">選一節開始闖關。看動畫、想一想，答對才能過關喔！</p>${LESSONS.map((L,i)=>`<button class="lesson" data-l="${i}"><span class="th" aria-hidden="true">${svg(L.pages[L.thumb[0]].fig({qi:L.thumb[1],st:'ok',fr:true}))}</span><span class="no">${L.no}</span><span class="nm">${L.name}</span><span class="ds">${L.desc}・${L.pages.length} 關 ${total(i)} 題</span>${memo[i]?`<span class="res">已完成，第一次就答對 ${memo[i].stars} / ${total(i)} 題</span>`:''}</button>`).join('')}</section>`;
+  main.querySelectorAll('.lesson').forEach((b,i)=>{const L=LESSONS[i];play(L.pages[L.thumb[0]],{qi:L.thumb[1],st:'ok',fr:true},b.querySelector('.th'),true);b.onclick=()=>{location.hash='lesson-'+(+b.dataset.l+1)}});
+}
+function start(l){lesson=l;st={pi:0,qi:0,tries:{},done:new Set(),stars:0};$('ttl').textContent=LESSONS[l].no+'　'+LESSONS[l].name;$('starN').textContent=0;
+  main.className='';main.innerHTML=`<div><div class="photo enter" id="photo"><p class="figt" id="figt"></p><div class="frame" id="fig"></div><div class="replay"><button id="replay">▶ 再看一次動畫</button></div></div></div><section class="card" id="card" aria-live="polite"></section>`;
+  $('replay').onclick=()=>drawFig(true);
+  page(true)}
+function stateOf(){const q=LESSONS[lesson].pages[st.pi].qs[st.qi];if(st.done.has(key(st.pi,st.qi)))return 'ok';return (st.tries[key(st.pi,st.qi)]||[]).length?'hint':'q'}
+function drawFig(fresh,tool){const p=LESSONS[lesson].pages[st.pi],k={qi:st.qi,st:stateOf(),fr:fresh,tool:tool||0};$('fig').innerHTML=svg(p.fig(k));play(p,k,$('fig'),false);
+  if(fresh&&!tool){const r=$('replay').parentNode;r.querySelectorAll('.tool').forEach(b=>b.remove());(p.tools||[]).forEach(o=>{const b=document.createElement('button');b.className='tool';b.textContent=o[1];b.onclick=()=>drawFig(true,o[0]);r.appendChild(b)})}}
+function progress(){$('prog').style.width=(st.done.size/total(lesson)*100)+'%'}
+function page(isNew){
+  const L=LESSONS[lesson],p=L.pages[st.pi],q=p.qs[st.qi],k=key(st.pi,st.qi);
+  const done=st.done.has(k),tried=st.tries[k]||[],cue=!done&&tried.length>=2;
+  const lastQ=st.qi===p.qs.length-1,lastP=st.pi===L.pages.length-1;
+  $('figt').textContent=p.title;
+  const card=$('card');card.classList.remove('pop');if(isNew){void card.offsetWidth;card.classList.add('pop')}
+  card.innerHTML=`<span class="tag">${L.no}・第 ${st.pi+1} 關（共 ${L.pages.length} 關）・第 ${st.qi+1} 題</span>
+  <div class="key"><em>重點</em>${p.key}</div>
+  <div class="row"><p class="q">${q.q}</p><button class="say" id="say" aria-label="唸給我聽">${SAY}</button></div>
+  <div class="opts ${isNew?'fresh':''}">${q.o.map((o,i)=>{const ok=done&&i===q.a,no=tried.includes(i);return `<button class="opt ${ok?'ok':no?'no':''} ${no&&i===tried[tried.length-1]&&!isNew&&!done?'just':''} ${cue&&i===q.a?'cue':''}" data-k="${i}" style="animation-delay:${.25+i*.08}s" ${done||no?'disabled':''}><b>${ok?'✓':no?'✗':i+1}</b><span>${o}</span></button>`}).join('')}</div>
+  ${done?`<div class="praise">${q.ok}</div>`:tried.length?`<div class="hint">💡 ${q.hint}</div>`:''}
+  <nav>${st.pi||st.qi?'<button class="btn back" id="back">← 上一題</button>':''}<button class="btn next${done?' go':''}" id="next" ${done?'':'disabled'}>${done?(lastQ&&lastP?'完成！':lastQ?'下一關 →':'下一題 →'):'下一題 →'}</button></nav>
+  ${done?'':'<p class="lock">答對了才能往下走喔！</p>'}`;
+  $('say').onclick=()=>speak(sayText(p,q),true);
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
+  $('next').onclick=()=>{if(!done)return;if(!lastQ){st.qi++;page(true);drawFig(true)}else if(!lastP){st.pi++;st.qi=0;turn()}else finish()};
+  const bk=$('back');if(bk)bk.onclick=()=>{if(st.qi>0)st.qi--;else{st.pi--;st.qi=L.pages[st.pi].qs.length-1}page(true);drawFig(true)};
+  if(isNew){drawFig(true);if(!done)speak(sayText(p,q))}
+  progress();
+}
+function turn(){const ph=$('photo');ph.classList.remove('enter');void ph.offsetWidth;ph.classList.add('enter');page(true)}
+const sayText=(p,q)=>(st.qi===0?'重點，'+p.key+'。':'')+q.q+'。'+q.o.map((o,i)=>`${i+1}，${o}`).join('。');
+function pick(i,btn){
+  const p=LESSONS[lesson].pages[st.pi],q=p.qs[st.qi],k=key(st.pi,st.qi);
+  const t=st.tries[k]=st.tries[k]||[];
+  if(i===q.a){
+    if(!t.length){st.stars++;$('starN').textContent=st.stars;const e=$('starN').parentNode;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+    st.done.add(k);tone([660,880,1175],.1);const r=btn.getBoundingClientRect();burst(60,r.left+r.width/2,r.top+r.height/2);
+    page(false);drawFig(false);$('card').insertAdjacentHTML('beforeend','<div class="stamp">答對<br>了！</div>');speak(q.ok);
+  }else{t.push(i);tone([220,180],.15);page(false);drawFig(false);speak(q.hint)}
+}
+function finish(){
+  const T=total(lesson);memo[lesson]={stars:st.stars};const n=Math.max(1,Math.round(st.stars/T*5));
+  $('figt').textContent='完成了！';
+  $('card').innerHTML=`<span class="tag">${LESSONS[lesson].no} 闖關成功！</span><p class="big">恭喜你！<br>「${LESSONS[lesson].name}」全部過關！</p>
+  <div class="endstars">${Array.from({length:5},(_,i)=>`<span style="opacity:${i<n?1:.25}">${STAR.replace('<svg','<svg style="animation-delay:'+(i*.15)+'s"')}</span>`).join('')}</div>
+  <p style="text-align:center;font-weight:900;font-size:20px;margin:0">第一次就答對：${st.stars} / ${T} 題</p>
+  <nav><button class="btn back" id="again">再闖一次</button><button class="btn next" id="tomenu">回選單</button></nav>`;
+  $('again').onclick=()=>start(lesson);$('tomenu').onclick=()=>{location.hash='menu'};
+  burst(160);tone([523,659,784,1047],.12);speak('恭喜你！全部過關！');
+}
+
+/* ---------- 聲音 ---------- */
+const plain=t=>t.replace(/<span class="fr" data-s="([^"]+)">(?:<i>[^<]*<\/i>){2}<\/span>/g,'$1').replace(/<[^>]+>/g,'').replace(/[「」【】（）()]/g,' ');
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function speak(t,force){try{if(!autoRead&&!force)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/×/g,'乘以').replace(/÷/g,'除以').replace(/＝|=/g,'等於').replace(/：/g,'比').replace(/＋/g,'加').replace(/－/g,'減').replace(/½/g,'二分之一').replace(/¼/g,'四分之一').replace(/→/g,'，').replace(/？/g,'多少？'));u.lang='zh-TW';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+let ac;function tone(fs,d){if(!sfx)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;const t=ac.currentTime+i*d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.8)})}catch(e){}}
+$('readT').onclick=e=>{autoRead=!autoRead;e.currentTarget.setAttribute('aria-pressed',autoRead);if(!autoRead)stopSpeak()};
+$('sfxT').onclick=e=>{sfx=!sfx;e.currentTarget.setAttribute('aria-pressed',sfx)};
+$('home').onclick=()=>{location.hash='menu'};
+
+/* ---------- 彩帶 ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener('resize',fit);
+function burst(n,x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(cv.width!==innerWidth*devicePixelRatio)fit();
+  x=x==null?innerWidth/2:x;y=y==null?innerHeight/3:y;const Cs=['#ffd93b','#1f6fb8','#21985a','#e3584b','#7cc0f5','#ff9f1c'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,c:Cs[i%6],s:5+Math.random()*7,l:70+Math.random()*40,star:Math.random()<.3})}
+  if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){const d=devicePixelRatio;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.35;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;
+   if(p.star){cx.beginPath();for(let k=0;k<10;k++){const rr=k%2?p.s*.45:p.s;cx.lineTo(Math.cos(k*Math.PI/5)*rr,Math.sin(k*Math.PI/5)*rr)}cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight)}
+
+addEventListener('keydown',e=>{if(lesson<0)return;if(/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-k="${+e.key-1}"]:not(:disabled)`);if(b)b.click()}
+  else if(e.key==='ArrowRight'){const n=$('next');if(n&&!n.disabled)n.click()}});
+function route(){const m=location.hash.match(/^#lesson-([123])$/);if(m)start(+m[1]-1);else menu()}
+addEventListener('hashchange',route);route();
+window.__boot=1;
+})();
+</script>
+</body>
+</html>
