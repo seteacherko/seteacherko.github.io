@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6A 圓面積與扇形面積</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
+/* 淺色／深色：不用 light-dark()，舊平板不支援 */
+:root{--ld1:#ffffff;--ld2:#1d3557;--ld3:#5b6b7e;--ld4:#f2f7f9;--ld5:#1d5fbf;--ld6:#d8e2e8;--ld7:#e8f6f3;--ld8:#d4ede7;--ld9:#fffaf0;--ld10:#e3f1ee;--ld11:#fff4e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ld1:#0f1e28;--ld2:#eef3f7;--ld3:#a9b8c6;--ld4:#162c3a;--ld5:#8cb8ff;--ld6:#2a4352;--ld7:#12303a;--ld8:#163a40;--ld9:#2a2a1c;--ld10:#1b3b44;--ld11:#2a2a1c}}
+:root[data-theme=dark]{--ld1:#0f1e28;--ld2:#eef3f7;--ld3:#a9b8c6;--ld4:#162c3a;--ld5:#8cb8ff;--ld6:#2a4352;--ld7:#12303a;--ld8:#163a40;--ld9:#2a2a1c;--ld10:#1b3b44;--ld11:#2a2a1c}
 /* VOICE: 溫和、口語、一次一件事，給學障生的平板小課
    IDEA: 運動會的跑道與記分板，每一步都是一場比賽
    PICTURE: 左邊是會動的跑道／長條／時鐘，右邊是題目卡
    COLOUR and TYPE: 跑道橘紅 + 草地青綠 + 記分黃；楷體（LXGW WenKai TC）
    LAYOUT: 平板橫式左右兩欄，窄螢幕上下堆疊 */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1e28);--ink:light-dark(#1d3557,#eef3f7);--soft:light-dark(#5b6b7e,#a9b8c6);
---panel:light-dark(#f2f7f9,#162c3a);--track:#d9623f;--track2:#c4532f;--grass:#2a9d8f;--sun:#ffb703;
---ok:#1f9d55;--no:#d64545;--hint:light-dark(#1d5fbf,#8cb8ff);--line:light-dark(#d8e2e8,#2a4352)}
+--bg:var(--ld1);--ink:var(--ld2);--soft:var(--ld3);
+--panel:var(--ld4);--track:#d9623f;--track2:#c4532f;--grass:#2a9d8f;--sun:#ffb703;
+--ok:#1f9d55;--no:#d64545;--hint:var(--ld5);--line:var(--ld6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "LXGW WenKai TC","標楷體","DFKai-SB","BiauKai","Kaiti TC",serif;overflow-x:clip}
@@ -27,14 +31,14 @@ header h1{margin:0;font-size:26px;line-height:1.1;white-space:nowrap}
 #cnt{font-size:16px;color:var(--soft);white-space:nowrap}
 .tts{border:2px solid var(--grass);background:none;border-radius:12px;padding:6px 12px;min-height:44px;font-size:17px;white-space:nowrap}
 main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding:16px max(3vw,14px);min-height:calc(100vh - 70px)}
-.stage{position:relative;background:linear-gradient(180deg,light-dark(#e8f6f3,#12303a) 0 62%,light-dark(#d4ede7,#163a40) 62%);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;min-height:360px}
+.stage{position:relative;background:linear-gradient(180deg,var(--ld7) 0 62%,var(--ld8) 62%);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;min-height:360px}
 .panel{background:var(--panel);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .sec{align-self:flex-start;background:var(--track);color:#fff;border-radius:10px;padding:2px 12px;font-size:16px}
 .panel h2{margin:0;font-size:30px;line-height:1.15;text-wrap:balance}
 .txt{font-size:20px;line-height:1.75}
 .txt b,.key b{color:var(--track2)}
 :root[data-theme=dark] .txt b{color:#ff9b7a}
-.key{border:3px solid var(--sun);border-radius:16px;padding:10px 14px;font-size:21px;line-height:1.7;background:light-dark(#fffaf0,#2a2a1c)}
+.key{border:3px solid var(--sun);border-radius:16px;padding:10px 14px;font-size:21px;line-height:1.7;background:var(--ld9)}
 .formula{font-size:28px;font-weight:700;text-align:center;letter-spacing:2px}
 .read{align-self:flex-start;border:2px solid var(--ink);background:none;border-radius:12px;padding:6px 14px;min-height:44px}
 .read.on{background:var(--grass);border-color:var(--grass);color:#fff}
@@ -87,7 +91,7 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;p
 .veh{position:absolute;top:4px;font-size:46px;line-height:1;transition:left .6s ease-in-out;transform:translateX(-50%)}
 table.tb{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden;font-size:19px}
 .tb th,.tb td{border:2px solid var(--line);padding:6px;text-align:center}
-.tb th{background:light-dark(#e3f1ee,#1b3b44);font-weight:400;white-space:nowrap}
+.tb th{background:var(--ld10);font-weight:400;white-space:nowrap}
 .tb td.qm{color:var(--track2);font-weight:700}
 .tb td.pop{animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.4)}}
@@ -104,7 +108,7 @@ table.tb{border-collapse:collapse;width:100%;background:var(--bg);border-radius:
 .clock{width:150px;align-self:center}
 .cheer{position:absolute;font-size:34px;pointer-events:none;animation:fly 1.1s forwards}
 @keyframes fly{to{transform:translateY(-140px) rotate(30deg);opacity:0}}
-.learn{border:3px solid var(--sun);border-radius:16px;padding:8px 14px;background:light-dark(#fffaf0,#2a2a1c);font-size:18px;line-height:1.6}
+.learn{border:3px solid var(--sun);border-radius:16px;padding:8px 14px;background:var(--ld9);font-size:18px;line-height:1.6}
 .learn h3,.sh{margin:2px 0 4px;font-size:22px}.learn p{margin:6px 0 2px}.learn ul{margin:0;padding-left:1.3em}.learn b{color:var(--track2)}
 .learn li.f{list-style:none;margin-left:-1.3em;font-size:22px;font-weight:700;text-align:center}
 .lt{border-collapse:collapse;width:100%;margin:4px 0;background:var(--bg)}.lt th,.lt td{border:1px solid var(--line);padding:3px 8px;text-align:left;font-weight:400}
@@ -116,7 +120,7 @@ table.tb{border-collapse:collapse;width:100%;background:var(--bg);border-radius:
 .rt th{background:var(--panel);white-space:nowrap;position:sticky;top:0}
 .rt td.n{text-align:center;white-space:nowrap}
 .rt .ok1{color:var(--ok);font-weight:700}.rt .ng{color:var(--no);font-weight:700}
-.rt tr.gp td{background:light-dark(#fff4e0,#2a2a1c);font-weight:700}
+.rt tr.gp td{background:var(--ld11);font-weight:700}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stat div{background:var(--bg);border-radius:12px;padding:6px}.stat b{display:block;font-size:28px;line-height:1.2}
 .gm{display:grid;grid-template-columns:minmax(0,1fr) 110px 62px;gap:6px 8px;align-items:center;font-size:16px}
@@ -151,7 +155,15 @@ table.tb{border-collapse:collapse;width:100%;background:var(--bg);border-radius:
   </section>
 </main>
 <script>
-{
+/* 啟動失敗時顯示原因，不要只留空白畫面（這段用舊語法寫，舊平板也能執行） */
+window.__boot=0;
+window.__bootErr=function(m){if(window.__boot||document.getElementById('bootErr'))return;var d=document.createElement('div');d.id='bootErr';d.style.cssText='position:fixed;left:5%;right:5%;top:12%;z-index:9999;padding:22px;border:3px solid #A84E00;border-radius:18px;background:#FFEFD9;color:#5a2a00;font-size:18px;line-height:1.7';d.innerHTML='<b style="font-size:22px">教材沒有順利打開</b><br>請重新整理一次。如果還是一樣，請把這個畫面截圖給老師。<br><small style="word-break:break-all"></small>';d.getElementsByTagName('small')[0].appendChild(document.createTextNode(m+' ／ '+navigator.userAgent));document.body.appendChild(d);};
+window.addEventListener('error',function(e){if(e.message)window.__bootErr(e.message+(e.lineno?' (line '+e.lineno+')':''));});
+window.addEventListener('load',function(){setTimeout(function(){window.__bootErr('畫面沒有內容');},2500);});
+</script>
+<script>
+(function(){
+'use strict';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, K=RM?0.25:1;
 const $=id=>document.getElementById(id);
 let tok=0, scene={fill(){}}, cur=0, qi=0;
@@ -202,8 +214,8 @@ function grid(el){
 
 /* 切一切、拼一拼 */
 function cut(el){
-  const T=tok;let n=16;
-  const draw=()=>{const me=tok,R=95,cx=230,cy=112,a=360/n,h=a/2*Math.PI/180,w=2*R*Math.sin(h),half=n/2,width=half*w+w/2,x0=(460-width)/2,yt=118;
+  const T=tok;let n=16,run=0;
+  const draw=()=>{const me=tok,rid=++run,R=95,cx=230,cy=112,a=360/n,h=a/2*Math.PI/180,w=2*R*Math.sin(h),half=n/2,width=half*w+w/2,x0=(460-width)/2,yt=118;
     const p1=[R*Math.cos(Math.PI/2-h),R*Math.sin(Math.PI/2-h)],p2=[-p1[0],p1[1]];
     const d=`M0 0L${fx(p1[0])} ${fx(p1[1])}A${R} ${R} 0 0 1 ${fx(p2[0])} ${fx(p2[1])}Z`;
     const A=[],B=[];for(let i=0;i<n;i++){(i<n/4||i>=3*n/4?A:B).push(i)}
@@ -215,8 +227,8 @@ function cut(el){
       <line x1="${x0}" y1="${yt+R+14}" x2="${x0+width}" y2="${yt+R+14}" stroke="${OR}" stroke-width="4"/><text x="${x0+width/2}" y="${yt+R+40}" text-anchor="middle" font-size="18" font-weight="700" style="fill:${OR}">長 ＝ 圓周長的一半</text></g>
     </svg><div class="btnrow">${[8,16,32].map(k=>`<button class="replay" data-n="${k}">切成 ${k} 份</button>`).join('')}</div>`;
     el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;draw()});
-    (async()=>{await wait(1200);if(!live(me))return;$('cs').textContent='拼起來！';for(let i=0;i<n;i++){const[x,y,r]=tgt[i];$('pc'+i).style.transform=`translate(${fx(x)}px,${fx(y)}px) rotate(${r}deg)`}
-      await wait(1800);if(!live(me))return;$('lab').setAttribute('opacity',1);$('cs').textContent=n>=16?'好像長方形！':'有點像長方形'})()};
+    (async()=>{await wait(1200);if(!live(me)||rid!==run)return;$('cs').textContent='拼起來！';for(let i=0;i<n;i++){const[x,y,r]=tgt[i];$('pc'+i).style.transform=`translate(${fx(x)}px,${fx(y)}px) rotate(${r}deg)`}
+      await wait(1800);if(!live(me)||rid!==run)return;$('lab').setAttribute('opacity',1);$('cs').textContent=n>=16?'好像長方形！':'有點像長方形'})()};
   draw();
   return{fill(){}};
 }
@@ -393,7 +405,8 @@ $('prev').onclick=()=>{if(cur>0)go(cur-1)};
 $('say').onclick=()=>{const s=S[cur];let t=s.t+'。'+s.x;if(s.qs&&$('q').innerHTML)t+='。'+s.qs[qi].p;speak(t)};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 go(0);
-}
+window.__boot=1;
+})();
 </script>
 </body>
 </html>
