@@ -1,0 +1,14 @@
+{
+  "name": "六下數學小步走",
+  "short_name": "六下數學",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F2F5F8",
+  "theme_color": "#7A3E8E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
