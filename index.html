@@ -12,234 +12,219 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>省三國小潛能教室</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* Layout: the same squared exercise-book page as the lessons; one shelf of material cards per subject. */
 :root{
   --paper:#F2F5F8; --grid:#E2E9F0; --card:#FFFFFF; --ink:#1D2A3A; --mute:#566577; --line:#CCD6E0;
-  --accent:#1D6F8F; --accent-soft:#E0EFF5; --on-accent:#FFFFFF;
-  --math:#2F6FB8; --chinese:#B0436F; --special:#3E7D2F; --other:#7A5C3E;
-  --star:#C98A00;
+  --accent:#1D6F8F; --on-accent:#FFFFFF; --star:#9A6A00;
   --display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --num:"Atkinson Hyperlegible","Noto Sans TC","PingFang TC",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root{
   --paper:#121920; --grid:#1A232C; --card:#1A242F; --ink:#E6EDF4; --mute:#9DAEBF; --line:#33424F;
-  --accent:#5DB6D3; --accent-soft:#18323D; --on-accent:#0B1A21; --star:#F0C24F; color-scheme:dark;
+  --accent:#5DB6D3; --on-accent:#0B1A21; --star:#F0C24F; color-scheme:dark;
 }}
-:root[data-theme="dark"]{
-  --paper:#121920; --grid:#1A232C; --card:#1A242F; --ink:#E6EDF4; --mute:#9DAEBF; --line:#33424F;
-  --accent:#5DB6D3; --accent-soft:#18323D; --on-accent:#0B1A21; --star:#F0C24F; color-scheme:dark;
-}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html{font-size:20px;-webkit-text-size-adjust:100%}
 body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0px)}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0}
+p{margin:0}
+svg{width:1.1em;height:1.1em;flex:none}
 
 .top{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top-in{max-width:1200px;margin:0 auto;padding:.9rem 16px;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.mark{width:2.6rem;height:2.6rem;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.35rem;flex:none}
-.top h1{font-size:1.7rem}
-.top p{margin:0;color:var(--mute);font-size:.9rem}
+.top-in{max-width:1100px;margin:0 auto;padding:.8rem 16px;display:flex;align-items:center;min-height:4.6rem}
+.mark{width:2.6rem;height:2.6rem;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.35rem;flex:none;margin-right:.9rem}
+.top h1{font-size:1.6rem}
+.top p{color:var(--mute);font-size:.9rem}
+.back{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;min-height:2.8rem;padding:.2rem 1rem .2rem .6rem;font-weight:700;margin-right:1rem;white-space:nowrap;flex:none}
+.back svg{margin-right:.2rem}
 
-main{max-width:1200px;margin:0 auto;padding-inline:16px;padding-block:1.2rem 3rem}
-.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem 1.1rem;min-height:2.6rem;font-weight:700}
-.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+main{max-width:1100px;margin:0 auto;padding:1.4rem 16px 3rem}
+.shelf{margin-bottom:2.2rem}
+.shelf>h2{font-size:1.3rem;margin-bottom:.7rem}
+.hint{color:var(--mute);font-size:.9rem}
 
-.shelf{margin-bottom:1.8rem}
-.shelf-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.7rem}
-.shelf-head h2{font-size:1.4rem;color:var(--c)}
-.shelf-head span{color:var(--mute);font-size:.85rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;min-height:100%}
-.card-head{background:var(--c);color:#fff;padding:.75rem 1rem;display:flex;gap:.8rem;align-items:center}
-.card-grade{font-family:var(--num);font-weight:700;font-size:1.9rem;line-height:1}
-.card-title{font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.3}
-.card-body{padding:.8rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
-.card-meta{display:flex;gap:.4rem;flex-wrap:wrap}
-.pill{font-size:.75rem;border:1.5px solid var(--line);border-radius:999px;padding:.05rem .6rem;color:var(--mute)}
-.card-desc{font-size:.9rem;color:var(--mute);margin:0}
-.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;border-radius:12px;background:var(--c);color:#fff;font-weight:700;padding:.4rem 1rem}
-.go svg{width:1.1em;height:1.1em}
-.card:hover .go{filter:brightness(1.08)}
-.card-link{color:inherit;text-decoration:none}
-.card-acts{margin-top:auto;display:flex;flex-direction:column;gap:.5rem}
-.card-acts .go{margin-top:0;text-decoration:none}
-.card-acts.two{flex-direction:row}.card-acts.two .go{flex:1}
-.go-alt{background:var(--card)!important;color:var(--c)!important;border:2px solid var(--c)}
-.dk-go{margin-top:auto;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.dk-grades[hidden]{display:none!important}.dk-grades{display:flex}
-.drill{border:2px solid var(--c);border-radius:12px;background:var(--card)}
-.drill>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.7rem;font-weight:700;color:var(--c);padding:.3rem 1rem}
-.drill>summary::-webkit-details-marker{display:none}
-.drill>summary::after{content:"▾";font-size:.9em;transition:transform .15s}
-.drill[open]>summary::after{transform:rotate(180deg)}
-.drill-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;padding:0 .5rem .55rem}
-.drill-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:3.2rem;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--ink);text-decoration:none;font-weight:700;text-align:center;padding:.3rem}
-.drill-links a small{font-weight:400;color:var(--mute);font-size:.75rem}
-.drill-links a:hover{background:color-mix(in srgb,var(--c) 22%,var(--card))}
-.later{margin-top:1.8rem}
-.dk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.dk-card{display:flex;flex-direction:column;gap:.5rem;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:1rem;text-decoration:none;color:var(--ink)}
-.dk-link:hover{border-color:var(--c)}
-.dk-top{display:flex;gap:.8rem;align-items:center}
-.dk-top b{display:block;font-size:1.15rem}.dk-top small{color:var(--mute);font-size:.85rem}
-.dk-ic{width:3rem;height:3rem;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:1.4rem;font-family:var(--num)}
-.dk-pick{margin:.2rem 0 0;font-size:.85rem;color:var(--mute)}
-.dk-grades{display:flex;flex-wrap:wrap;gap:.45rem}
-.dk-g{min-width:3.4rem;min-height:2.6rem;display:grid;place-items:center;border-radius:10px;border:2px solid var(--c);color:var(--c);font-weight:700;text-decoration:none;font-family:var(--num)}
-.dk-g:hover{background:var(--c);color:#fff}
-.prog{display:grid;gap:.3rem}.pbar{height:.55rem;background:var(--grid);border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--c);border-radius:99px}.prog-t{font-size:.8rem;color:var(--mute)}
-.star-line{display:flex;align-items:baseline;gap:.3rem;flex-wrap:wrap}
-.star-n{color:var(--star);font-family:var(--num);font-weight:700;font-size:1.15rem}
-.badge-pill{margin-left:auto;border:2px solid var(--star);border-radius:999px;padding:0 .6rem;font-size:.75rem;font-weight:700}
-.star-total{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem 1.2rem;margin-bottom:1rem}
-.st-big{font-family:var(--num);font-weight:700;font-size:2rem;color:var(--star)}
-.st-big small{font-size:.9rem;color:var(--mute)}
-.st-rows{display:flex;gap:.5rem;flex-wrap:wrap;flex:1}
-.st-chip{border:2px solid var(--c);border-radius:999px;padding:.1rem .8rem;font-size:.9rem;font-family:var(--num);font-weight:700}
-.st-chip b{color:var(--c);margin-right:.2rem}
-.empty{border:2px dashed var(--line);border-radius:16px;padding:1rem 1.2rem;color:var(--mute);background:var(--card)}
+/* 學期切換 */
+.sem{display:grid;grid-template-columns:1fr 1fr;max-width:26rem;border:2px solid var(--accent);border-radius:14px;overflow:hidden;background:var(--card);margin-bottom:1.3rem}
+.sem a{display:grid;place-items:center;min-height:3.1rem;font-weight:700;font-size:1.1rem}
+.sem a[aria-current]{background:var(--accent);color:var(--on-accent)}
 
-.help{margin-top:1.4rem;background:transparent;border:1px dashed var(--line);border-radius:11px;padding:.5rem .8rem;font-size:11px;line-height:1.5;color:var(--mute)}
-.help h2{font-size:11px;font-weight:700;margin:0 0 .15rem;color:var(--mute)}
-.help ol{margin:0;padding-left:1.2rem}
-.help li{margin:0}
-.help .card-desc{font-size:11px!important;margin-top:.15rem!important}
-.foot{color:var(--mute);font-size:.8rem;margin-top:1.4rem}
-@media (max-width:640px){html{font-size:18px}.top h1{font-size:1.45rem}}
+/* 選年級 */
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:1rem}
+.gcard{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:9.4rem;border-radius:18px;background:var(--c);color:#fff;padding:1rem .8rem}
+.gcard b{font-family:var(--display);font-size:2rem;line-height:1.25}
+.gcard span{font-size:.95rem}
+.gcard.off{background:var(--card);color:var(--mute);border:2px dashed var(--line)}
+
+/* 年級頁：大項 */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-gap:.8rem;margin-bottom:1.3rem}
+.cat{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:5.2rem;border-radius:16px;border:3px solid var(--c);background:var(--card);padding:.5rem}
+.cat b{font-family:var(--display);font-size:1.35rem;line-height:1.3}
+.cat small{font-size:.8rem;color:var(--mute)}
+.cat[aria-current]{background:var(--c);color:#fff}
+.cat[aria-current] small{color:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-gap:1rem}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card-head{background:var(--c);color:#fff;padding:.75rem 1rem;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.35}
+.card-body{padding:.8rem 1rem 1rem;display:flex;flex-direction:column;flex:1}
+.unit{color:var(--mute);font-size:.95rem;margin-bottom:.8rem}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:2.9rem;border-radius:12px;background:var(--c);color:#fff;font-weight:700;padding:.3rem 1rem}
+.wide{padding:0}
+.wide .card-body{padding:1.1rem 1.2rem 1.2rem}
+.wide .card-head{font-size:1.5rem;padding:.9rem 1.2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:.8rem;max-width:34rem}
+.two .go{min-height:3.4rem;font-size:1.15rem}
+.go-alt{background:var(--card);color:var(--ink);border:2px solid var(--c)}
+.prog{margin-bottom:1rem;max-width:34rem}
+.pbar{height:.6rem;background:var(--grid);border-radius:99px;overflow:hidden;margin:.2rem 0}
+.pbar i{display:block;height:100%;background:var(--c)}
+.prog span{font-size:.85rem;color:var(--mute)}
+.prog .stars{color:var(--star);font-family:var(--num);font-weight:700;font-size:1.15rem}
+.extra{margin-top:1rem}
+
+.drills{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-gap:.8rem}
+.drill{display:flex;align-items:center;min-height:4rem;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:.5rem .8rem;font-weight:700}
+.drill i{font-style:normal;font-family:var(--num);width:2.5rem;height:2.5rem;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.15rem;margin-right:.7rem;flex:none}
+.fold{border:2px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:2.2rem;padding:0 1rem}
+.fold summary{display:flex;align-items:center;min-height:3.2rem;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary svg{margin-left:auto;transform:rotate(90deg)}
+.fold[open] summary svg{transform:rotate(-90deg)}
+.fold .drills{padding-bottom:1rem}
+.help{border-top:1px solid var(--line);padding-top:.8rem;font-size:.75rem;color:var(--mute)}
+@media (max-width:640px){html{font-size:18px}.top h1{font-size:1.35rem}.grades{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <div class="mark" aria-hidden="true">學</div>
-    <div><h1 id="site-title"></h1><p id="site-sub"></p></div>
-  </div>
-</header>
-<main>
- <nav class="tabs" id="tabs" aria-label="科目"></nav>
-  <div id="shelves"></div>
-  <section class="help">
-    <h2>把潛能教室放到 iPad 主畫面</h2>
-    <ol>
-      <li>用 Safari 打開這一頁。</li>
-      <li>點上方的「分享」按鈕（方框加向上的箭頭）。</li>
-      <li>選「加入主畫面」，再按「新增」。</li>
-    </ol>
-    <p class="card-desc" style="margin-top:.5rem">每一份教材也可以分開加入主畫面。學習進度存在這台 iPad 上，下次打開會接著做。</p>
-  </section>
-  <div id="later" class="later"></div>
-  <p class="foot" id="foot"></p>
-</main>
+<header class="top"><div class="top-in" id="top"></div></header>
+<main id="main"></main>
 <script>
+(function(){'use strict';
 /* ===== 老師只要改這裡 =====
-   新增教材：在 MATERIALS 加一行，path 要和 GitHub 上的 repository 名稱一樣，最後加「/」；key 是那份教材存進度用的名稱（有的話才填）。
-   還沒做好的教材可以先寫 ready:false，會顯示「準備中」。 */
-const SITE={title:'省三國小潛能教室',sub:'每天進步一點點，自己學也做得到！'};
-const SUBJECTS=[
-  {id:'math',name:'數學',color:'var(--math)'},
-  {id:'chinese',name:'語文',color:'var(--chinese)'},
-  {id:'special',name:'特殊需求',color:'var(--special)'}
+   新增教材：在 MATERIALS 加一行。
+   grade：'6上' 是六上，'6下' 是六下。
+   group：不寫是「數學小步走」，'concept' 是「動畫概念闖關」，'interactive' 是「互動學習」。
+   tags：只會顯示第一個（單元名稱）。key：那份教材存進度用的名稱，有的話才填。
+   某個年級沒有那一類教材，那個大項就不會出現；整個學期都沒有教材，首頁會顯示「準備中」。
+   特殊需求的教材在下面的 SPECIAL。 */
+var SITE={title:'省三國小潛能教室',sub:'每天進步一點點，自己學也做得到！'};
+var CATS=[
+  {id:'steps',name:'數學小步走',note:'跟著課本一步一步學',color:'#1D6F8F'},
+  {id:'concept',name:'動畫概念闖關',note:'看動畫弄懂概念',color:'#B4531B'},
+  {id:'interactive',name:'互動學習',note:'邊看邊做，答對往下走',color:'#6A4BA8'}
 ];
-const MATERIALS=[
-  {subject:'math',grade:'1上',color:'#C2570C',title:'一上數學小步走',tags:['翰林','9 單元','互動教學＋評量'],desc:'10 以內的數、比長短、順序與多少、分與合、認識形狀、10 以內的加減法、30 以內的數、時間。有自動朗讀，每關分「我看・我懂・我做・我會」四小步。',path:'math-g1a/',key:'math1a-v1',ready:true},
-  {subject:'math',grade:'2上',color:'#6A4BA8',title:'二上數學小步走',tags:['康軒','10 單元','互動教學＋評量'],desc:'200 以內的數、直式加減、量長度、加減關係、面積比較、兩步驟加減、2～9 的乘法、幾時幾分、容量與重量。有自動朗讀，每關分「我看・我懂・我做・我會」四小步。',path:'math-g2a/',key:'math2a-v1',ready:true},
-  {subject:'math',grade:'3上',color:'#A3345A',title:'三上數學小步走',tags:['康軒','9 單元','互動教學＋評量'],desc:'10000 以內的數、四位數加減、毫米、乘法、角、面積、除法、公升和毫升、分數。每關分「我看・我懂・我做・我會」四小步。',path:'math-g3a/',key:'math3a-v1',ready:true},
-  {subject:'math',grade:'5上',color:'#2E6B3F',title:'五上數學小步走',tags:['翰林','10 單元','基礎／進階兩種模式'],desc:'折線圖、因數倍數、平面圖形、立體形體、四則運算、分數加減、面積、乘以幾分之一、扇形。程度好的學生可以用進階模式：確認重點後直接挑戰。',path:'math-g5a/',key:'math5a-v1',ready:true},
-  {subject:'math',grade:'5上',color:'#B4631B',title:'面積變形魔法',tags:['單元 8・面積'],path:'area-magic/',group:'concept',ready:true},
-  {subject:'math',grade:'5上',color:'#1D6FC0',title:'動物村的分數大冒險',tags:['單元 9・乘以幾分之一'],path:'fraction-village/',group:'concept',ready:true},
-  {subject:'math',grade:'5上',color:'#C2410C',title:'尋找隱藏的扇形',tags:['扇形・圓心角'],path:'sector-hunt/',group:'concept',ready:true},
-  {subject:'math',grade:'6上',color:'#1D6F8F',title:'六上數學小步走',tags:['康軒','9 單元','互動教學＋評量'],desc:'最大公因數、分數除法、比與比值、圓面積、速率、比例尺……每關分「我看・我懂・我做・我會」四小步。',path:'math-g6a/',key:'math6a-v1',ready:true},
-  {subject:'math',grade:'6上',color:'#2B7F73',title:'圓滾一圈有多長？',tags:['單元 6・圓周長與扇形周長','6-1・6-2・6-3'],path:'circle-roll/',group:'concept',ready:true},
-  {subject:'math',grade:'6上',color:'#5E7F1F',title:'圓形變長方形！',tags:['單元 7・圓面積與扇形面積','7-1・7-2'],path:'circle-cut/',group:'concept',ready:true},
-  {subject:'math',grade:'6上',color:'#C9502A',title:'誰是速度之王？',tags:['單元 8・認識速率','8-1・8-2・8-3'],path:'speed-king/',group:'concept',ready:true},
-  {subject:'math',grade:'6上',color:'#1F6FB8',title:'放大圖、縮圖與比例尺',tags:['單元 9・放大圖、縮圖與比例尺'],path:'scale-magic/',group:'concept',ready:true},
-  {subject:'math',grade:'5A',color:'#2E6B3F',title:'小步走複習站 B組',path:'g5a-review-b/',group:'interactive',ready:true},
-  {subject:'math',grade:'6A',color:'#2F6FB8',title:'圓周長與扇形周長',path:'g6a-circumference/',group:'interactive',ready:true},
-  {subject:'math',grade:'6A',color:'#2A9D8F',title:'圓面積與扇形面積',path:'g6a-circle-area/',group:'interactive',ready:true},
-  {subject:'math',grade:'6A',color:'#D9623F',title:'認識速率',path:'g6a-speed/',group:'interactive',ready:true},
-  {subject:'math',grade:'6A',color:'#8A5CC2',title:'放大圖、縮圖與比例尺',path:'g6a-scale/',group:'interactive',ready:true},
-  {subject:'special',grade:'構音',color:'#C2410C',title:'構音冒險島',tags:['9 座島・37 關','語音辨識','嘴型動畫'],desc:'依發音部位設計 9 座島，依序解鎖闖關。每關四步驟：聽聽看、跟我說、自己說、挑戰句；說錯會看嘴型、聽示範再試，拿星星和寶物，並留下學習紀錄。',path:'articulation/',ready:true},
-  {subject:'special',grade:'老師',color:'#0E6E66',title:'構音問題評估',tags:['老師使用','詞彙・韻母・短句'],desc:'精簡版約 10–15 分鐘（每個聲母 2 詞＋3 句），也可選完整版。學生看圖說詞，語音辨識自動比對替代、省略，老師逐題確認，最後產出評估結果表與錯誤型態分析，可列印或複製到 IEP。',path:'articulation/assess.html',ready:true}
+var GRADES=[
+  {n:'1',name:'一年級',short:'一',color:'#B8500B'},
+  {n:'2',name:'二年級',short:'二',color:'#6A4BA8'},
+  {n:'3',name:'三年級',short:'三',color:'#A3345A'},
+  {n:'5',name:'五年級',short:'五',color:'#2E6B3F'},
+  {n:'6',name:'六年級',short:'六',color:'#1D6F8F'}
+];
+var MATERIALS=[
+  {subject:'math',grade:'1上',title:'一上數學小步走',path:'math-g1a/',key:'math1a-v1',ready:true},
+  {subject:'math',grade:'2上',title:'二上數學小步走',path:'math-g2a/',key:'math2a-v1',ready:true},
+  {subject:'math',grade:'3上',title:'三上數學小步走',path:'math-g3a/',key:'math3a-v1',ready:true},
+  {subject:'math',grade:'5上',title:'五上數學小步走',path:'math-g5a/',key:'math5a-v1',ready:true},
+  {subject:'math',grade:'5上',title:'小步走複習站 B組',path:'g5a-review-b/',ready:true},
+  {subject:'math',grade:'5上',group:'concept',title:'面積變形魔法',tags:['單元 8・面積'],path:'area-magic/',ready:true},
+  {subject:'math',grade:'5上',group:'concept',title:'動物村的分數大冒險',tags:['單元 9・乘以幾分之一'],path:'fraction-village/',ready:true},
+  {subject:'math',grade:'5上',group:'concept',title:'尋找隱藏的扇形',tags:['扇形・圓心角'],path:'sector-hunt/',ready:true},
+  {subject:'math',grade:'6上',title:'六上數學小步走',path:'math-g6a/',key:'math6a-v1',ready:true},
+  {subject:'math',grade:'6上',group:'concept',title:'圓滾一圈有多長？',tags:['單元 6・圓周長與扇形周長'],path:'circle-roll/',ready:true},
+  {subject:'math',grade:'6上',group:'concept',title:'圓形變長方形！',tags:['單元 7・圓面積與扇形面積'],path:'circle-cut/',ready:true},
+  {subject:'math',grade:'6上',group:'concept',title:'誰是速度之王？',tags:['單元 8・認識速率'],path:'speed-king/',ready:true},
+  {subject:'math',grade:'6上',group:'concept',title:'放大圖、縮圖與比例尺',tags:['單元 9・放大圖、縮圖與比例尺'],path:'scale-magic/',ready:true},
+  {subject:'math',grade:'6上',group:'interactive',title:'圓周長與扇形周長',path:'g6a-circumference/',ready:true},
+  {subject:'math',grade:'6上',group:'interactive',title:'圓面積與扇形面積',path:'g6a-circle-area/',ready:true},
+  {subject:'math',grade:'6上',group:'interactive',title:'認識速率',path:'g6a-speed/',ready:true},
+  {subject:'math',grade:'6上',group:'interactive',title:'放大圖、縮圖與比例尺',path:'g6a-scale/',ready:true}
+];
+var SPECIAL=[
+  {title:'構音冒險島',path:'articulation/',icon:'音',color:'#B8400C'},
+  {title:'構音問題評估（老師用）',path:'articulation/assess.html',icon:'師',color:'#0E6E66'}
 ];
 /* ========================= */
+/* 把上面的寫法整理成程式用的格式：id 是 '6a'（六上）、'6b'（六下） */
+MATERIALS=MATERIALS.filter(function(m){return m.ready;}).map(function(m){
+  m.id=m.grade.charAt(0)+(/下|B/.test(m.grade)?'b':'a');m.cat=m.group||'steps';m.unit=m.tags?m.tags[0]:'';return m;});
 
-const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
-document.getElementById('site-title').textContent=SITE.title;
-document.getElementById('site-sub').textContent=SITE.sub;
-document.title=SITE.title;
-let filter='all';
-try{filter=localStorage.getItem('portal-filter')||'all';}catch(e){}
-/* progress saved by each material on this iPad (same github.io address, so it can be read here) */
+/* 在電腦上直接打開這個檔案時，連結會連到正式網站 */
+var BASE=location.hostname==='seteacherko.github.io'?'':'https://seteacherko.github.io/';
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+var BACK=ARROW.replace('M9 18l6-6-6-6','M15 18l-6-6 6-6');
+function $(id){return document.getElementById(id);}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+function sess(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
+function of(g){return MATERIALS.filter(function(m){return m.id===g;});}
+/* 2～7 月先顯示下學期（下學期已經有教材才會），其他月份先顯示上學期 */
+function nowSem(){var mo=new Date().getMonth()+1;return mo>=2&&mo<=7&&MATERIALS.some(function(m){return m.id.charAt(1)==='b';})?'b':'a';}
 function sumOf(m){if(!m.key)return null;try{return (JSON.parse(localStorage.getItem(m.key)||'{}')||{}).sum||null;}catch(e){return null;}}
-function progBlock(m){
-  if(!m.key)return '';const s=sumOf(m);
-  if(!s)return '<div class="prog"><span class="prog-t">還沒開始</span></div>';
-  const q=s.units.filter(x=>x.last).length;
-  const star=s.maxStars?`<div class="star-line"><span class="star-n">★ ${s.stars||0}</span><span class="prog-t"> 顆星</span>${s.badge?`<span class="badge-pill">${s.badge}</span>`:''}</div>`:'';
-  return `<div class="prog">${star}<div class="pbar"><i style="width:${s.pct}%"></i></div><span class="prog-t">完成 ${s.pct}%・評量做過 ${q} / ${s.units.length} 個單元</span></div>`;
+
+function drill(icon,name,color,path){return '<a class="drill" style="--c:'+color+'" href="'+BASE+path+'"><i>'+icon+'</i>'+name+'</a>';}
+
+function home(sem){
+  document.title=SITE.title;
+  $('top').innerHTML='<div class="mark" aria-hidden="true">學</div><div><h1>'+SITE.title+'</h1><p>'+SITE.sub+'</p></div>';
+  var h='<section class="shelf"><h2>數學・選你的年級</h2><nav class="sem" aria-label="學期">'+
+    [['a','上學期'],['b','下學期']].map(function(s){return '<a href="#'+s[0]+'"'+(s[0]===sem?' aria-current="true"':'')+'>'+s[1]+'</a>';}).join('')+'</nav><div class="grades">'+
+    GRADES.map(function(g){
+      var name=g.short+(sem==='a'?'上':'下');
+      if(!of(g.n+sem).length)return '<div class="gcard off"><b>'+name+'</b><span>準備中</span></div>';
+      return '<a class="gcard" style="--c:'+g.color+'" href="#'+g.n+sem+'"><b>'+name+'</b><span>'+g.name+'</span></a>';
+    }).join('')+'</div></section>';
+  h+='<details class="fold"><summary>特殊需求'+ARROW+'</summary><div class="drills">'+SPECIAL.map(function(s){return drill(s.icon,s.title,s.color,s.path);}).join('')+'</div></details>';
+  h+='<p class="help">放到 iPad 主畫面：用 Safari 打開這一頁 → 點「分享」→「加入主畫面」。學習進度存在這台 iPad 上。</p>';
+  $('main').innerHTML=h;
 }
-/* stars from every grade on this iPad, shown at the top */
-function starTotal(){
-  const rows=MATERIALS.filter(m=>m.ready&&m.key).map(m=>({m,s:sumOf(m)}));const tot=rows.reduce((a,r)=>a+((r.s&&r.s.stars)||0),0);
-  return `<section class="star-total"><div class="st-big">★ ${tot}<small> 顆星</small></div><div class="st-rows">${rows.map(r=>`<span class="st-chip" style="--c:var(--${r.m.subject})"><b>${r.m.grade}</b><span class="star-n" style="font-size:1em">★ ${(r.s&&r.s.stars)||0}</span></span>`).join('')}</div><span class="prog-t">所有年級加起來的星星（這台 iPad）</span></section>`;
+
+function stepCard(m){
+  var s=sumOf(m),p='';
+  if(s){var q=s.units.filter(function(x){return x.last;}).length;
+    p='<div class="prog"><span class="stars">★ '+(s.stars||0)+'</span><div class="pbar"><i style="width:'+s.pct+'%"></i></div><span>完成 '+s.pct+'%・評量做過 '+q+' / '+s.units.length+' 個單元</span></div>';
+  }else p='<div class="prog"><span>還沒開始</span></div>';
+  return '<div class="card wide"><div class="card-head">'+m.title+'</div><div class="card-body">'+p+
+    '<div class="two"><a class="go" href="'+BASE+m.path+'">學習'+ARROW+'</a><a class="go go-alt" href="'+BASE+m.path+'#progress">評量'+ARROW+'</a></div></div></div>';
 }
-function card(m,s){
-  const head=`<div class="card-head"><span class="card-grade">${m.grade}</span><span class="card-title">${m.title}</span></div>`;
-  /* 年級教材：「學習」到教材首頁、「評量」到學習紀錄（每個單元都有「去做評量」）；其他教材只有一個「開始學習」 */
-  const acts=m.key?`<div class="card-acts two"><a class="go" href="${m.path}">學習${ARROW}</a><a class="go go-alt" href="${m.path}#progress">評量${ARROW}</a></div>`:`<div class="card-acts"><a class="go" href="${m.path}">開始學習${ARROW}</a></div>`;
-  const body=`<div class="card-body">${m.tags?`<div class="card-meta">${m.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>`:''}
-    ${m.desc?`<p class="card-desc">${m.desc}</p>`:''}
-    ${progBlock(m)}
-    ${m.ready?acts:'<span class="pill" style="margin-top:auto;align-self:flex-start">準備中</span>'}</div>`;
-  return m.ready?`<div class="card" style="--c:${m.color||s.color}"><a class="card-link" href="${m.path}">${head}</a>${body}</div>`:`<div class="card" style="--c:${m.color||s.color};opacity:.7">${head}${body}</div>`;
+function card(m){return '<a class="card" href="'+BASE+m.path+'"><div class="card-head">'+m.title+'</div><div class="card-body">'+(m.unit?'<p class="unit">'+m.unit+'</p>':'')+'<span class="go">開始'+ARROW+'</span></div></a>';}
+
+function gradePage(g,sem,want){
+  var id=g.n+sem,list=of(id),name=g.short+(sem==='a'?'上':'下');
+  var cats=CATS.filter(function(c){return list.some(function(m){return m.cat===c.id;});});
+  var pick=want||store('portal-cat-'+id),cur=cats.filter(function(c){return c.id===pick;})[0]||cats[0];
+  if(want)store('portal-cat-'+id,cur.id);
+  document.title=name+'數學';
+  $('top').innerHTML='<a class="back" href="#'+sem+'">'+BACK+'換年級</a><h1>'+name+'數學</h1>';
+  var h='';
+  if(cats.length>1)h+='<nav class="cats" aria-label="教材種類">'+cats.map(function(c){return '<a class="cat" data-cat="'+c.id+'" style="--c:'+c.color+'" href="#'+id+'/'+c.id+'"'+(c===cur?' aria-current="true"':'')+'><b>'+c.name+'</b><small>'+c.note+'</small></a>';}).join('')+'</nav>';
+  var items=list.filter(function(m){return m.cat===cur.id;}),big=items.filter(function(m){return m.key;}),small=items.filter(function(m){return !m.key;});
+  h+='<section class="shelf" style="--c:'+cur.color+'">'+big.map(stepCard).join('')+(small.length?'<div class="cards'+(big.length?' extra':'')+'">'+small.map(card).join('')+'</div>':'')+'</section>';
+  /* 九九乘法的紀錄存在各年級上學期的教材裡，上下學期都連到同一處，紀錄才會接續 */
+  h+='<section class="shelf"><h2>計算練功房</h2><div class="drills">'+
+    drill('×','九九乘法精熟','#2F6FB8','math-g'+g.n+'a/#times')+drill('±','加減特訓站','#1B7680','MATH-ADDSUB/')+
+    drill('10','十的分解合成','#3A7262','MATH-TEN/')+drill('時','小小時鐘教室','#2B5D8A','MATH-CLOCK/')+'</div></section>';
+  $('main').innerHTML=h;
+  /* 換大項時不增加「上一頁」的紀錄，按上一頁就會直接回到選年級 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'),function(a){a.onclick=function(e){e.preventDefault();location.replace(a.getAttribute('href'));};});
 }
+
 function render(){
-  document.getElementById('tabs').innerHTML=[{id:'all',name:'全部'},...SUBJECTS].map(s=>`<button class="tab" type="button" data-f="${s.id}" aria-pressed="${s.id===filter}">${s.name}</button>`).join('');
-  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;try{localStorage.setItem('portal-filter',filter);}catch(e){}render();});
-  const block=(s,name,note,list)=>`<section class="shelf" style="--c:${s.color}"><div class="shelf-head"><h2>${name}</h2><span>${note||list.filter(m=>m.ready).length+' 份教材'}</span></div>
-      ${list.length?`<div class="cards">${list.map(m=>card(m,s)).join('')}</div>`:'<div class="empty">教材準備中，之後會放在這裡。</div>'}</section>`;
-  /* 數學分成四區：數學小步走（各年級課本單元）、動畫概念闖關（group:'concept'）、互動學習（group:'interactive'，卡片名稱用「6A＋單元名稱」，不放說明）、計算練功房捷徑（在下面 drillShelf） */
-  const shelf=s=>{
-    const list=MATERIALS.filter(m=>m.subject===s.id);
-    if(s.id!=='math')return block(s,s.name,'',list);
-    const steps=list.filter(m=>!m.group),concept=list.filter(m=>m.group==='concept'),inter=list.filter(m=>m.group==='interactive');
-    return block(s,'數學小步走','各年級課本單元・我看・我懂・我做・我會',steps)+(concept.length?block(s,'動畫概念闖關','看動畫弄懂公式・答對才過關',concept):'')+(inter.length?block(s,'互動學習','動畫教學・答對才往下・有學習紀錄',inter):'');
-  };
-  /* 還沒有教材的科目，放到頁面最下面（「放到 iPad 主畫面」說明的下面）；有教材了就會自動回到上面 */
-  const shown=SUBJECTS.filter(s=>filter==='all'||filter===s.id),has=s=>MATERIALS.some(m=>m.subject===s.id&&m.ready);
-  /* 計算練功房捷徑：放在數學下面。每張卡只有一個「進入」：
-     九九乘法的進度存在各年級教材裡，所以會進到這台 iPad 最近用過的那個年級；還沒用過任何年級時，才請學生先選年級。
-     加減特訓站、十的分解合成、小小時鐘教室是獨立教材（MATH-ADDSUB、MATH-TEN、MATH-CLOCK），直接連過去 */
-  const grades=MATERIALS.filter(m=>m.subject==='math'&&m.ready&&m.key);
-  const gchips=hash=>`<div class="dk-grades" hidden><p class="dk-pick">先選你的年級：</p>${grades.map(m=>`<a class="dk-g" style="--c:${m.color}" href="${m.path}#${hash}">${m.grade}</a>`).join('')}</div>`;
-  const drillShelf=(filter==='all'||filter==='math')?`<section class="shelf drill-shelf" style="--c:var(--math)"><div class="shelf-head"><h2>計算練功房捷徑</h2><span>選一個開始練習</span></div>
-    <div class="dk-cards">
-      <div class="dk-card"><div class="dk-top"><span class="dk-ic">×</span><div><b>九九乘法精熟</b><small>順序・亂序・乘數挖空・小測驗</small></div></div>${gchips('times')}<button class="go dk-go" type="button" data-drill="times">進入${ARROW}</button></div>
-      <div class="dk-card" style="--c:#1F8A93"><div class="dk-top"><span class="dk-ic">±</span><div><b>加減特訓站</b><small>二到四位數直式加減・回合練習・學習紀錄</small></div></div><a class="go dk-go" href="MATH-ADDSUB/">進入${ARROW}</a></div>
-      <div class="dk-card" style="--c:#3F7D6B"><div class="dk-top"><span class="dk-ic">10</span><div><b>十的分解合成</b><small>用十格板分一分、合一合</small></div></div><a class="go dk-go" href="MATH-TEN/">進入${ARROW}</a></div>
-      <div class="dk-card" style="--c:#2B5D8A"><div class="dk-top"><span class="dk-ic">時</span><div><b>小小時鐘教室</b><small>步驟教學・撥時鐘・看時鐘・小測驗</small></div></div><a class="go dk-go" href="MATH-CLOCK/">進入${ARROW}</a></div>
-    </div></section>`:'';
-  const ordered=shown.filter(s=>has(s)||filter!=='all');
-  document.getElementById('shelves').innerHTML=ordered.map(s=>shelf(s)+(s.id==='math'?drillShelf:'')).join('');
-  document.getElementById('later').innerHTML=filter==='all'?shown.filter(s=>!has(s)).map(shelf).join(''):'';
-  document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{
-    const recent=grades.map(m=>({m,t:(sumOf(m)||{}).t||0})).filter(x=>x.t).sort((a,b)=>b.t-a.t)[0];
-    if(recent){location.href=recent.m.path+'#'+b.dataset.drill;return;}
-    const g=b.parentElement.querySelector('.dk-grades');g.hidden=false;b.hidden=true;});
+  var hs=location.hash.slice(1),m=/^([1-6])([ab])(?:\/(\w+))?$/.exec(hs);
+  var g=m&&GRADES.filter(function(x){return x.n===m[1];})[0];
+  if(g&&of(m[1]+m[2]).length){sess('portal-last',m[1]+m[2]);gradePage(g,m[2],m[3]);}
+  else{sess('portal-last','');home(m?m[2]:hs==='b'||hs==='a'?hs:nowSem());}
 }
+/* 從教材按「回首頁」回來時，直接回到剛才的年級 */
+var last=sess('portal-last');
+if(!location.hash&&last&&document.referrer.indexOf(location.origin+'/')===0)history.replaceState(null,'','#'+last);
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
 render();
-document.getElementById('foot').textContent=`${SITE.title}・共 ${MATERIALS.filter(m=>m.ready).length} 份教材`;
+})();
 </script>
 </body>
 </html>
