@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115B-6K 環遊世界任務</title>
+<meta name="claude:search" content="六年級下學期數學複習遊戲。學生選一個動物代號，飛到法國、秘魯、義大利、杜拜、澳洲、荷蘭，看動畫、三選一答題，馬上看到對錯和提示，完成最終任務就在護照蓋章。有星星、錯題再挑戰、計算機和老師查看紀錄。像闖關測驗遊戲。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* 整個遊戲固定一種配色（白天的海洋和航空信），不隨深色模式改變 */
+:root{color-scheme:light;--sea:#0f5a70;--sea2:#0b4657;--foam:#d7eef0;--paper:#fff;--ink:#1c2b3a;--soft:#51606e;--red:#d2453b;--navy:#1d3f72;--yel:#ffd23f;--ok:#177a45;--okBg:#dcf6e7;--noBg:#fde3e0;--c:#1a6f97}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:500 18px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,label:focus-within{outline:4px solid var(--yel);outline-offset:3px}
+h2,h3,p{margin:0}
+.air{height:10px;background:repeating-linear-gradient(115deg,var(--red) 0 22px,#fff 22px 36px,var(--navy) 36px 58px,#fff 58px 72px)}
+.app{max-width:1360px;margin:0 auto;padding:10px clamp(16px,2vw,24px) 18px;display:flex;flex-direction:column;gap:12px;min-height:calc(100% - 10px)}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:900;margin:0;flex:1 1 200px;line-height:1.2;color:#fff}
+.bar{flex:2 1 160px;height:16px;border-radius:99px;background:var(--sea2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.pill{min-height:44px;border-radius:99px;border:0;background:#fff;display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:700;font-size:16px}
+.pill svg{width:22px;height:22px}.pill b{font-size:22px;line-height:1}
+.pill[aria-pressed=false]{background:var(--foam);color:#41626e;text-decoration:line-through}
+#km{background:var(--sea2);color:#fff}
+main{flex:1}
+.scene{display:block;width:100%;height:100%}
+.btn{min-height:54px;border-radius:14px;border:0;font-weight:900;font-size:19px;padding:8px 22px;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.go{background:var(--navy);color:#fff}.btn.w{background:var(--foam);color:var(--ink)}.btn.y{background:var(--yel);color:#3b2b00}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:15px;color:var(--soft)}
+.st{width:20px;height:20px;fill:#d5dbe0}.st.on{fill:#f2b200;stroke:#a87400;stroke-width:1}
+.stars3{display:inline-flex;gap:1px;flex:none}
+/* 選代號 */
+main.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end}
+.hero .hs{position:absolute;top:0;left:0;right:0;bottom:0}
+.ht{position:relative;background:#fff;margin:16px;padding:14px 18px;border-radius:12px}
+.ht h2{font-size:clamp(28px,3.4vw,44px);font-weight:900;line-height:1.1;margin-bottom:6px}.ht h2 small{display:block;font-size:.5em;color:var(--red);margin-bottom:4px}.ht p{font-weight:700}
+.pickw{background:#fff;border-radius:18px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:12px}
+.pickw h3{font-size:22px;font-weight:900}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1}
+.team button{border:3px solid var(--foam);background:#f4fafb;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:18px;line-height:1.3}
+.team b{font-size:36px;line-height:1.2}.team small{font-size:13px;font-weight:700;color:var(--soft)}
+.team .cur{border-color:var(--navy);background:var(--foam)}
+.txt{background:none;border:0;text-decoration:underline;font-weight:700;color:var(--navy);min-height:44px;align-self:flex-start;padding:0}
+/* 地圖 */
+.mapt{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mapt h2{color:#fff;font-size:clamp(24px,2.8vw,36px);font-weight:900;line-height:1.2}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px;position:relative}
+.pc{position:relative;border:0;background:#fff;padding:9px 9px 12px;border-radius:6px;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.pc:nth-child(odd){transform:rotate(-.8deg)}.pc:nth-child(even){transform:rotate(.7deg)}.pc:hover{transform:translateY(-4px)}
+.pc .scene{aspect-ratio:16/8;height:auto;border-radius:3px}
+.pt{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.pt em{font-style:normal;font-weight:900;font-size:16px;color:var(--c)}.pt strong{font-size:21px;font-weight:900;line-height:1.25}.pt small{font-size:15px;font-weight:700;color:var(--soft)}
+.pb{height:9px;border-radius:9px;background:#e3e9ed;overflow:hidden;margin:4px 0 2px}.pb i{display:block;height:100%;background:var(--c)}
+.lk{width:26px;height:26px;flex:none;color:#3c515a}
+.ps{position:relative;display:block}.ps .no{position:absolute;left:8px;top:8px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);border:4px solid var(--c);display:grid;place-items:center;font-size:24px;font-weight:900;line-height:1}
+.ps .lk{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;padding:14px;border-radius:50%;background:#fff}
+.pc.locked{background:#c5dce0;box-shadow:none;cursor:default;color:var(--ink)}.pc.locked:hover{transform:none}.pc.locked .scene{filter:grayscale(1);opacity:.45}.pc.locked .no{color:#3c515a;border-color:#3c515a}.pc.locked em,.pc.locked small{color:#3c515a}.pc.locked .pb{visibility:hidden}
+.pc.next{box-shadow:0 0 0 6px var(--yel),0 10px 20px rgba(0,0,0,.3)}
+.stampm{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;border:4px double var(--c);color:var(--c);background:rgba(255,255,255,.93);font-weight:900;line-height:1.15;transform:rotate(-12deg);flex:none}
+.stampm b{font-size:20px}.stampm i{font-style:normal;font-size:19px}.stampm small{font-size:13px}
+.stampm.no{border:3px dashed #aab6bf;color:#5c6a75;font-size:14px;transform:none;width:78px;height:78px}
+.pc .stampm,.brief .stampm{position:absolute;right:16px;top:16px}
+/* 單元 */
+main.unit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.brief{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.brief .hs{flex:1 1 240px;position:relative;min-height:200px}.brief .hs .scene{position:absolute;top:0;left:0}
+.bt{padding:16px 20px 20px;display:grid;gap:10px}.bt h2{font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.2;color:var(--c)}.bt p{font-weight:700;font-size:19px}
+.bag{display:flex;gap:8px}.bag span{width:46px;height:46px;border-radius:12px;background:#eaeff2;color:#5c6a75;display:grid;place-items:center;font-weight:900}.bag .got{background:#fff3c4;font-size:26px}
+.route{display:grid;gap:9px;align-content:stretch}
+.node{border:0;border-radius:14px;background:#fff;display:flex;align-items:center;gap:14px;padding:7px 16px 7px 10px;text-align:left;min-height:62px;box-shadow:0 4px 0 var(--sea2)}
+.node>b{flex:none;width:44px;height:44px;border-radius:50%;background:#e3e9ed;display:grid;place-items:center;font-size:21px;font-weight:900}
+.node span{flex:1}.node .stars3{flex:none}.node strong{display:block;font-size:20px;font-weight:900;line-height:1.25}.node small{font-size:15px;font-weight:700;color:var(--soft)}
+.node.done>b{background:var(--c);color:#fff}.node.next{background:var(--yel)}.node.next>b{background:#fff}.node.next small{color:#4d3d00}.node:disabled{background:#c5dce0;box-shadow:none;cursor:default}.node:disabled>b{background:#dfecee}.node:disabled small{color:#3c515a}
+.node.fin strong{font-size:19px}
+/* 答題 */
+main.play{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.photo{background:#fff;padding:10px 10px 8px;border-radius:8px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.ft{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding-left:6px}.figt{flex:1;font-weight:900;font-size:21px;line-height:1.3}.figt small{display:block;font-size:16px;font-weight:700;color:var(--c)}
+.frame{aspect-ratio:16/9;background:#fffef9;overflow:hidden}.frame svg{width:100%;height:100%;display:block}
+.rep{flex:none;border:0;background:var(--foam);color:var(--sea2);font-weight:900;font-size:16px;border-radius:99px;padding:0 20px;min-height:44px}
+.card{background:#fff;border-radius:16px;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 var(--sea2)}
+.card.pop{animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{background:var(--c);color:#fff;font-weight:900;font-size:15px;padding:3px 12px;border-radius:6px}
+.combo{background:var(--yel);color:#3b2b00;font-weight:900;font-size:15px;padding:3px 12px;border-radius:99px;animation:pop .4s}
+.locks{display:flex;gap:6px}.locks i{width:20px;height:20px;border-radius:50%;background:#dfe6ea;border:3px solid #dfe6ea}.locks .c{border-color:var(--navy);background:#fff}.locks .o{background:var(--ok);border-color:var(--ok)}.locks .x{background:#fff;border-color:var(--red)}
+.photo .key{margin-top:8px}.card nav{margin-top:auto}
+.key{background:#e9f3fb;border-radius:10px;padding:8px 14px;font-weight:700;font-size:17px;line-height:1.5}.photo .key em{flex:none}.key em{font-style:normal;font-weight:900;color:var(--navy);margin-right:8px}.key b{color:var(--navy)}
+.row{display:flex;gap:10px;align-items:flex-start}.row .q{flex:1}
+.q{font-size:clamp(19px,1.75vw,23px);font-weight:900;line-height:1.45}
+.say{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--foam);color:var(--navy);display:grid;place-items:center}.say svg{width:22px;height:22px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1;margin:0 3px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-size:clamp(19px,1.7vw,22px);font-weight:700;text-align:left;line-height:1.35;box-shadow:0 4px 0 var(--ink)}
+.opt>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--foam);display:grid;place-items:center;font-size:18px}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.opt:disabled{cursor:default}
+.fresh .opt{animation:slide .4s cubic-bezier(.2,1.3,.4,1) both}.fresh .opt:nth-child(2){animation-delay:.08s}.fresh .opt:nth-child(3){animation-delay:.16s}
+.opt.ok{background:var(--okBg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.opt.ok>b{background:var(--ok);color:#fff}
+.opt.no{background:var(--noBg);border-color:var(--red);box-shadow:none;color:#6d3a36}.opt.no span{text-decoration:line-through}.opt.no>b{background:var(--red);color:#fff}.opt.just{animation:shake .45s}
+.opt.cue{border-color:#d4a800;box-shadow:0 4px 0 #d4a800,0 0 0 5px rgba(255,210,63,.6);animation:pulse 1.2s ease-in-out infinite}
+.fb{padding:10px 14px;border-radius:12px;font-weight:700;line-height:1.45;animation:pop .35s both}.fb strong{display:block;font-weight:900}
+.fb.good{background:var(--okBg);color:#0e5a32}.fb.bad{background:#fff3c4;color:#4d3d00}
+.card nav,.resc nav{display:flex;gap:12px;align-items:center}.card nav .go,.resc nav .btn{flex:1}.lock{flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--soft)}
+/* 結果 */
+main.res{display:grid;place-items:center}
+.resc{background:#fff;border-radius:18px;padding:22px clamp(16px,3vw,34px);width:100%;max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 32px;align-items:center;text-align:center}.rt,.rb{display:grid;gap:12px}.unl{justify-self:center;background:var(--yel);color:#3b2b00;font-weight:900;font-size:20px;border-radius:12px;padding:8px 18px}
+.resc h2{text-wrap:balance;font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.25}.sub{font-weight:700}
+.prize{display:grid;place-items:center}.prize>b{font-size:76px;line-height:1.1;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}.prize .stampm{width:124px;height:124px;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+.bigs .st{width:46px;height:46px}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}.rl li{display:flex;align-items:center;gap:12px;background:var(--okBg);border-radius:10px;padding:8px 12px;font-weight:700;font-size:17px;line-height:1.4}.rl span:not(.fr){flex:1}.rl small{flex:none;font-size:14px}
+.rl b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}.rl .b{background:#fff3c4}.rl .b b{background:#8a6600}.rl .x{background:var(--noBg)}.rl .x b{background:var(--red)}
+/* 護照 */
+main.pass{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:18px;align-items:start}
+.cover{background:var(--navy);color:#fff;border-radius:8px 18px 18px 8px;padding:24px 20px;display:grid;gap:12px;justify-items:center;text-align:center;border:3px solid #e8c04a}
+.face{font-size:72px;line-height:1.1}.cover h2{font-size:24px;font-weight:900}.cover dl{margin:0;width:100%;display:grid}.cover dl div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.3);padding:8px 0}.cover dt{font-size:16px;font-weight:700}.cover dd{margin:0;font-size:22px;font-weight:900}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pages .stampm{width:66px;height:66px;border-width:3px}.pages .stampm b{font-size:15px}.pages .stampm i{font-size:14px}.pages .stampm small{display:none}.pl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--soft)}
+.pages article{background:#fff;border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;align-content:start}
+.pages h3{font-size:21px;font-weight:900;color:var(--c);line-height:1.3}.pages h3 small{display:block;font-size:15px;color:var(--soft);font-weight:700}
+.pages ul{grid-column:1/-1;list-style:none;margin:0;padding:0}.pages li{display:flex;align-items:center;gap:8px;min-height:35px;font-weight:700;font-size:16px;line-height:1.25;border-top:1px solid #e3e9ed}.pages li span:first-child{flex:1}.pages li small{color:var(--soft);font-size:14px}
+.pages li button{border:0;background:var(--yel);border-radius:99px;font-weight:900;font-size:14px;min-height:34px;padding:0 10px;margin:0}
+/* 老師 */
+.tc{background:#fff;border-radius:16px;padding:clamp(16px,2.4vw,28px);display:grid;gap:14px}.tc h2{font-size:28px;font-weight:900}.tc h3{font-size:20px;font-weight:900;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{border:2px solid var(--foam);background:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700}.tabs .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:680px;font-size:16px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #d5dde2;vertical-align:top}th{font-weight:900}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.wl li{border-top:1px solid #d5dde2;padding:8px 0}.wl small{color:var(--soft)}.wa{font-weight:700;color:#a5312a}
+.tc textarea{width:100%;height:220px;font:16px/1.5 inherit}.sw{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.sw input{width:24px;height:24px}
+/* 老師密碼 */
+main.gate{display:grid;place-items:center}.pin{background:#fff;border-radius:18px;padding:20px 28px;width:100%;max-width:380px;display:grid;gap:12px;text-align:center}.pin h2{font-size:26px;font-weight:900;line-height:1.2}.pin p{font-weight:700}.pin .bad{color:#a5312a}
+.dots{display:flex;justify-content:center;gap:16px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--navy)}.dots .on{background:var(--navy)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pk button{border:0;border-radius:12px;background:var(--foam);min-height:60px;font-size:24px;font-weight:900}.pk button:active{background:var(--yel)}
+/* 計算機 */
+#calcP{display:none;position:fixed;left:16px;bottom:16px;z-index:40;width:290px;background:var(--ink);border-radius:18px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#calcP.on{display:block}#calcS{background:#dcead2;border-radius:10px;padding:4px 12px;text-align:right}#calcE{font-size:15px;min-height:22px}#calcD{font-size:32px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+#calcK{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}#calcP button{border:0;border-radius:10px;min-height:48px;font-weight:900;font-size:22px;background:#fff}#calcP .op{background:var(--yel)}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:7px}#calcP .cf button{font-size:17px;background:var(--foam)}
+canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.gl{stroke:#dfeaf0;stroke-width:1;fill:none}
+.lab{font-weight:900;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fffef9;stroke-width:6px;stroke-linejoin:round}.bn .lab,.ns{stroke:none}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.4)}}
+@keyframes pulse{50%{transform:scale(1.02)}}
+/* 橫式平板：每個畫面都放進一頁，不用捲動 */
+@media (min-width:861px) and (orientation:landscape){
+main.map{display:flex;flex-direction:column}.cards{flex:1;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px 20px}.pc{min-height:215px}.ps{flex:1 1 0;min-height:0}.pc .scene{position:absolute;top:0;left:0;height:100%;aspect-ratio:auto}
+.left{position:relative;min-height:400px}.photo{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}.frame{flex:0 1 auto;min-height:0;width:100%}.photo .key{flex:1 0 auto;display:flex;align-items:center;justify-content:center;font-size:19px}
+main.play{max-height:720px;margin:auto 0;width:100%}
+}
+@media (min-width:861px) and (orientation:landscape) and (max-height:700px){
+.app{padding-top:8px;padding-bottom:12px;gap:8px}.mapt{margin-bottom:10px}.mapt h2{font-size:26px}.btn{min-height:48px;padding:6px 18px}.cards{gap:14px 18px}.pc{min-height:190px;padding:7px 7px 8px;gap:5px}.pt strong{font-size:19px}.pb{margin:2px 0 0}
+.card{gap:9px;padding:12px 16px}.q{font-size:19px;line-height:1.4}.opt{min-height:50px;padding:4px 12px;font-size:19px}.fb{padding:7px 12px;font-size:17px;line-height:1.4}.photo .key{padding:6px 12px;font-size:17px}
+.node{min-height:56px;padding-top:4px;padding-bottom:4px}.prize>b{font-size:60px}.pages li{min-height:34px}
+}
+@media (min-width:861px) and (orientation:landscape) and (min-height:701px){.opts{gap:13px}.opt{min-height:64px}.q{font-size:clamp(20px,1.9vw,25px)}}
+@media (min-width:861px) and (orientation:landscape) and (min-height:660px){.photo .key{flex-direction:column;gap:4px;font-size:22px;text-align:center}.photo .key em{margin:0}}
+@media (min-width:861px) and (orientation:landscape) and (max-width:1100px){main.pass{grid-template-columns:minmax(0,176px) minmax(0,1fr);gap:12px}.cover h2{font-size:19px}.cover{padding:18px 14px}.cover dt,.pages li{font-size:15px}.pages{gap:10px}.pages article{padding:8px 11px}.pages .st{width:16px;height:16px}.pages li{gap:6px}.pages li button{padding:0 8px}.pages h3 small{font-size:14px}}
+@media (orientation:landscape){#calcP{width:270px;padding:10px;bottom:10px}#calcP button{min-height:44px}#calcD{font-size:28px}#calcK{gap:6px;margin:7px 0}}
+@media (max-width:860px),(orientation:portrait){.pc .scene{width:100%}.resc{grid-template-columns:minmax(0,1fr);max-width:760px}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}main.play,main.unit,main.who{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main.pass{grid-template-columns:minmax(0,1fr)}.cover{border-radius:18px}}
+@media (max-width:860px){.app.p #km{display:none!important}}
+@media (max-width:620px){.pill span{display:none}.pages{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{gap:14px 12px}.pt strong{font-size:17px}.pc .stampm{width:70px;height:70px}.pc .stampm b{font-size:16px}.pc .stampm i{font-size:14px}.pc .stampm small{display:none}.rl li{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="air"></div>
+<div class="app" id="app">
+  <header>
+    <button class="pill" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>返回</button>
+    <h1 id="ttl">115B-6K　環遊世界任務</h1>
+    <div class="bar" aria-label="進度"><i id="prog" style="width:0"></i></div>
+    <div class="pill" id="km"><strong id="kmN">0</strong> 里程</div>
+    <button class="pill" id="who" aria-label="換代號"><b></b><span></span></button>
+    <button class="pill" id="readT" aria-pressed="false">朗讀</button>
+    <button class="pill" id="sfxT" aria-pressed="true">音效</button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="calcP" role="dialog" aria-label="計算機"><div id="calcS"><div id="calcE"></div><div id="calcD">0</div></div><div id="calcK"></div><div class="cf"><button id="calcC">清除</button><button id="calcX">收起來</button></div></div>
+<canvas id="fx"></canvas>
+<script>
+/* 啟動失敗時顯示原因，不要只留空白畫面（這段用舊語法寫，舊平板也能執行） */
+window.__boot=0;
+window.__bootErr=function(m){if(window.__boot||document.getElementById('bootErr'))return;var d=document.createElement('div');d.id='bootErr';d.style.cssText='position:fixed;left:5%;right:5%;top:12%;z-index:9999;padding:22px;border-radius:18px;background:#FFEFD9;color:#5a2a00;font-size:18px;line-height:1.7';d.innerHTML='<b style="font-size:22px">教材沒有順利打開</b><br>請重新整理一次。如果還是一樣，請把這個畫面截圖給老師。<br><small style="word-break:break-all"></small>';d.getElementsByTagName('small')[0].appendChild(document.createTextNode(m+' ／ '+navigator.userAgent));document.body.appendChild(d);};
+window.addEventListener('error',function(e){if(e.message)window.__bootErr(e.message+(e.lineno?' (line '+e.lineno+')':''));});
+window.addEventListener('load',function(){setTimeout(function(){window.__bootErr('畫面沒有內容');},2500);});
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fr=(n,d)=>`<span class="fr" data-s="${d}分之${n}"><i>${n}</i><i>${d}</i></span>`;
+/* ---------- SVG 小工具（畫布 640 × 360；紅＝圓周／弧，綠＝直徑，藍＝半徑） ---------- */
+const RD='#d2453b',GN='#1c8a55',BU='#1f6fb8',IK='#2b2118',OG='#f6c08f';
+const n2=v=>+(+v).toFixed(2);
+const pt=(cx,cy,r,a)=>{const t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]};
+const arcD=(cx,cy,r,a,b)=>{if(b-a>=360)b=a+359.99;const p=pt(cx,cy,r,a),q=pt(cx,cy,r,b);return `M${n2(p[0])} ${n2(p[1])}A${n2(r)} ${n2(r)} 0 ${b-a>180?1:0} 1 ${n2(q[0])} ${n2(q[1])}`};
+const secD=(cx,cy,r,a,b)=>`${arcD(cx,cy,r,a,b)}L${n2(cx)} ${n2(cy)}Z`;
+const id_=i=>i?` data-i="${i}"`:'';
+const PA=(d,i,fill,stroke,w,st)=>`<path${id_(i)} d="${d}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${w||0}" stroke-linecap="round" stroke-linejoin="round" ${st||''}/>`;
+const LN=(x1,y1,x2,y2,i,c,w,st)=>PA(`M${n2(x1)} ${n2(y1)}L${n2(x2)} ${n2(y2)}`,i,'none',c,w||6,st);
+const CI=(cx,cy,r,i,fill,stroke,w,st)=>`<circle${id_(i)} cx="${n2(cx)}" cy="${n2(cy)}" r="${n2(r)}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${w||0}" ${st||''}/>`;
+const RC=(x,y,w,h,i,fill,stroke,sw,st)=>`<rect${id_(i)} x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" fill="${fill||'none'}" stroke="${stroke||'none'}" stroke-width="${sw||0}" ${st||''}/>`;
+const T=(x,y,t,c,i,sz,anchor)=>`<text class="lab"${id_(i)} x="${n2(x)}" y="${n2(y)}" style="fill:${c||IK};font-size:${sz||21}px;text-anchor:${anchor||'middle'}">${t}</text>`;
+const G=(i,inner,st)=>`<g${id_(i)} ${st||''}>${inner}</g>`;
+const DASH='stroke-dasharray="8 7"';
+const DR='pathLength="1" stroke-dasharray="1 2"';
+/* 直式分數的算式：'20×3.14×{1/2}＝31.4' */
+let mctx;
+const tw=(s,z)=>{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=`900 ${z}px "Noto Sans TC","PingFang TC",sans-serif`;return mctx.measureText(s).width};
+function EQ(cx,y,s,i,c,z){z=z||24;c=c||IK;const parts=s.split(/(\{\d+\/\d+\})/).filter(Boolean).map(p=>{const m=p.match(/^\{(\d+)\/(\d+)\}$/);return m?{n:m[1],d:m[2],w:Math.max(tw(m[1],z*.8),tw(m[2],z*.8))+8}:{t:p,w:tw(p,z)}});
+  let x=cx-parts.reduce((a,p)=>a+p.w,0)/2;
+  return G(i,parts.map(p=>{const x0=x;x+=p.w;return p.t?T(x0,y,p.t,c,'',z,'start'):T(x0+p.w/2,y-z*.48,p.n,c,'',z*.8)+T(x0+p.w/2,y+z*.5,p.d,c,'',z*.8)+LN(x0+3,y-z*.32,x0+p.w-3,y-z*.32,'',c,2.6)}).join(''))}
+const BAN=(cx,y,s,i,z)=>{z=z||22;const w=tw(s.replace(/\{(\d+)\/\d+\}/g,'$1'),z)+36;return G(i,RC(cx-w/2,y-z*1.35,w,z*2.1,'','#ffd93b','#8a6a00',2,'rx="10"')+EQ(cx,y,s,'','#3b2b00',z),'class="bn"')};
+const dot=(x,y,i,c)=>CI(x,y,6,i,c||IK);
+const em=(x,y,e,z,i)=>`<text${id_(i)} x="${n2(x)}" y="${n2(y)}" font-size="${z||34}" text-anchor="middle">${e}</text>`;
+const tr=(x,y,r)=>`translate(${n2(x)} ${n2(y)})${r?` rotate(${n2(r)})`:''}`;
+
+/* 滾圓：地面 y、半徑 r、起點 x0 */
+const TAU=Math.PI*2;
+const wheel=(i,r,fill,spokes)=>G(i,CI(0,0,r,'',fill||'#ffe7c2',RD,5)+(spokes?Array.from({length:spokes},(_,k)=>{const p=pt(0,0,r-3,k*360/spokes);return LN(0,0,p[0],p[1],'','#a08a70',2)}).join(''):'')+LN(0,0,0,r,'',IK,2.5,'stroke-dasharray="5 5"')+dot(0,0)+CI(0,r,8,'',RD,'#fff',2));
+const rollF=(A,w,l,x0,y,r)=>t=>{const x=x0+t*TAU*r;A.$(w).setAttribute('transform',tr(x,y-r,t*360));A.$(l).setAttribute('d',`M${x0} ${y}L${n2(x+.01)} ${y}`)};
+/* 直徑三段＋多一點 */
+const bars=(i,x0,y,d,c)=>[0,1,2].map(k=>G(i+k,RC(x0+k*d,y,d,24,'',['#7cc79c','#a5dab9','#7cc79c'][k],GN,2)+T(x0+k*d+d/2,y+18,'直徑','#0e4f30','',d>90?16:14))).join('')+G(i+'x',RC(x0+3*d,y,c-3*d,24,'','#f3a59f',RD,2));
+const dropBars=(A,m,i)=>{[0,1,2,'x'].forEach(k=>A[m](320,t=>{const e=A.$(i+k);e.setAttribute('opacity',Math.min(1,t*2));e.setAttribute('transform',tr(0,(1-t)*-30))}))};
+
+/* ---------- 本教材共用的小工具 ---------- */
+const r4=x=>Math.round(x*1e4)/1e4;
+/* 題目：第一個選項是正確答案，其他兩個是常見的錯誤，各有自己的回饋；cal＝1 表示需要計算機 */
+const Q=(q,ok,w1,w2,cal)=>({q:q,o:[ok,w1,w2],cal:cal||0});
+/* 逐步揭曉：第 j 步在第 j 題答對後出現；最終任務時，前面的步驟也等答完才出現 */
+const rev=(k,A,ids)=>ids.forEach((id,j)=>[].concat(id).forEach(i=>{
+  if(j<k.qi&&!k.fin)A.show(i)(1);else if(j<=k.qi)A.ok(380,A.show(i));else A.show(i)(0)}));
+const only=(k,A,ids)=>ids.forEach((id,j)=>[].concat(id).forEach(i=>{if(j===k.qi)A.ok(380,A.show(i));else A.show(i)(0)}));
+const steps=(cx,y,gap,arr,z)=>arr.map((s,j)=>BAN(cx,y+gap*j,s,'b'+j,z||21)).join('');
+const BS=['b0','b1','b2'];
+const QM=(x,y,i,z)=>T(x,y,'？',RD,i,z||34);
+const mv=(A,i,x0,x1,y)=>t=>A.$(i).setAttribute('transform',tr(x0+(x1-x0)*t,y));
+/* 人、車、船（朝右；flip＝朝左） */
+const kid=(i,c,name)=>G(i,RC(-11,-34,22,26,'',c,IK,2,'rx="7"')+LN(-5,-8,-5,0,'',IK,5)+LN(5,-8,5,0,'',IK,5)+CI(0,-45,12,'','#ffdcb8',IK,2)+PA('M-12 -47A12 12 0 0 1 12 -47Z','','#4a3426',IK,1)+(name?T(0,-65,name,c,'',17):''));
+const car=(i,c,name)=>G(i,PA('M-34 -9V-22H-20L-11 -36H12L22 -22H34V-9Z','',c,IK,2.5)+PA('M-8 -31H10L16 -23H-14Z','','#dff1fb',IK,1.5)+CI(-18,-8,8,'',IK,'#fff',2)+CI(18,-8,8,'',IK,'#fff',2)+(name?T(0,-46,name,c,'',17):''));
+const boat=(i,c,flip)=>G(i,G('',PA('M-44 -14H46L32 8H-34Z','',c,IK,2.5)+RC(-24,-34,34,20,'','#fff',IK,2.5)+RC(-17,-29,8,8,'','#8fd0ec')+RC(-4,-29,8,8,'','#8fd0ec'),flip?'transform="scale(-1 1)"':''));
+const ROAD=(y,x0,x1)=>RC(x0||20,y,(x1||620)-(x0||20),14,'','#b9b2a6',IK,2,'rx="4"');
+const ARR=(x1,y,x2,i,c,w)=>{const s=x2>x1?1:-1;return PA(`M${x1} ${y}L${x2} ${y}M${x2-s*11} ${y-8}L${x2} ${y}L${x2-s*11} ${y+8}`,i,'none',c||IK,w||4)};
+const DIM=(x1,x2,y,s,i,c)=>G(i,LN(x1,y,x2,y,'',c||GN,3)+LN(x1,y-7,x1,y+7,'',c||GN,3)+LN(x2,y-7,x2,y+7,'',c||GN,3)+T((x1+x2)/2,y+25,s,c||GN,'',19));
+const DIMV=(x,y1,y2,s,i,c,side)=>G(i,LN(x,y1,x,y2,'',c||BU,3)+LN(x-7,y1,x+7,y1,'',c||BU,3)+LN(x-7,y2,x+7,y2,'',c||BU,3)+T(x+(side==='l'?-10:10),(y1+y2)/2+7,s,c||BU,'',19,side==='l'?'end':'start'));
+const fbar=(x,y,w,h,n,d,i,c)=>Array.from({length:d},(_,j)=>RC(x+j*w/d,y,w/d,h,i+j,j<n?c:'#fff',IK,2)).join('');
+/* 柱體：底面多邊形（螢幕座標）往上長 h */
+const poly=p=>'M'+p.map(q=>n2(q[0])+' '+n2(q[1])).join('L')+'Z';
+const prism=(i,b,h,top,side,st)=>{const n=b.length,F=b.map((p,j)=>{const q=b[(j+1)%n];return{m:p[1]+q[1],d:poly([p,q,[q[0],q[1]-h],[p[0],p[1]-h]])}}).sort((a,c)=>a.m-c.m);
+  return G(i,PA(poly(b),'',top,IK,2)+F.map(f=>PA(f.d,'',side,IK,2.5)).join('')+PA(poly(b.map(p=>[p[0],p[1]-h])),'',top,IK,2.5),st)};
+const slab=(x,y,w,d)=>[[x,y],[x+w,y],[x+w+d*.55,y-d*.42],[x+d*.55,y-d*.42]];
+const cyl=(i,cx,y,r,h,top,side)=>{const e=r*.34;return G(i,PA(`M${cx-r} ${y-h}V${y}A${r} ${n2(e)} 0 0 0 ${cx+r} ${y}V${y-h}Z`,'',side,IK,2.5)+`<ellipse cx="${cx}" cy="${n2(y-h)}" rx="${r}" ry="${n2(e)}" fill="${top}" stroke="${IK}" stroke-width="2.5"/>`)};
+/* 圓形圖：D＝[[名稱,百分率,顏色]...] */
+const PC=['#f7b7a8','#ffd97a','#a9dcb5','#a8d4f2','#d3c0ee'];
+const pie=(cx,cy,r,D,i,lab)=>{let a=-90;return D.map((d,j)=>{const b=a+d[1]*3.6,m=(a+b)/2,p=pt(cx,cy,r*.62,m);const s=G((i||'p')+j,PA(secD(cx,cy,r,a,b),'',d[2]||PC[j%5],IK,2.5));a=b;return [s,lab===0?'':T(p[0],p[1]-3,d[0],IK,'',d[1]<12?14:17)+T(p[0],p[1]+16,d[1]+'%',IK,'',d[1]<12?14:17)]}).reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],['','']).join('')};
+const pop=(A,i,cx,cy)=>t=>{const s=1+.09*Math.sin(Math.PI*t);A.$(i).setAttribute('transform',`translate(${n2(cx*(1-s))} ${n2(cy*(1-s))}) scale(${n2(s)})`)};
+
+/* ===== 單元 1　小數與分數的計算　法國・羅浮宮 ===== */
+const U1={no:1,name:'小數與分數的計算',land:'法國',place:'羅浮宮',col:'#a83a63',
+ brief:'羅浮宮的寶物箱上了密碼鎖！算出每一關的密碼，收集六樣線索，打開玻璃金字塔裡的寶物箱。',treasure:'蒙娜麗莎的寶物箱',
+ stages:[
+{t:'先算哪裡？',sec:'1-1',item:'🗝️',it:'古老鑰匙',story:'大門的密碼是一個算式，要先算對地方才會開。',key:'先算<b>括號</b>，再算<b>乘除</b>，最後算<b>加減</b>。',
+ sets:[[['250','－','(','70.5','＋','160.8',')',2,6,'有括號'],['32','－','164','÷','20.5',2,4,'有減、有除'],['11.02','＋','2.4','×','2',2,4,'有加、有乘']],
+       [['6.5','－','(','0.42','＋','1.58',')',2,6,'有括號'],['73','－','106.6','÷','2.6',2,4,'有減、有除'],['4.28','×','2','－','5.6',0,2,'有乘、有減']]],
+ mk:P=>{const V=P.map(a=>{const e=a.slice(0,-3),f=a[a.length-3],g=a[a.length-2],tip=a[a.length-1],js=x=>r4(Function('return '+x.join('').replace(/×/g,'*').replace(/÷/g,'/').replace(/＋/g,'+').replace(/－/g,'-'))());
+   const part=e.slice(f,g+1),val=js(part);return{e:e,f:f,g:g,tip:tip,part:part.join('').replace(/[()]/g,''),val:val,next:e.slice(0,f).join('')+val+e.slice(g+1).join(''),ans:js(e)}});
+  const other=[['250－70.5','250－160.8'],['32－164','32÷20.5'],['11.02＋2.4','11.02＋2']],other2=[['6.5－0.42','6.5－1.58'],['73－106.6','73÷2.6'],['2－5.6','4.28－5.6']];
+  const W=P[0][0]==='250'?other:other2;
+  return{qs:V.map((v,j)=>Q(`${v.e.join('')}，要先算哪裡？`,[v.part,`對！${v.tip}，先算 ${v.part}＝${v.val}。`],[W[j][0],v.tip+(j?'，先算乘除，不是從左邊開始。':'，要先算括號裡面。')],[W[j][1],'這兩個數沒有排在一起，不能先算。'+(j?'先找 × 或 ÷。':'先找括號。')])),
+  fig:k=>{const v=V[k.qi],z=44,ws=v.e.map(s=>tw(s,z)),tot=ws.reduce((a,b)=>a+b,0);let x=320-tot/2,xs=[];const s=v.e.map((c,j)=>{xs.push(x);const r=T(x,112,c,IK,'',z,'start');x+=ws[j];return r}).join('');
+   const a=xs[v.f]-5,b=xs[v.g]+ws[v.g]+5;return RC(a,66,b-a,62,'hb','#ffe27a','#c99700',3,'rx="10"')+s+T(320,182,v.tip+'！',RD,'tip',24)+T((a+b)/2,52,'先算這裡',RD,'hh',19)+EQ(320,250,'＝'+v.next,'l2',IK,34)+BAN(320,314,'＝'+v.ans,'l3',30)},
+  run:(k,A)=>{A.hint(400,A.show('tip'));A.ok(500,t=>{A.show('hb')(t);A.show('hh')(t)});A.ok(500,A.show('l2'));A.ok(500,A.show('l3'))}}}},
+
+{t:'哪一個比較貴？',sec:'1-1',item:'📜',it:'羊皮地圖',story:'回收站的老闆知道線索，先幫他算出價錢。',key:'每公斤幾元 ＝ <b>賣得的錢 ÷ 公斤數</b>。',
+ sets:[{a:'鋁製品',pa:32,b:'鐵製品',w:20.5,m:164,w1:80,w3:132},{a:'酪梨',pa:73,b:'哈密瓜',w:2.6,m:106.6,w1:4.1,w3:33.6}],
+ mk:p=>{const u=r4(p.m/p.w);return{qs:[
+  Q(`${p.b} ${p.w} 公斤賣 ${p.m} 元。每公斤幾元，怎麼列式？`,[`${p.m}÷${p.w}`,'對！把錢平分給每一公斤，用除法。'],[`${p.m}×${p.w}`,'用乘的會變得更多。每公斤的錢要「平分」，用除法。'],[`${p.w}÷${p.m}`,'倒過來了。是「錢」分給「公斤」，錢放前面。']),
+  Q(`用計算機算：${p.m}÷${p.w}＝？`,[u+' 元',`對！${p.b}每公斤 ${u} 元。`],[p.w1+' 元','小數點的位置不對，再用計算機按一次。'],[r4(p.m-p.w)+' 元','這是用減的。要按 ÷ 喔！'],1),
+  Q(`${p.a}每公斤 ${p.pa} 元，${p.b} ${p.w} 公斤賣 ${p.m} 元。${p.a}每公斤比${p.b}多幾元？`,[(p.pa-u)+' 元',`對！${p.pa}－${u}＝${p.pa-u}，多 ${p.pa-u} 元。`],[(p.pa+u)+' 元','問「多幾元」，要相減，不是相加。'],[p.w3+' 元',`不能用全部的錢 ${p.m} 元來減。先算每公斤幾元。`],1)],
+  fig:k=>{const bx=(x,n,c)=>RC(x,72,150,62,'',c,IK,3,'rx="10"')+T(x+75,112,n,IK,'',25);
+   return T(190,36,'比一比：每公斤幾元？',IK,'',22)+bx(70,p.a,'#d7e3ec')+bx(420,p.b,'#f1cfa6')+T(145,166,'每公斤 '+p.pa+' 元',BU,'',21)+T(495,58,`${p.w} 公斤賣 ${p.m} 元`,IK,'',20)+G('u',T(495,166,'每公斤 '+u+' 元',RD,'',21))+T(495,166,'每公斤 ？ 元',RD,'uq',21)+RC(60,206,520,34,'','#ffe9a8',IK,2.5)+T(320,262,`全部 ${p.m} 元，平分給 ${p.w} 公斤`,IK,'',19)+G('cut',Array.from({length:Math.floor(p.w)},(_,j)=>LN(60+520*(j+1)/p.w,208,60+520*(j+1)/p.w,238,'',IK,2)).join('')+RC(60,206,520/p.w,34,'','#f28b7d',IK,2.5)+T(60+260/p.w,198,'1 公斤',RD,'',17))+steps(320,322,0,[`${p.m}÷${p.w}`,`${p.m}÷${p.w}＝${u}`,`${p.pa}－${u}＝${p.pa-u}（元）`],28)},
+  run:(k,A)=>{if(k.qi===2&&!k.fin)A.show('cut')(1);else A.hint(700,A.show('cut'));only(k,A,BS);if(k.qi===2&&!k.fin){A.show('u')(1);A.show('uq')(0)}else if(k.qi>=1)A.ok(400,t=>{A.show('u')(t);A.show('uq')(1-t)});else A.show('u')(0)}}}},
+
+{t:'三角形的祕密',sec:'1-1',item:'🔺',it:'金字塔玻璃片',story:'玻璃金字塔少了一片三角形玻璃，算出它的大小。',key:'三角形面積 ＝ <b>底 × 高 ÷ 2</b>。',
+ sets:[{b:7.5,h:6.6,s:36},{b:8.4,h:5,s:34}],
+ mk:p=>{const m=r4(p.b*p.h);return{qs:[
+  Q('兩個一樣的三角形，可以拼成什麼圖形？',['平行四邊形','對！轉過來拼，就是平行四邊形。'],['圓形','三角形的邊是直的，拼不出圓形。看看動畫怎麼轉。'],['更大的三角形','把其中一個轉過來，兩條斜斜的邊靠在一起看看。']),
+  Q('三角形的面積怎麼算？',['底×高÷2','對！三角形是平行四邊形的一半。'],['底×高','這是平行四邊形的面積。三角形只有一半，還要 ÷ 2。'],['底＋高','面積不是把邊加起來。先想平行四邊形：底×高。']),
+  Q(`三角形的底 ${p.b} 公分，高 ${p.h} 公分，面積是多少？`,[r4(m/2)+' 平方公分',`對！${p.b}×${p.h}÷2＝${r4(m/2)}。`],[m+' 平方公分','忘記 ÷ 2 了！三角形是一半。'],[r4(p.b+p.h)+' 平方公分','這是相加。面積要用底×高÷2。'],1)],
+  fig:k=>{const w=p.b*p.s,h=p.h*p.s,x=24,y=p.b===7.5?292:262,a=[x+w*.36,y-h];const mid=[(a[0]+x+w)/2,(a[1]+y)/2];
+   return G('t2',G('',PA(poly([[x,y],[x+w,y],a]),'','#f6b7c6',IK,3)),'')+PA(poly([[x,y],[x+w,y],a]),'','#9fd4ea',IK,3)+LN(a[0],a[1],a[0],y,'',BU,3,DASH)+T(a[0]+8,y-h*.32,'高 '+p.h,BU,'',19,'start')+T(x+w/2,y+28,'底 '+p.b,GN,'',21)+steps(520,p.b===7.5?120:130,58,['平行四邊形','底×高÷2'],22)+BAN(p.b===7.5?510:500,p.b===7.5?250:260,`${p.b}×${p.h}÷2＝${r4(m/2)}`,'b2',21)+`<g data-i="mm" data-x="${n2(mid[0])}" data-y="${n2(mid[1])}"></g>`},
+  run:(k,A)=>{const e=A.$('mm'),mx=+e.dataset.x,my=+e.dataset.y,f=t=>{A.$('t2').setAttribute('transform',`rotate(${n2(180*t)} ${mx} ${my})`);A.$('t2').setAttribute('opacity',t>0?1:0)};
+   if(k.qi===0)A.hint(1700,f);else if(k.qi===1)A.on(1700,f);else f(0);rev(k,A,BS)}}}},
+
+{t:'分數變變變',sec:'1-2',item:'🎨',it:'畫家的調色盤',story:'畫家調顏色需要分數，幫忙算對才拿得到調色盤。',key:'加減：分母不同要先<b>通分</b>。<br>除法：變成乘法，後面的分數<b>倒過來</b>。',
+ sets:[{a:[3,4],b:[1,2],m:2,c:[3,5],d:[2,3]},{a:[7,8],b:[1,4],m:2,c:[2,7],d:[3,4]}],
+ mk:p=>{const D=p.a[1],bn=p.b[0]*p.m,r=p.a[0]-bn,F=x=>fr(x[0],x[1]);return{qs:[
+  Q(`${F(p.a)}－${F(p.b)}，第一步要做什麼？`,['通分，讓分母一樣','對！'+F(p.b)+' 變成 '+fr(bn,D)+'，就可以減了。'],['分子減分子、分母減分母','一格的大小不一樣，不能直接減。先把分母變一樣。'],['把後面的分數倒過來','倒過來是「除法」用的。減法要先通分。']),
+  Q(`${F(p.a)}－${F(p.b)}＝${F(p.a)}－${fr(bn,D)}＝？`,[fr(r,D),`對！分母不變，${p.a[0]}－${bn}＝${r}。`],[fr(r,D*2),'分母不能變，還是 '+D+'，只算分子。'],[fr(p.a[0]+bn,D),'這是相加。題目是減法，分子要相減。']),
+  Q(`${F(p.c)}÷${F(p.d)}，可以換成哪一個算式？`,[`${F(p.c)}×${fr(p.d[1],p.d[0])}`,'對！除法變乘法，後面的分數倒過來。'],[`${F(p.c)}×${F(p.d)}`,'÷ 變成 × 了，可是後面的分數忘記倒過來。'],[`${fr(p.c[1],p.c[0])}×${F(p.d)}`,'倒錯了！前面的分數不動，倒過來的是後面那一個。'])],
+  fig:k=>{const w=360,x=60;if(k.qi<2)return fbar(x,60,w,56,p.a[0],D,'a','#8ccfe6')+EQ(500,98,`{${p.a[0]}/${D}}`,'',IK,34)+G('old',fbar(x,150,w,56,p.b[0],p.b[1],'o','#f6b7c6')+EQ(500,188,`{${p.b[0]}/${p.b[1]}}`,'',IK,34))+G('new',fbar(x,150,w,56,bn,D,'n','#f6b7c6')+EQ(500,188,`{${bn}/${D}}`,'',IK,34))+Array.from({length:bn},(_,j)=>{const cx=x+(p.a[0]-1-j)*w/D;return G('x'+j,LN(cx+10,66,cx+w/D-10,110,'',RD,5)+LN(cx+w/D-10,66,cx+10,110,'',RD,5))}).join('')+BAN(320,290,k.qi?`{${p.a[0]}/${D}}－{${bn}/${D}}＝{${r}/${D}}`:'分母一樣，才能相減',k.qi?'b1':'b0',28);
+   return EQ(130,150,`{${p.c[0]}/${p.c[1]}}`,'',IK,56)+T(225,156,'÷',IK,'s1',50)+T(225,156,'×',RD,'s2',50)+G('fl',EQ(0,18,`{${p.d[0]}/${p.d[1]}}`,'',RD,56),'transform="translate(330 132)"')+G('fl2',EQ(330,150,`{${p.d[1]}/${p.d[0]}}`,'',RD,56))+T(532,140,'倒過來',RD,'tp',24)+PA('M430 90A46 46 0 1 1 430 176M422 160L430 176L446 168','tp2','none',RD,4)+BAN(320,290,`{${p.c[0]}/${p.c[1]}}×{${p.d[1]}/${p.d[0]}}`,'b2',30)},
+  run:(k,A)=>{if(k.qi<2){const s=k.qi===1&&!k.fin;if(s){A.show('old')(0);A.show('new')(1)}else A.hint(700,t=>{A.show('new')(t);A.show('old')(1-t)});for(let j=0;j<bn;j++)if(k.qi===1)A.ok(350,A.show('x'+j));else A.show('x'+j)(0);A.ok(400,A.show('b'+k.qi))}
+   else{A.hint(300,t=>{A.show('tp')(t);A.show('tp2')(t)});A.ok(800,t=>{A.$('fl').setAttribute('transform',`translate(330 132) scale(1 ${n2(Math.max(.02,1-2*t))})`);A.show('fl')(t<.5?1:0);A.show('fl2')(t>=.5?1:0);A.show('s1')(t<.5?1:0);A.show('s2')(t>=.5?1:0)});A.ok(400,A.show('b2'))}}}}},
+
+{t:'小數分數變身',sec:'1-3',item:'💎',it:'變身寶石',story:'寶石有兩種寫法：分數和小數。讓它們變身！',key:'分數變小數：<b>分子 ÷ 分母</b>。<br>一位小數，分母是 10；兩位小數，分母是 100。',
+ sets:[{n:3,d:4,x:.25,xn:25,xd:100,c:.375,e:[1,4],w:[.515,.4],wm:[fr(1,4)+' 不是 0.14。要用 1÷4 算。','位數要對齊再加，用計算機再算一次。']},{n:2,d:5,x:.07,xn:7,xd:100,c:.6,e:[1,5],w:[.75,.65],wm:[fr(1,5)+' 不是 0.15。要用 1÷5 算。','位數要對齊再加，用計算機再算一次。']}],
+ mk:p=>{const v=r4(p.n/p.d),ev=r4(p.e[0]/p.e[1]),s=r4(p.c+ev);return{qs:[
+  Q(`${fr(p.n,p.d)} 要變成小數，怎麼算？`,[`${p.n}÷${p.d}`,`對！${p.n}÷${p.d}＝${v}。`],[`${p.d}÷${p.n}`,'倒過來了。上面的分子要先按。'],[`${p.n}×${p.d}`,'分數的線就是「除」，不是乘。']),
+  Q(`${p.x} 變成分數是哪一個？`,[fr(p.xn,p.xd),'對！兩位小數，分母是 100。'],[fr(p.xn,10),'小數點後面有兩位，分母是 100，不是 10。'],[fr(100,p.xn),'上下顛倒了，分母 100 要放下面。']),
+  Q(`${p.c}＋${fr(p.e[0],p.e[1])}＝？先把 ${fr(p.e[0],p.e[1])} 變成小數再加。`,[s,`對！${p.e[0]}÷${p.e[1]}＝${ev}，${p.c}＋${ev}＝${s}。`],[p.w[0],p.wm[0]],[p.w[1],p.wm[1]],1)],
+  fig:k=>{if(k.qi<2){const c=k.qi?p.xn:v*100;let g='';for(let i=0;i<100;i++)g+=RC(50+(i%10)*26,48+Math.floor(i/10)*26,26,26,'g'+i,'#fff','#9ab',1);return g+RC(50,48,260,260,'','none',IK,3)+(k.qi?T(470,120,p.x,IK,'',52)+BAN(470,250,`${p.x}＝{${p.xn}/100}`,'b1',30):EQ(470,130,`{${p.n}/${p.d}}`,'',IK,56)+BAN(470,250,`${p.n}÷${p.d}＝${v}`,'b0',28))+`<g data-i="cc" data-c="${c}"></g>`}
+   const cup=(x,val,i,c)=>RC(x,250-150*val,110,150*val,i,c,'none',0)+PA(`M${x} 90V250H${x+110}V90`,'','none',IK,4);
+   return cup(70,p.c,'wa','#8ccfe6')+cup(260,ev,'wb','#f6b7c6')+T(220,190,'＋',IK,'',34)+T(125,284,p.c+'',IK,'',24)+EQ(300,284,`{${p.e[0]}/${p.e[1]}}`,'',IK,24)+T(346,284,'＝'+ev,RD,'ev',22)+T(415,190,'＝',IK,'',34)+cup(460,s,'wc','#c5b3ea')+QM(515,284,'qm')+BAN(320,340,`${p.c}＋${ev}＝${s}`,'b2',26)},
+  run:(k,A)=>{if(k.qi<2){const c=+A.$('cc').dataset.c;const f=t=>{for(let i=0;i<100;i++)A.$('g'+i).setAttribute('fill',i<Math.round(c*t)?'#f6b7c6':'#fff')};if(k.qi)A.on(1100,f);else A.ok(1100,f);A.ok(350,A.show('b'+k.qi))}
+   else{A.hint(400,A.show('ev'));A.ok(900,t=>{const e=A.$('wc'),h=150*s*t;e.setAttribute('height',n2(h));e.setAttribute('y',n2(250-h));A.show('qm')(1-t)});A.ok(350,A.show('b2'))}}}}},
+
+{t:'合起來更快',sec:'1-4',item:'🧩',it:'最後一片拼圖',story:'時間快到了！找出又快又對的算法。',key:'兩個乘法有<b>一樣的數</b>：先把另外兩個數加起來，再乘。',
+ sets:[{a:4.8,b:5.2,c:7.2,s:30},{a:3.6,b:6.4,c:2.5,s:30}],
+ mk:p=>{const t0=r4(p.a+p.b),r=r4(t0*p.c),E=`${p.a}×${p.c}＋${p.b}×${p.c}`;return{qs:[
+  Q(`${E}，兩個乘法都有哪一個數？`,[p.c+'',`對！兩邊都有 ×${p.c}。`],[p.a+'',`${p.a} 只有前面有，後面沒有。`],[p.b+'',`${p.b} 只有後面有，前面沒有。`]),
+  Q(`${E}，可以改成哪一個算式？`,[`(${p.a}＋${p.b})×${p.c}`,'對！兩塊合起來，一次乘完。'],[`(${p.a}＋${p.b})×${p.c}×2`,`${p.c} 是一樣的寬，只要乘一次。`],[`${p.a}＋${p.b}＋${p.c}`,'不能把乘法全部變成加法。看看圖：是長×寬。']),
+  Q(`${E}＝？`,[r+'',`對！(${p.a}＋${p.b})×${p.c}＝${t0}×${p.c}＝${r}。`],[r*2+'',`${p.c} 乘了兩次。合起來只要乘一次。`],[r4(t0+p.c)+'',`${t0} 和 ${p.c} 要相乘，不是相加。`],1)],
+  fig:k=>{const w1=p.a*p.s*1.2,w2=p.b*p.s*1.2,h=Math.min(p.c*16,110),x=120,y=48;return G('r2',RC(x+w1,y,w2,h,'','#f6b7c6',IK,3)+T(x+w1+w2/2,y+h/2+8,'×',IK,'',20)+T(x+w1+w2/2,y-14,p.b,IK,'',22))+RC(x,y,w1,h,'','#9fd4ea',IK,3)+T(x+w1/2,y-14,p.a,IK,'',22)+T(x+w1/2,y+h/2+8,'×',IK,'',20)+G('cl',LN(x,y,x,y+h,'',RD,8)+T(x-16,y+h/2+8,p.c,RD,'',24,'end'))+T(320,y+h+44,E,IK,'',24)+DIM(x,x+w1+w2,y+h+12,'','dd',GN)+BAN(320,264,`(${p.a}＋${p.b})×${p.c}`,'b1',25)+BAN(320,328,`${t0}×${p.c}＝${r}`,'b2',25)},
+  run:(k,A)=>{const f=t=>A.$('r2').setAttribute('transform',tr(46*(1-t),0));A.show('dd')(0);
+   if(k.qi===0){f(0);A.ok(350,A.show('cl'));A.show('b1')(0);A.show('b2')(0)}else{if(k.qi===1)A.hint(900,f);else f(1);if(k.qi===2&&!k.fin)A.show('b1')(1);else A.ok(350,A.show('b1'));if(k.qi===2)A.ok(350,A.show('b2'));else A.show('b2')(0)}}}}}
+]};
+
+/* ===== 單元 2　速率的應用　秘魯・馬丘比丘 ===== */
+const U2={no:2,name:'速率的應用',land:'秘魯',place:'馬丘比丘',col:'#2f7339',
+ brief:'天空之城的健走團出發了！算對速率，一路收集補給品，登上 2400 公尺高的馬丘比丘。',treasure:'天空之城的太陽石',
+ stages:[
+{t:'走走停停平均快',sec:'2-1',item:'🥾',it:'登山鞋',story:'出發前先練習走路，算出平均每分鐘走多遠。',key:'平均速率 ＝ <b>總距離 ÷ 總時間</b>。',
+ sets:[{n:'承恩',pl:['書店','郵局','公園'],a:1100,b:500,t:8},{n:'羽彤',pl:['學校','超市','家'],a:700,b:800,t:10}],
+ mk:p=>{const d=p.a+p.b,v=d/p.t,S=`${p.n}從${p.pl[0]}經過${p.pl[1]}，再到${p.pl[2]}，共花了 ${p.t} 分鐘。`;return{qs:[
+  Q(S+'一共走了幾公尺？',[d+' 公尺',`對！${p.a}＋${p.b}＝${d}，兩段都要算。`],[Math.abs(p.a-p.b)+' 公尺','這是相減。問「一共」，兩段要加起來。'],[p.a+' 公尺',`只算到${p.pl[1]}而已，後面還有一段。`]),
+  Q('平均速率怎麼算？',['總距離÷總時間','對！全部的距離，平分給每一分鐘。'],['總距離×總時間','用乘的會變成很大的數。平均要用除法。'],['總時間÷總距離','倒過來了。想想「公尺/分」：公尺在前面。']),
+  Q(S+`平均每分鐘走幾公尺？`,[v+' 公尺/分',`對！${d}÷${p.t}＝${v}。`],[r4(p.a/p.t)+' 公尺/分','只算了第一段。總距離要把兩段加起來。'],[d+' 公尺/分',`${d} 公尺是走 ${p.t} 分鐘的，還要除以 ${p.t}。`],1)],
+  fig:k=>{const x0=70,x2=570,x1=x0+500*p.a/d,H=(x,s,c)=>RC(x-24,84,48,42,'',c,IK,2.5)+PA(`M${x-31} 84L${x} 60L${x+31} 84Z`,'','#c4664a',IK,2.5)+T(x,48,s,IK,'',19);
+   return H(x0,p.pl[0],'#ffe3bf')+H(x1,p.pl[1],'#cfe8d2')+H(x2,p.pl[2],'#cfe2f2')+ROAD(186,30,610)+LN(x0,193,x2,193,'ln',GN,8,DR)+kid('k',BU,'')+T((x0+x1)/2,234,p.a+' 公尺',IK,'',20)+T((x1+x2)/2,234,p.b+' 公尺',IK,'',20)+T(320,268,`共 ${p.t} 分鐘`,OG&&'#8a4b00','',20)+BAN(320,322,[`${p.a}＋${p.b}＝${d}（公尺）`,'平均速率＝總距離÷總時間',`${d}÷${p.t}＝${v}（公尺/分）`][k.qi],'bb',24)},
+  run:(k,A)=>{A.on(2200,t=>{A.$('k').setAttribute('transform',tr(70+500*t,186));A.draw('ln')(t)});A.ok(400,A.show('bb'))}}}},
+
+{t:'上山又下山',sec:'2-1',item:'🧭',it:'指南針',story:'上山慢、下山快，平均起來是多少？小心陷阱！',key:'來回：<b>去和回的路都要算</b>。<br>平均速率 ＝ 總距離 ÷ 總時間。',
+ sets:[{d:6,u:2,w:3},{d:12,u:4,w:6}],
+ mk:p=>{const a=p.d/p.u,b=p.d/p.w,T0=a+b,D=p.d*2,v=r4(D/T0);return{qs:[
+  Q(`山路長 ${p.d} 公里，上山後走原路下山。總距離是幾公里？`,[D+' 公里',`對！去 ${p.d}，回 ${p.d}，共 ${D} 公里。`],[p.d+' 公里','這只有上山。下山也要走一次。'],[p.d*3+' 公里','只有上山和下山，是 2 段路，不是 3 段。']),
+  Q(`山路長 ${p.d} 公里，上山 ${p.u} 公里/時，下山 ${p.w} 公里/時。一共花幾小時？`,[T0+' 小時',`對！${p.d}÷${p.u}＝${a}，${p.d}÷${p.w}＝${b}，${a}＋${b}＝${T0}。`],[a+' 小時','這只有上山的時間，下山的時間也要加。'],[(p.u+p.w+1)+' 小時',`時間 ＝ 距離÷速率。上山是 ${p.d}÷${p.u}，下山是 ${p.d}÷${p.w}。`],1),
+  Q(`總距離 ${D} 公里，總時間 ${T0} 小時。平均速率是多少？`,[v+' 公里/時',`對！${D}÷${T0}＝${v}。`],[(p.u+p.w)/2+' 公里/時',`不能用 (${p.u}＋${p.w})÷2。上山花的時間比較多，不能直接平均。`],[r4(p.d/T0)+' 公里/時','總距離要算來回兩次的路。'],1)],
+  fig:k=>PA('M20 250L300 60L380 130L430 100L620 250Z','','#a9cf9a',IK,3)+PA('M255 90L300 60L336 92L312 100L296 88L278 102Z','','#fff',IK,2)+LN(60,223,300,60,'up',RD,7,DR)+LN(74,232,310,72,'dn',BU,7,DR)+G('tu',T(120,120,`上山 ${p.u} 公里/時`,RD,'',19))+T(150,266,`山路 ${p.d} 公里`,GN,'',20)+T(300,216,`下山 ${p.w} 公里/時`,BU,'',19)+kid('k','#e7a33c','')+T(500,40,`總距離 ${D} 公里`,GN,'b0',22)+T(500,72,`總時間 ${T0} 小時`,'#8a4b00','b1',22)+BAN(320,322,[`${p.d}×2＝${D}（公里）`,`${a}＋${b}＝${T0}（小時）`,`${D}÷${T0}＝${v}（公里/時）`][k.qi],'bb',24),
+  run:(k,A)=>{const e=A.$('k');A.show('dn')(0);A.on(1800,t=>{e.setAttribute('transform',tr(60+240*t,223-163*t));A.draw('up')(t)});A.on(1200,t=>{if(t>0)e.setAttribute('transform',tr(300-240*t,60+163*t));A.$('dn').setAttribute('opacity',t>0?1:0);A.$('dn').setAttribute('stroke-dashoffset',n2(-(1-t)))});rev(k,A,['b0','b1']);A.ok(400,A.show('bb'))}}}},
+
+{t:'越走越遠',sec:'2-2',item:'🔭',it:'望遠鏡',story:'兩位隊員分頭找線索，他們離多遠了？',key:'反方向：速率<b>相加</b>。同方向：速率<b>相減</b>。<br>再乘以時間。',
+ sets:[{a:75,b:65,m:5,s:8},{a:80,b:70,m:4,s:6}],
+ mk:p=>{const S=p.a+p.b,D=p.a-p.b;const H=`詠安走 ${p.a} 公尺/分，宇翔走 ${p.b} 公尺/分，兩人從同一個地方出發。`;return{qs:[
+  Q(H+'反方向走 1 分鐘，相距幾公尺？',[S+' 公尺',`對！一個往左、一個往右，${p.a}＋${p.b}＝${S}。`],[D+' 公尺','相減是「同方向」。反方向會越離越遠，要相加。'],[p.a+' 公尺','只算了詠安。宇翔也有走喔！']),
+  Q(H+`反方向走 ${p.m} 分鐘，相距幾公尺？`,[S*p.m+' 公尺',`對！${S}×${p.m}＝${S*p.m}。`],[S+' 公尺',`這是 1 分鐘的，還要乘 ${p.m}。`],[D*p.m+' 公尺','反方向要用速率相加，不是相減。'],1),
+  Q(H+`同方向走 ${p.s} 分鐘，相距幾公尺？`,[D*p.s+' 公尺',`對！每分鐘只差 ${D} 公尺，${D}×${p.s}＝${D*p.s}。`],[S*p.s+' 公尺','這是反方向的算法。同方向是「差多少」，要相減。'],[D+' 公尺',`這是 1 分鐘的差，還要乘 ${p.s}。`],1)],
+  fig:k=>{const same=k.qi===2;return T(320,40,same?'同方向':'反方向',IK,'',26)+ROAD(190)+PA(same?'M80 178V206':'M320 178V206','','none',RD,5)+T(same?80:320,232,'出發',RD,'',18)+kid('a',BU,'詠安')+kid('b','#d8632a','宇翔')+T(same?320:130,84,`詠安 ${p.a} 公尺/分`,BU,'',19)+T(same?320:510,same?110:84,`宇翔 ${p.b} 公尺/分`,'#b04b17','',19)+G('gap',DIM(same?430:130,same?500:510,248,'相距','',RD))+BAN(320,330,[`${p.a}＋${p.b}＝${S}（公尺）`,`(${p.a}＋${p.b})×${p.m}＝${S*p.m}（公尺）`,`(${p.a}－${p.b})×${p.s}＝${D*p.s}（公尺）`][k.qi],'bb',24)},
+  run:(k,A)=>{const s=k.qi===2;A.on(2000,t=>{A.$('a').setAttribute('transform',tr(s?80+420*t:320-190*t,190));A.$('b').setAttribute('transform',tr(s?80+350*t:320+190*t,190))},'lin');A.hint(400,A.show('gap'));A.ok(400,A.show('bb'))}}}},
+
+{t:'什麼時候相遇？',sec:'2-2',item:'🤝',it:'隊友徽章',story:'兩位隊員面對面走過來會合，幾分鐘後見面？',key:'面對面走：速率<b>相加</b>。<br>相遇時間 ＝ <b>相距 ÷ 速率的和</b>。',
+ sets:[{d:1650,a:70,b:80},{d:1800,a:65,b:85}],
+ mk:p=>{const S=p.a+p.b,t0=p.d/S,H=`彥廷和芯語相距 ${p.d} 公尺，面對面走。彥廷 ${p.a} 公尺/分，芯語 ${p.b} 公尺/分。`;return{qs:[
+  Q(H+'每走 1 分鐘，會靠近幾公尺？',[S+' 公尺',`對！兩個人都在走，${p.a}＋${p.b}＝${S}。`],[(p.b-p.a)+' 公尺','兩人是面對面走，距離一起變短，要相加。'],[p.b+' 公尺','只算了芯語。彥廷也有走喔！']),
+  Q(H+'幾分鐘後相遇，怎麼列式？',[`${p.d}÷(${p.a}＋${p.b})`,'對！相距 ÷ 速率的和。'],[`${p.d}÷(${p.b}－${p.a})`,'相減是「追趕」用的。面對面走要用相加。'],[`${p.d}×(${p.a}＋${p.b})`,`時間 ＝ 距離÷速率，要用除的。`]),
+  Q(H+'幾分鐘後相遇？',[t0+' 分鐘',`對！${p.d}÷${S}＝${t0}。`],[t0*2+' 分鐘','兩個人一起走，要除以兩人速率的「和」，不是平均。'],[p.d/(p.b-p.a)+' 分鐘',`面對面走，速率要相加，不是相減。`],1)],
+  fig:k=>ROAD(186)+kid('a',BU,'')+kid('b',RD,'')+T(120,60,'彥廷 '+p.a+' 公尺/分',BU,'',20)+ARR(64,82,156,'',BU)+T(520,60,'芯語 '+p.b+' 公尺/分',RD,'',20)+ARR(576,82,484,'',RD)+DIM(60,580,222,`相距 ${p.d} 公尺`,'',GN)+T(60+520*p.a/S,110,'相遇！',RD,'hey',24)+BAN(320,322,[`${p.a}＋${p.b}＝${S}（公尺）`,`${p.d}÷(${p.a}＋${p.b})`,`${p.d}÷${S}＝${t0}（分鐘）`][k.qi],'bb',26),
+  run:(k,A)=>{const m=60+520*p.a/S,f=q=>t=>{A.$('a').setAttribute('transform',tr(60+(m-14-60)*t*q,186));A.$('b').setAttribute('transform',tr(580-(580-m-14)*t*q,186))};f(1)(0);if(k.st==='q'){A.on(900,f(.2),'lin');A.show('hey')(0)}else{A.hint(1800,f(1),'lin');A.hint(300,A.show('hey'))}A.ok(400,A.show('bb'));if(k.st==='q')A.show('bb')(0)}}}},
+
+{t:'追上去！',sec:'2-3',item:'🚩',it:'領隊旗',story:'領隊旗在前面那一台！算出多久能追上。',key:'追趕：速率<b>相減</b>。<br>追上時間 ＝ <b>相距 ÷ 速率的差</b>。',
+ sets:[{car:1,a:80,b:75,g:20,na:'紅車',nb:'藍車',u:'公里/時',d:'公里',t:'小時',o:1},{car:0,a:90,b:75,g:120,na:'詠安',nb:'佳佳',u:'公尺/分',d:'公尺',t:'分鐘',o:1}],
+ mk:p=>{const D=p.a-p.b,t0=p.g/D,H=`${p.na} ${p.a} ${p.u}，${p.nb} ${p.b} ${p.u}。${p.nb}先走了 ${p.g} ${p.d}，${p.na}才出發。`;return{qs:[
+  Q(H+`每過 1 ${p.t}，會追近多少？`,[`${D} ${p.d}`,`對！${p.na}比較快，每${p.t}追近 ${p.a}－${p.b}＝${D} ${p.d}。`],[`${p.a+p.b} ${p.d}`,`${p.nb}也往前跑，不是面對面。追趕要相減。`],[`${p.a} ${p.d}`,`${p.nb}也一直往前走，所以不會追近那麼多。`]),
+  Q(H+'多久會追上，怎麼列式？',[`${p.g}÷(${p.a}－${p.b})`,'對！相距 ÷ 速率的差。'],[`${p.g}÷(${p.a}＋${p.b})`,'相加是「面對面走」用的。追趕要相減。'],[`${p.g}×(${p.a}－${p.b})`,'時間 ＝ 距離÷速率，要用除的。']),
+  Q(H+`幾${p.t}後追上？`,[`${t0} ${p.t}`,`對！${p.g}÷${D}＝${t0}。`],[`${D} ${p.t}`,`${D} 是每${p.t}追近的距離，還要算 ${p.g}÷${D}。`],[`${p.g*D} ${p.t}`,'用乘的太大了。要用相距 ÷ 速率的差。'],1)],
+  fig:k=>{const V=p.car?car:kid;return T(320,40,`${p.na} ${p.a}　　${p.nb} ${p.b}　（${p.u}）`,IK,'',20)+ROAD(180)+V('a',RD,p.na)+V('b',BU,p.nb)+G('g',DIM(80,300,216,`相距 ${p.g} ${p.d}`,'',GN))+T(520,92,'追上了！',RD,'hey',24)+T(320,274,`每${p.t}追近 ${p.a}－${p.b}＝${D} ${p.d}`,IK,'b0',21)+BAN(320,324,[`${p.a}－${p.b}＝${D}（${p.d}）`,`${p.g}÷(${p.a}－${p.b})`,`${p.g}÷${D}＝${t0}（${p.t}）`][k.qi],'bb',25)},
+  run:(k,A)=>{const f=t=>{A.$('a').setAttribute('transform',tr(80+430*t,180));A.$('b').setAttribute('transform',tr(300+(p.car?290:252)*t,180))};f(0);if(k.st==='q'){A.on(1000,t=>f(.12*t));A.show('hey')(0)}else{A.hint(1900,f,'lin');A.hint(300,A.show('hey'))}if(k.qi&&!k.fin)A.show('b0')(1);else if(k.qi)A.ok(300,A.show('b0'));else A.show('b0')(0);A.ok(400,A.show('bb'))}}}},
+
+{t:'順流和逆流',sec:'2-4',item:'🛶',it:'獨木舟船槳',story:'最後要坐船過河。水會幫忙，也會搗蛋！',key:'順流 ＝ 船速 <b>＋</b> 水速。<br>逆流 ＝ 船速 <b>－</b> 水速。',
+ sets:[{s:15,w:1.6,s2:10,w2:2,h:4},{s:12,w:1.5,s2:9,w2:1,h:3}],
+ mk:p=>{const up=r4(p.s-p.w),dn=r4(p.s+p.w),v2=p.s2+p.w2;return{qs:[
+  Q('船和水往同一個方向（順流），船的速率怎麼算？',['船速＋水速','對！水推著船走，會變快。'],['船速－水速','相減是逆流。順流時水在幫忙，會變快。'],['船速×水速','水速是「多」一點點，用加的就好。']),
+  Q(`船速 ${p.s} 公里/時，水流 ${p.w} 公里/時。逆流航行的速率是多少？`,[up+' 公里/時',`對！水擋住船，${p.s}－${p.w}＝${up}。`],[dn+' 公里/時','這是順流。逆流時水在擋船，要相減。'],[r4(p.s*p.w)+' 公里/時','不是相乘。逆流 ＝ 船速－水速。'],1),
+  Q(`船速 ${p.s2} 公里/時，水流 ${p.w2} 公里/時。順流航行 ${p.h} 小時，走幾公里？`,[v2*p.h+' 公里',`對！(${p.s2}＋${p.w2})×${p.h}＝${v2*p.h}。`],[p.s2*p.h+' 公里','忘記加水速了。順流要先算船速＋水速。'],[(p.s2-p.w2)*p.h+' 公里','這是逆流的算法。順流要相加。'],1)],
+  fig:k=>{const up=k.qi===1;let w='';for(let i=0;i<9;i++)w+=PA(`M${i*80-40} ${190+(i%3)*24}q10 -9 20 0t20 0`,'','none','#fff',4);
+   const S=k.qi===2?p.s2:p.s,W=k.qi===2?p.w2:p.w;return RC(0,150,640,110,'','#7cc4e4')+G('wv',w)+RC(0,140,640,10,'','#b7955f')+T(320,40,up?'逆流：水擋住船':'順流：水推著船',IK,'',24)+boat('bt','#d8632a',up)+ARR(180,240,280,'',BU,5)+T(330,247,'水流',BU,'',20)+T(320,78,k.qi?`船速 ${S}　水速 ${W}　公里/時`:'',IK,'',20)+(up?ARR(460,104,380,'',RD,5):ARR(180,104,260,'',RD,5))+T(up?500:140,111,'船',RD,'',20)+BAN(320,322,['順流＝船速＋水速',`${p.s}－${p.w}＝${r4(p.s-p.w)}（公里/時）`,`(${p.s2}＋${p.w2})×${p.h}＝${v2*p.h}（公里）`][k.qi],'bb',25)},
+  run:(k,A)=>{const u=k.qi===1;A.on(2400,t=>{A.$('bt').setAttribute('transform',tr(u?560-260*t:90+460*t,188));A.$('wv').setAttribute('transform',tr(70*t,0))},'lin');A.ok(400,A.show('bb'))}}}}
+]};
+
+/* ===== 單元 3　柱體體積與表面積　義大利・彩色島 ===== */
+const U3={no:3,name:'柱體體積與表面積',land:'義大利',place:'彩色島',col:'#b84a14',
+ brief:'彩色島的居民要重新粉刷房子！算出每種柱體的體積和表面積，幫他們準備剛剛好的材料。',treasure:'彩色島的威尼斯面具',
+ stages:[
+{t:'一層一層堆起來',sec:'3-1',item:'🧱',it:'彩色磚塊',story:'先學會堆磚塊：一層一層往上堆。',key:'柱體的體積 ＝ <b>底面積 × 柱高</b>。',
+ sets:[{a:5,b:4,h:3},{a:6,b:4,h:3}],
+ mk:p=>{const B=p.a*p.b,V=B*p.h;return{qs:[
+  Q(`長方體的長 ${p.a} 公分，寬 ${p.b} 公分。底面積是多少？`,[B+' 平方公分',`對！${p.a}×${p.b}＝${B}，也就是最下面一層。`],[p.a+p.b+' 平方公分','面積要用長×寬，不是相加。'],[(p.a+p.b)*2+' 平方公分','這是繞一圈的長度（周長）。面積是長×寬。']),
+  Q(`底面積是 ${B} 平方公分，柱高 ${p.h} 公分。體積是多少？`,[V+' 立方公分',`對！一層 ${B} 個，堆 ${p.h} 層，${B}×${p.h}＝${V}。`],[B+p.h+' 立方公分',`堆 ${p.h} 層就是 ${p.h} 個 ${B}，要用乘的。`],[B*2+' 立方公分',`只有 2 層。柱高 ${p.h} 公分，要堆 ${p.h} 層。`],1),
+  Q('所有柱體的體積，都可以怎麼算？',['底面積×柱高','對！先算底面，再乘有多高。'],['底面積×2','×2 是算「兩個底面」，那是表面積才會用到。'],['底面周長×柱高','這是側面積。體積要用底「面積」。'])],
+  fig:k=>{const s=30,w=p.a*s,d=p.b*s,x=88,y=290;let L='';const C=['#f4a261','#e9c46a','#8ecae6','#a7d3a0'];for(let j=0;j<p.h;j++)L+=G('y'+j,prism('',slab(x,y-j*s,w,d),s,C[j],C[j]));
+   const g=[];for(let a=1;a<p.a;a++)g.push(LN(x+a*s,y,x+a*s+d*.55,y-d*.42,'',IK,1.5));for(let b=1;b<p.b;b++)g.push(LN(x+b*s*.55,y-b*s*.42,x+w+b*s*.55,y-b*s*.42,'',IK,1.5));
+   return PA(poly(slab(x,y,w,d)),'fl','#ffe2b8',IK,3)+g.join('')+L+T(x+w/2,y+26,`長 ${p.a}`,GN,'',20)+T(x+w+d*.27+14,y-d*.16+12,`寬 ${p.b}`,GN,'',20,'start')+T(34,y-p.h*s/2+8,`高 ${p.h}`,BU,'hh',20,'start')+steps(478,90,62,[`${p.a}×${p.b}＝${B}`,`${B}×${p.h}＝${V}`,'底面積×柱高'],24)},
+  run:(k,A)=>{const f=j=>t=>{A.$('y'+j).setAttribute('opacity',Math.min(1,t*2));A.$('y'+j).setAttribute('transform',tr(0,-70*(1-t)))};for(let j=0;j<p.h;j++){if(k.qi===0){f(j)(0);if(j===0)A.ok(500,f(0))}else A.on(420,f(j))}A.show('hh')(k.qi?1:0);rev(k,A,BS)}}}},
+
+{t:'切一半的三角柱',sec:'3-1',item:'⛺',it:'三角屋頂',story:'屋頂是三角柱，算出它的體積才能蓋好。',key:'三角柱的底面積要 <b>÷ 2</b>。<br>體積 ＝ 底 × 高 ÷ 2 × 柱高。',
+ sets:[{b:6,h:3,H:5,s:26},{b:8,h:5,H:10,s:18}],
+ mk:p=>{const m=p.b*p.h,B=m/2,V=B*p.H;return{qs:[
+  Q('四角柱從底面的對角線切開，變成兩個一樣的三角柱。一個三角柱的體積是四角柱的多少？',['一半','對！一個切成兩個一樣大的，就是一半。'],['一樣大','切開後變成 2 個，每一個都變小了。'],['2 倍','三角柱比較小。看看動畫：四角柱被切開了。']),
+  Q(`三角柱的底面是三角形，底 ${p.b} 公分，高 ${p.h} 公分。底面積是多少？`,[B+' 平方公分',`對！${p.b}×${p.h}÷2＝${B}。`],[m+' 平方公分','這是四邊形的面積。三角形還要 ÷ 2。'],[r4(B/2)+' 平方公分','÷ 2 只要一次就好，多除了一次。'],1),
+  Q(`三角柱的底面積是 ${B} 平方公分，柱高 ${p.H} 公分。體積是多少？`,[V+' 立方公分',`對！${B}×${p.H}＝${V}。`],[V*2+' 立方公分',`底面積 ${B} 已經 ÷ 2 了，直接乘柱高就好。`],[B+p.H+' 立方公分','體積 ＝ 底面積×柱高，用乘的。'],1)],
+  fig:k=>{const w=p.b*p.s,d=p.h*p.s*1.1,H=Math.min(p.H*p.s*.9,150),q=slab(86,282,w,d);return G('hb',prism('',[q[1],q[2],q[3]],H,'#f7d08a','#f1bd62'))+G('ha',prism('',[q[0],q[1],q[3]],H,'#a8d4f2','#86bfe6'))+T(86+w/2,312,`底 ${p.b}`,GN,'',20)+T(28,282-H/2,`柱高`,BU,'',18,'start')+T(28,304-H/2,p.H+'',BU,'',18,'start')+T(490,40,`底面三角形`,IK,'',20)+PA(poly([[420,122],[560,122],[470,56]]),'','#a8d4f2',IK,3)+LN(470,56,470,122,'',BU,2.5,DASH)+T(478,102,p.h,BU,'',18,'start')+T(490,146,p.b,GN,'',18)+steps(490,200,60,['一半',`${p.b}×${p.h}÷2＝${B}`,`${B}×${p.H}＝${V}`],22)},
+  run:(k,A)=>{const f=t=>A.$('hb').setAttribute('transform',tr(56*t,-14*t));if(k.qi===0)A.hint(1200,f);else f(1);rev(k,A,BS)}}}},
+
+{t:'圓圓的柱子',sec:'3-1',item:'🕯️',it:'彩色蠟燭',story:'蠟燭工坊要灌滿圓柱模型，需要多少蠟？',key:'圓柱體積 ＝ <b>半徑 × 半徑 × 3.14 × 柱高</b>。',
+ sets:[{r:5,h:4,R:80,H:100},{r:10,h:20,R:70,H:150}],
+ mk:p=>{const B=r4(p.r*p.r*3.14),V=r4(B*p.h);return{qs:[
+  Q(`圓柱底面的直徑是 ${p.r*2} 公分，半徑是幾公分？`,[p.r+' 公分',`對！半徑是直徑的一半，${p.r*2}÷2＝${p.r}。`],[p.r*2+' 公分','這是直徑。半徑只有一半。'],[p.r*4+' 公分','半徑比直徑短，要 ÷ 2，不是 × 2。']),
+  Q(`底面半徑 ${p.r} 公分，底面積怎麼列式？`,[`${p.r}×${p.r}×3.14`,'對！半徑×半徑×3.14。'],[`${p.r*2}×3.14`,'這是圓周長（直徑×3.14）。面積要半徑×半徑×3.14。'],[`${p.r*2}×${p.r*2}×3.14`,'用到直徑了。要用半徑×半徑。']),
+  Q(`底面半徑 ${p.r} 公分，柱高 ${p.h} 公分。圓柱的體積大約是多少？`,[`約 ${V} 立方公分`,`對！${p.r}×${p.r}×3.14×${p.h}＝${V}。`],[`約 ${r4(p.r*2*3.14*p.h)} 立方公分`,'這是側面積（圓周長×柱高）。體積要用底面積。'],[`約 ${r4(V*4)} 立方公分`,'把直徑當成半徑了。半徑要先 ÷ 2。'],1)],
+  fig:k=>{const cx=150,y=285;return cyl('',cx,y,p.R,p.H,'none','#eef6fb')+G('fc',cyl('fcy',cx,y,p.R,p.H,'#f8b6a0','#ef9a7f'))+LN(cx-p.R,y-p.H,cx+p.R,y-p.H,'dm',GN,5)+T(cx,y-p.H-p.R*.34-12,`直徑 ${p.r*2}`,GN,'',20)+LN(cx,y-p.H,cx+p.R,y-p.H,'rr',BU,7)+DIMV(cx+p.R+22,y-p.H,y,`高 ${p.h}`,'',BU)+steps(478,100,64,[`${p.r*2}÷2＝${p.r}`,`${p.r}×${p.r}×3.14＝${B}`,`${B}×${p.h}＝${V}`],22)},
+  run:(k,A)=>{const e=A.$('fc'),y=285;e.innerHTML='';const f=t=>{const h=Math.max(1,p.H*t);e.innerHTML=cyl('',150,y,p.R,h,'#f8b6a0','#ef9a7f')};
+   if(k.qi===0){f(0);A.hint(500,A.show('rr'))}else{A.show('rr')(1);if(k.qi===1)f(0);else A.on(1600,f)}rev(k,A,BS)}}}},
+
+{t:'空心的管子',sec:'3-2',item:'🎺',it:'小喇叭',story:'管子中間是空的，要扣掉空空的部分。',key:'空心：<b>外面的底面積 － 裡面的底面積</b>，<br>再 × 柱高。',
+ sets:[{o:10,w:1,h:30},{o:12,w:2,h:10}],
+ mk:p=>{const n=p.o-2*p.w,O=p.o*p.o,I=n*n,B=O-I,V=B*p.h;return{qs:[
+  Q(`方形空心管外面邊長 ${p.o} 公分，厚度 ${p.w} 公分。裡面空空的正方形，邊長是幾公分？`,[n+' 公分',`對！左邊和右邊都有厚度，${p.o}－${p.w}－${p.w}＝${n}。`],[p.o-p.w+' 公分',`只扣掉一邊。左右兩邊都有厚度，要扣 2 次。`],[p.o+' 公分','這是外面的邊長。裡面比較小。']),
+  Q(`外面邊長 ${p.o} 公分，裡面邊長 ${n} 公分。塑膠部分的底面積是多少？`,[B+' 平方公分',`對！${p.o}×${p.o}－${n}×${n}＝${O}－${I}＝${B}。`],[O+I+' 平方公分','中間是空的，要扣掉，不是加起來。'],[(p.o-n)*(p.o-n)+' 平方公分','不能先用邊長相減。要先算兩個正方形的面積，再相減。'],1),
+  Q(`塑膠部分的底面積是 ${B} 平方公分，管子長 ${p.h} 公分。體積是多少？`,[V+' 立方公分',`對！${B}×${p.h}＝${V}。`],[O*p.h+' 立方公分','這是實心的體積，忘記扣掉中間空空的部分。'],[B+p.h+' 立方公分','體積 ＝ 底面積×柱高，用乘的。'],1)],
+  fig:k=>{const S=200,u=S/p.o,x=60,y=80,m=p.w*u;return RC(x,y,S,S,'','#f4a261',IK,3)+RC(x+m,y+m,S-2*m,S-2*m,'','#fffdf5',IK,2.5)+G('in',RC(x+m,y+m,S-2*m,S-2*m,'','#ffe9a8',IK,2.5)+T(x+S/2,y+S/2+8,'空的',IK,'',20))+T(x+S/2,y-14,`外面 ${p.o}`,GN,'',20)+G('w1',RC(x,y+S/2-16,m,32,'',RD)+T(x-8,y+S/2+7,p.w,RD,'',20,'end'))+G('w2',RC(x+S-m,y+S/2-16,m,32,'',RD)+T(x+S+8,y+S/2+7,p.w,RD,'',20,'start'))+DIM(x+m,x+S-m,y+S+16,`裡面 ${n}`,'ni',BU)+steps(466,110,64,[`${p.o}－${p.w}－${p.w}＝${n}`,`${O}－${I}＝${B}`,`${B}×${p.h}＝${V}`],22)},
+  run:(k,A)=>{const f=t=>{A.$('in').setAttribute('transform',tr(0,-26*t));A.$('in').setAttribute('opacity',n2(1-t))};if(k.qi===0){f(0);A.show('ni')(0);A.hint(400,A.show('w1'));A.hint(400,A.show('w2'));A.ok(400,A.show('ni'))}else{A.show('w1')(1);A.show('w2')(1);A.show('ni')(1);if(k.qi===1)A.hint(1100,f);else f(1)}rev(k,A,BS)}}}},
+
+{t:'把柱體攤開',sec:'3-3',item:'🎨',it:'油漆刷',story:'要把整個三角柱塗上顏色，一共要塗多大？',key:'側面積 ＝ <b>底面周長 × 柱高</b>。<br>表面積 ＝ <b>底面積 × 2 ＋ 側面積</b>。',
+ sets:[{e:[5,8,5],f:4,t:3,h:6,B:12,s:15},{e:[6,10,8],f:3.6,t:4.8,h:20,B:24,s:8}],
+ mk:p=>{const C=p.e[0]+p.e[1]+p.e[2],L=C*p.h,S=p.B*2+L;return{qs:[
+  Q('三角柱攤開後，有幾個底面和幾個側面？',['2 個底面、3 個側面','對！上下 2 個三角形，旁邊 3 個長方形。'],['1 個底面、3 個側面','上面和下面都是底面，有 2 個。'],['3 個底面、2 個側面','相反了。三角形是底面，長方形是側面。']),
+  Q(`底面三邊是 ${p.e.join('、')} 公分，柱高 ${p.h} 公分。側面積一共是多少？`,[L+' 平方公分',`對！側面合起來是大長方形，${C}×${p.h}＝${L}。`],[C+p.h+' 平方公分','長方形面積要用乘的：底面周長×柱高。'],[p.e[1]*p.h+' 平方公分','只算了一個側面。三個側面都要算。'],1),
+  Q(`一個底面積 ${p.B} 平方公分，側面積 ${L} 平方公分。表面積是多少？`,[S+' 平方公分',`對！${p.B}×2＋${L}＝${S}。`],[p.B+L+' 平方公分','只加了一個底面。底面有 2 個，要 × 2。'],[L*2+p.B+' 平方公分','× 2 的是底面積，不是側面積。'],1)],
+  fig:k=>{const s=p.s,h=Math.min(p.h*s,112),y=112,x0=36;let x=x0,R='';const xs=[];p.e.forEach((e,j)=>{xs.push(x);R+=G('s'+j,RC(x,y,e*s,h,'',['#a8d4f2','#ffe08a','#a8d4f2'][j],IK,2.5)+T(x+e*s/2,y+h+(j===1?-8:22),e,GN,'',18));x+=e*s});
+   const a=xs[1],b=a+p.e[1]*s,ax=a+p.f*s;return R+PA(poly([[a,y],[b,y],[ax,y-p.t*s]]),'t0','#f7b7a8',IK,2.5)+PA(poly([[a,y+h],[b,y+h],[ax,y+h+p.t*s]]),'t1','#f7b7a8',IK,2.5)+T(x+8,y+h/2+7,`高 ${p.h}`,BU,'hg',19,'start')+DIM(x0,x,y+h+p.t*s+16,`底面周長 ${C}`,'cc',RD)+prism('',[[440,156],[530,170],[566,134]],86,'#f7b7a8','#a8d4f2')+steps(474,218,52,['2 個底面＋3 個側面',`${C}×${p.h}＝${L}`,`${p.B}×2＋${L}＝${S}`],20)},
+  run:(k,A)=>{['hg','s0','s1','s2','t0','t1'].forEach(i=>{if(k.qi===0)A.hint(300,A.show(i));else A.show(i)(1)});if(k.qi===1)A.on(700,A.show('cc'));else A.show('cc')(k.qi?1:0);rev(k,A,BS)}}}},
+
+{t:'圓柱穿新衣',sec:'3-3',item:'🥁',it:'彩色鼓',story:'要幫圓圓的鼓做一件新衣服，剛剛好包住它。',key:'側面攤開是<b>長方形</b>，長 ＝ <b>圓周長</b>。<br>表面積 ＝ 底面積 × 2 ＋ 側面積。',
+ sets:[{d:20,h:25,R:38,H:95},{d:10,h:10,R:38,H:76}],
+ mk:p=>{const r=p.d/2,B=r4(r*r*3.14),C=r4(p.d*3.14),L=r4(C*p.h),S=r4(B*2+L);return{qs:[
+  Q('圓柱的側面剪開、攤平，會變成什麼形狀？',['長方形','對！捲起來是圓柱，攤平是長方形。'],['圓形','圓形是上下兩個底面，不是側面。'],['三角形','想想飲料罐外面的包裝紙，攤平是什麼形狀？']),
+  Q('攤開後，長方形的長和圓柱的哪裡一樣長？',['底面的圓周長','對！剛好繞圓一圈，直徑×3.14。'],['底面的直徑','直徑只是橫過圓的長度。紙要繞「一圈」。'],['底面的半徑','半徑太短了，包不住一圈。']),
+  Q(`2 個底面共 ${r4(B*2)} 平方公分，側面積 ${L} 平方公分。圓柱的表面積大約是多少？`,[`約 ${S} 平方公分`,`對！${r4(B*2)}＋${L}＝${S}。`],[`約 ${L} 平方公分`,'這只有側面。上面和下面的圓也要塗。'],[`約 ${r4(B+L)} 平方公分`,'只加了一個底面。上下有 2 個底面。'],1)],
+  fig:k=>{const cx=80,y=205,W=2*Math.PI*p.R*1.02,x=150;return cyl('',cx,y,p.R,p.H,'#ffd97a','#a8d4f2')+PA(arcD(cx,y-p.H,p.R,0,360),'','none','none',0)+`<ellipse data-i="rim" cx="${cx}" cy="${y}" rx="${p.R}" ry="${n2(p.R*.34)}" fill="none" stroke="${RD}" stroke-width="6"/>`+T(cx,y+42,`直徑 ${p.d}`,GN,'',19)+RC(x,y-p.H,W,p.H,'sh','#a8d4f2',IK,3)+LN(x,y,x+W,y,'len',RD,7,DR)+T(x+W/2,y+28,'圓周長',RD,'lt',20)+T(x+W/2,y-p.H/2+8,'側面',IK,'sl',22)+T(x+W+10,y-p.H/2+8,`高 ${p.h}`,BU,'hl',20,'start')+G('c2',CI(x+W+122,72,36,'','#ffd97a',IK,3)+CI(x+W+122,160,36,'','#ffd97a',IK,3)+T(x+W+122,79,'底面',IK,'',18)+T(x+W+122,167,'底面',IK,'',18))+BAN(320,312,['側面攤開是長方形',`${p.d}×3.14＝${C}（公分）`,`${B}×2＋${L}＝${S}`][k.qi],'bb',24)},
+  run:(k,A)=>{const W=2*Math.PI*p.R*1.02;const f=t=>{A.$('sh').setAttribute('width',n2(Math.max(1,W*t)));A.show('sh')(t>0?1:0);A.show('sl')(t>.9?1:0);A.show('hl')(t>.9?1:0)};
+   if(k.qi===0){A.hint(1300,f);A.draw('len')(0);A.show('lt')(0);A.show('rim')(0);A.show('c2')(0)}else{f(1);if(k.qi===1){A.show('c2')(0);A.hint(900,t=>{A.draw('len')(t);A.show('rim')(t>0?1:0)});A.ok(300,A.show('lt'))}else{A.draw('len')(1);A.show('rim')(1);A.show('lt')(1);A.on(500,A.show('c2'))}}A.ok(400,A.show('bb'))}}}}
+]};
+
+/* ===== 單元 4　基準量與比較量　杜拜・哈里發塔 ===== */
+const U4={no:4,name:'基準量與比較量',land:'杜拜',place:'哈里發塔',col:'#86600a',
+ brief:'哈里發塔高 828 公尺！電梯每上升一段，都要先答對「幾倍」的問題，才能登上觀景臺。',treasure:'高塔頂端的黃金羅盤',
+ stages:[
+{t:'誰是 1？',sec:'4-1',item:'🛗',it:'電梯感應卡',story:'感應卡只認得「基準量」，找到它才能搭電梯。',key:'跟誰比，誰就是<b>基準量</b>，當作 <b>1</b>。<br>「是」和「的」中間的，就是基準量。',
+ sets:[[['百貨公司的高度','是','公寓高度','的 2 倍',2,'公寓高度','百貨公司的高度'],['乙的水量','是','甲水量','的 0.75 倍',.75,'甲水量','乙的水量']],[['爸爸的體重','是','宇翔體重','的 1.9 倍',1.9,'宇翔體重','爸爸的體重'],['自行車道的長','是','賞鳥步道長','的 1.5 倍',1.5,'賞鳥步道長','自行車道的長']]],
+ mk:P=>({qs:[0,1].map(j=>{const a=P[j];return Q(`「${a[0]}是${a[2]}${a[3]}。」哪一個是基準量？`,[a[5],`對！跟${a[5]}比，所以它是基準量。`],[a[6],`這是比較量。找「是」和「的」中間的那一個。`],[a[4]+' 倍','這是倍數（比值）。基準量是「被比」的那一個。'])}).concat([
+  Q('比一比時，要把基準量當作多少？',['1','對！基準量當作 1，再看比較量有幾個 1。'],['10','不是 10 喔！基準量就是「1 份」。'],['0','當作 0 就不能比了。基準量是「1 份」。'])]),
+  fig:k=>{const a=P[k.qi%2],u=k.qi===2?P[0][4]:a[4],q=k.qi===2?P[0]:a,s=[q[0],q[1],q[2],q[3]],z=25,ws=s.map(t=>tw(t,z)),tot=ws.reduce((m,n)=>m+n,0);let x=320-tot/2;const X=[];const line=s.map((t,j)=>{X.push(x);const r=T(x,76,t,j===1?RD:IK,'',z,'start');x+=ws[j];return r}).join('');
+   const w=Math.min(380/u,200),x0=190;return RC(X[2]-5,46,ws[2]+10,42,'hb','#ffe27a','#c99700',3,'rx="8"')+line+T(176,180,q[5],BU,'',19,'end')+RC(x0,154,w,40,'','#8ec5ee',BU,3)+T(x0+w/2,182,'1',IK,'one',26)+T(176,250,q[6],'#b04b17','',19,'end')+RC(x0,224,w*u,40,'cb','#f6bd8c','#b04b17',3)+T(x0+w*u/2,252,u+' 倍',IK,'cu',22)+LN(x0,140,x0,276,'',IK,3)+BAN(320,322,k.qi===2?'基準量當作 1':'基準量：'+q[5],'bb',24)},
+  run:(k,A)=>{const q=k.qi===2?P[0]:P[k.qi],w=Math.min(380/q[4],200)*q[4];A.on(900,t=>A.$('cb').setAttribute('width',n2(Math.max(1,w*t))));A.show('cu')(1);if(k.qi===2)A.show('hb')(1);else A.ok(500,A.show('hb'));A.ok(400,A.show('one'));A.ok(400,A.show('bb'))}})},
+
+{t:'算出是幾倍',sec:'4-1',item:'🏙️',it:'城市模型',story:'比一比窗外大樓的高度，誰是誰的幾倍？',key:'幾倍（比值）＝ <b>比較量 ÷ 基準量</b>。',
+ sets:[{o:10,a:['銀行',16],b:['大賣場',8],n:'公寓'},{o:12,a:['圖書館',15],b:['便利商店',6],n:'公寓'}],
+ mk:p=>{const x=r4(p.a[1]/p.o),y=r4(p.b[1]/p.o);return{qs:[
+  Q(`${p.n}高 ${p.o} 公尺，${p.a[0]}高 ${p.a[1]} 公尺。${p.a[0]}的高度是${p.n}的幾倍，怎麼列式？`,[`${p.a[1]}÷${p.o}`,`對！${p.n}是基準量，放在 ÷ 的後面。`],[`${p.o}÷${p.a[1]}`,`倒過來了。跟${p.n}比，要除以${p.n}的高度。`],[`${p.a[1]}－${p.o}`,'相減是算「多幾公尺」。問「幾倍」要用除法。']),
+  Q(`${p.a[1]}÷${p.o}＝？`,[x+' 倍',`對！${p.a[0]}是${p.n}的 ${x} 倍。`],[p.a[1]-p.o+' 倍','這是相減。要按 ÷ 喔！'],[r4(x*10)+' 倍','小數點位置不對。再用計算機算一次。'],1),
+  Q(`${p.n}高 ${p.o} 公尺，${p.b[0]}高 ${p.b[1]} 公尺。${p.b[0]}的高度是${p.n}的幾倍？`,[y+' 倍',`對！${p.b[1]}÷${p.o}＝${y}。比較矮，所以比 1 倍小。`],[r4(p.o/p.b[1])+' 倍',`倒過來了。${p.n}是基準量，要用 ${p.b[1]}÷${p.o}。`],[p.o-p.b[1]+' 倍','這是相減，差幾公尺。問「幾倍」要用除法。'],1)],
+  fig:k=>{const s=11.5,g=230,q=k.qi===2?p.b:p.a,B=(x,h,c,n,i)=>{let W='';for(let r=0;r<Math.floor(h*s/26);r++)W+=RC(x+18,g-h*s+10+r*26,16,14,'','#fff8dc',IK,1.5)+RC(x+56,g-h*s+10+r*26,16,14,'','#fff8dc',IK,1.5);return RC(x,g-h*s,90,h*s,i||'',c,IK,3)+W+T(x+45,g+26,n,IK,'',20)};
+   return LN(30,g,610,g,'',IK,5)+B(90,p.o,'#8ec5ee',p.n)+T(80,g-p.o*s/2,p.o+'m',BU,'',19,'end')+B(330,q[1],'#f6bd8c',q[0])+T(430,g-q[1]*s/2,q[1]+'m','#b04b17','',19,'start')+G('un',RC(0,0,90,p.o*s,'','rgba(31,111,184,.25)',BU,4,'stroke-dasharray="9 6"')+T(45,p.o*s/2+8,'1',BU,'',28))+BAN(320,318,[`${p.a[1]}÷${p.o}`,`${p.a[1]}÷${p.o}＝${x}（倍）`,`${p.b[1]}÷${p.o}＝${y}（倍）`][k.qi],'bb',26)},
+  run:(k,A)=>{const y=230-p.o*11.5;const f=t=>A.$('un').setAttribute('transform',tr(90+240*t,y));if(k.qi===1)A.on(1000,f);else A.hint(1000,f);A.ok(400,A.show('bb'))}}}},
+
+{t:'要乘還是要除？',sec:'4-1',item:'🥤',it:'椰棗果汁',story:'天氣好熱！算對果汁和水果，才能補充體力。',key:'比較量 ＝ <b>基準量 × 倍數</b>。<br>基準量 ＝ <b>比較量 ÷ 倍數</b>。',
+ sets:[{a:6,m:.75,w:[8,6.75],x:4.6,y:6.9},{a:5,m:.8,w:[6.25,5.8],x:3.5,y:8.4}],
+ mk:p=>{const c=r4(p.a*p.m),o=r4(p.y/p.x),H=`一個西瓜的重量是哈密瓜的 ${p.x} 倍，西瓜重 ${p.y} 公斤。`;return{qs:[
+  Q(`乙的水量是甲的 ${p.m} 倍，甲有 ${p.a} 公升的水。乙有幾公升？`,[c+' 公升',`對！知道基準量（甲），用乘的：${p.a}×${p.m}＝${c}。`],[p.w[0]+' 公升','用成除法了。已經知道基準量，要用乘的。'],[p.w[1]+' 公升',`${p.m} 是「倍」，不是多 ${p.m} 公升，不能用加的。`],1),
+  Q(H+'要算哈密瓜重幾公斤，怎麼列式？',[`${p.y}÷${p.x}`,'對！哈密瓜是基準量，還不知道，用除法。'],[`${p.y}×${p.x}`,'哈密瓜比西瓜輕，用乘的會變更重。'],[`${p.y}－${p.x}`,`${p.x} 是倍數，不是公斤，不能相減。`]),
+  Q(H+'哈密瓜重幾公斤？',[o+' 公斤',`對！${p.y}÷${p.x}＝${o}。`],[r4(p.y*p.x)+' 公斤','用成乘法了。哈密瓜應該比西瓜輕。'],[r4(p.y-p.x)+' 公斤','這是相減。倍數的問題要用乘或除。'],1)],
+  fig:k=>{if(k.qi===0){const cup=(x,h,i,c,n)=>RC(x,240-h,110,h,i,c)+PA(`M${x} 80V240H${x+110}V80`,'','none',IK,4)+T(x+55,64,n,IK,'',22);return cup(130,130,'','#8ec5ee','甲（1）')+T(185,180,p.a+' 公升',IK,'',20)+cup(400,130*p.m,'wb','#f6bd8c',`乙（${p.m} 倍）`)+LN(240,110,510,110,'',BU,2.5,DASH)+T(455,272,'？ 公升',RD,'qm',22)+T(455,272,c+' 公升',GN,'an',22)+BAN(320,326,`${p.a}×${p.m}＝${c}（公升）`,'bb',25)}
+   const u=360/p.x,x=170;return T(158,108,'哈密瓜',BU,'',21,'end')+RC(x,80,u,46,'','#b9dc9b',GN,3)+T(x+u/2,112,'1',IK,'',24)+T(158,194,'西瓜','#b04b17','',21,'end')+RC(x,166,360,46,'','#f7a59a',RD,3)+T(x+180,197,p.x+' 倍',IK,'',22)+DIM(x,x+360,226,p.y+' 公斤','',IK)+T(x+u+10,112,'？ 公斤',RD,'qm',21,'start')+T(x+u+10,112,o+' 公斤',GN,'an',21,'start')+LN(x+u,80,x+u,212,'dl',GN,3,DASH)+BAN(320,322,k.qi===1?`${p.y}÷${p.x}`:`${p.y}÷${p.x}＝${o}（公斤）`,'bb',26)},
+  run:(k,A)=>{if(k.qi===0){const H=130*p.m;A.on(1000,t=>{const e=A.$('wb');e.setAttribute('height',n2(H*t));e.setAttribute('y',n2(240-H*t))})}else A.hint(500,A.show('dl'));if(k.qi===1){A.show('an')(0)}else A.ok(400,t=>{A.show('an')(t);A.show('qm')(1-t)});A.ok(400,A.show('bb'))}}}},
+
+{t:'兩個合起來',sec:'4-2',item:'💰',it:'古董錢袋',story:'把兩個人的錢合起來，才夠買觀景臺門票。',key:'合起來 ＝ <b>基準量 ×（1 ＋ 倍數）</b>。<br>別忘記基準量自己是 1。',
+ sets:[{a:80,m:4,b:120,n:1.4},{a:60,m:3,b:150,n:1.2}],
+ mk:p=>{const H=`品睿有 ${p.a} 元，哥哥的錢是品睿的 ${p.m} 倍。`,S=r4(p.b*(1+p.n));return{qs:[
+  Q(H+'兩人合起來是品睿的幾倍？',[p.m+1+' 倍',`對！品睿 1 份，哥哥 ${p.m} 份，1＋${p.m}＝${p.m+1}。`],[p.m+' 倍','這只有哥哥的。品睿自己也有 1 份。'],[p.m-1+' 倍','相減是算「相差」。合起來要相加。']),
+  Q(H+'兩人合起來有幾元？',[p.a*(p.m+1)+' 元',`對！${p.a}×(1＋${p.m})＝${p.a*(p.m+1)}。`],[p.a*p.m+' 元','這是哥哥的錢，還要加上品睿的 1 份。'],[p.a+p.m+' 元',`${p.m} 是倍數，不是 ${p.m} 元，不能直接加。`],1),
+  Q(`昨天賣出 ${p.b} 包洋芋片，今天賣的是昨天的 ${p.n} 倍。兩天共賣出幾包？`,[S+' 包',`對！${p.b}×(1＋${p.n})＝${p.b}×${r4(1+p.n)}＝${S}。`],[r4(p.b*p.n)+' 包','這是今天賣的，還要加上昨天的 1 份。'],[r4(p.b+p.n)+' 包',`${p.n} 是倍數，不是包數，不能直接加。`],1)],
+  fig:k=>{const c=k.qi===2,m=c?p.n:p.m,N=c?['昨天','今天']:['品睿','哥哥'],a=c?p.b:p.a,u=430/(1+m)*.98,x=130;let s='';for(let j=0;j<m;j++){const w=Math.min(1,m-j)*u;s+=RC(j*u,0,w,46,'','#f6bd8c','#b04b17',3)}
+   return T(118,90,N[0],BU,'',22,'end')+RC(x,60,u,46,'','#8ec5ee',BU,3)+T(x+u/2,91,'1',IK,'',24)+T(x+u+12,91,a+(c?' 包':' 元'),BU,'',21,'start')+T(118,168,N[1],'#b04b17','n2',22,'end')+G('br',s+T(m*u/2,32,m+' 倍',IK,'',22))+G('sm',DIM(x,x+(1+m)*u,120,`1＋${m}＝${r4(1+m)} 倍`,'',RD))+BAN(320,300,c?`${p.b}×(1＋${p.n})＝${S}（包）`:k.qi?`${p.a}×(1＋${p.m})＝${p.a*(p.m+1)}（元）`:`1＋${p.m}＝${p.m+1}（倍）`,'bb',25)},
+  run:(k,A)=>{const m=k.qi===2?p.n:p.m,u=430/(1+m)*.98;const f=t=>{A.$('br').setAttribute('transform',tr(130+u*t,138-78*t));A.show('n2')(1-t)};A.hint(1100,f);A.hint(300,A.show('sm'));A.ok(400,A.show('bb'))}}}},
+
+{t:'相差幾倍？',sec:'4-3',item:'🐪',it:'駱駝鈴鐺',story:'找出兩邊相差多少，駱駝才願意帶路。',key:'相差 ＝ <b>基準量 ×（倍數 － 1）</b>。<br>基準量 ＝ 相差 ÷（倍數 － 1）。',
+ sets:[{a:4,m:5,g:50,n:3},{a:5,m:6,g:60,n:4}],
+ mk:p=>{const H=`打疫苗的人數是沒打的 ${p.m} 倍，沒打疫苗的有 ${p.a} 人。`,o=p.g/(p.n-1);return{qs:[
+  Q(H+'兩邊相差幾倍？',[p.m-1+' 倍',`對！${p.m} 份和 1 份比，相差 ${p.m}－1＝${p.m-1} 份。`],[p.m+' 倍','這是打疫苗的份數。相差要減掉 1 份。'],[p.m+1+' 倍','相加是「合起來」。相差要相減。']),
+  Q(H+'兩邊相差幾人？',[p.a*(p.m-1)+' 人',`對！${p.a}×(${p.m}－1)＝${p.a*(p.m-1)}。`],[p.a*p.m+' 人','這是打疫苗的人數，還要減掉沒打的 1 份。'],[p.a*(p.m+1)+' 人','這是全部的人數。相差要用相減。'],1),
+  Q(`鋼珠筆的價錢是原子筆的 ${p.n} 倍，貴 ${p.g} 元。原子筆一枝幾元？`,[o+' 元',`對！${p.g} 元是 ${p.n-1} 份，${p.g}÷(${p.n}－1)＝${o}。`],[p.g*(p.n-1)+' 元',`${p.g} 元是 ${p.n-1} 份的錢，求 1 份要用除的。`],[p.g*p.n+' 元','用乘的太貴了。原子筆是基準量，要用除法。'],1)],
+  fig:k=>{const c=k.qi===2,m=c?p.n:p.m,N=c?['原子筆','鋼珠筆']:['沒打','有打'],u=420/m,x=140;return T(128,92,N[0],BU,'',21,'end')+RC(x,62,u,46,'','#8ec5ee',BU,3)+T(x+u/2,93,c?'？':'1',c?RD:IK,'',24)+(c?'':T(x+u+12,93,p.a+' 人',BU,'',21,'start'))+T(128,170,N[1],'#b04b17','',21,'end')+Array.from({length:m},(_,j)=>RC(x+j*u,140,u,46,'','#f6bd8c','#b04b17',3)).join('')+G('df',RC(x+u,140,420-u,46,'','rgba(210,69,59,.35)',RD,4)+LN(x+u,58,x+u,190,'',RD,3,DASH))+G('dt',DIM(x+u,x+420,200,c?`貴 ${p.g} 元`:`相差 ${m-1} 份`,'',RD))+(c?T(x+u+(420-u)/2,172,(m-1)+' 份',IK,'',22):'')+BAN(320,300,c?`${p.g}÷(${p.n}－1)＝${o}（元）`:k.qi?`${p.a}×(${p.m}－1)＝${p.a*(p.m-1)}（人）`:`${p.m}－1＝${p.m-1}（倍）`,'bb',25)},
+  run:(k,A)=>{if(k.qi===2){A.show('df')(1);A.on(500,A.show('dt'))}else{A.hint(500,A.show('df'));A.hint(300,A.show('dt'))}A.ok(400,A.show('bb'))}}}},
+
+{t:'加成和打折',sec:'4-2・4-3',item:'🏷️',it:'神祕折價券',story:'市集老闆出題：算對定價和折扣，折價券就送你。',key:'加三成 ＝ 變成 <b>130%</b>。<br>打八折 ＝ 付 <b>80%</b>。',
+ sets:[{c:1600,k:3,ch:'三',q:2000,f:8,fh:'八',r:103},{c:1200,k:2,ch:'二',q:500,f:7,fh:'七',r:102}],
+ mk:p=>{const r=100+p.k*10,v=p.c*r/100,s=p.q*p.f/10;return{qs:[
+  Q(`皮鞋以成本加${p.ch}成作為定價。定價是成本的百分之幾？`,[r+'%',`對！成本 100%，再多 ${p.k}0%，一共 ${r}%。`],[p.k*10+'%','這只有加上去的部分，成本 100% 也要算。'],[p.r+'%',`一成是 10%，${p.ch}成是 ${p.k*10}%，不是 ${p.k}%。`]),
+  Q(`皮鞋成本 ${p.c} 元，加${p.ch}成作為定價。定價是幾元？`,[v+' 元',`對！${p.c}×${r}%＝${p.c}×${r/100}＝${v}。`],[p.c*p.k/10+' 元','這只有多出來的錢，還要加上成本。'],[p.c*p.r/100+' 元',`一成是 10%，${p.ch}成要用 ${p.k*10}%。`],1),
+  Q(`背包定價 ${p.q} 元，打${p.fh}折。要付幾元？`,[s+' 元',`對！打${p.fh}折就是付 ${p.f*10}%，${p.q}×${p.f/10}＝${s}。`],[p.q-s+' 元',`這是便宜的錢。打${p.fh}折是「付」${p.f*10}%。`],[p.q-p.f+' 元',`打${p.fh}折不是減 ${p.f} 元，是付 ${p.f*10}%。`],1)],
+  fig:k=>{const c=k.qi===2,x=100,W=330;let g='';if(c){for(let j=0;j<10;j++)g+=RC(x+j*44,110,44,60,'z'+j,'#f6bd8c',IK,2);return T(320,60,`定價 ${p.q} 元`,IK,'',24)+g+DIM(x,x+p.f*44,186,`付 ${p.f*10}%`,'py',GN)+T(x+(10+p.f)/2*44,98,'便宜',RD,'ch',20)+BAN(320,300,`${p.q}×${p.f/10}＝${s}（元）`,'bb',26)}
+   return T(320,56,`成本 ${p.c} 元`,IK,'',24)+Array.from({length:10},(_,j)=>RC(x+j*33,100,33,60,'','#8ec5ee',IK,1.5)).join('')+T(x+W/2,138,'成本 100%',IK,'',24)+Array.from({length:p.k},(_,j)=>RC(x+W+j*33,100,33,60,'e'+j,'#f7a59a',IK,1.5)).join('')+T(x+W+p.k*16.5,88,`加${p.ch}成`,RD,'et',20)+DIM(x,x+W+p.k*33,176,`定價 ${r}%`,'dp',GN)+BAN(320,300,k.qi?`${p.c}×${r/100}＝${v}（元）`:`100%＋${p.k*10}%＝${r}%`,'bb',26)},
+  run:(k,A)=>{if(k.qi===2){A.hint(700,t=>{for(let j=p.f;j<10;j++)A.$('z'+j).setAttribute('opacity',n2(1-.85*t));A.show('ch')(t)});A.hint(300,A.show('py'))}else{A.show('et')(1);for(let j=0;j<p.k;j++)A.on(300,A.show('e'+j));A.ok(400,A.show('dp'))}A.ok(400,A.show('bb'))}}}}
+]};
+
+/* ===== 單元 5　怎樣解題　澳洲・雪梨歌劇院 ===== */
+const U5={no:5,name:'怎樣解題',land:'澳洲',place:'雪梨歌劇院',col:'#1a6f97',
+ brief:'雪梨歌劇院的表演快開始了，後臺卻一團亂！用解題好方法幫忙整理，讓表演準時登場。',treasure:'歌劇院的水晶音符',
+ stages:[
+{t:'知道和與差',sec:'5-1',item:'🎤',it:'麥克風',story:'合唱團要分配位置，先算出兩邊各有多少。',key:'先<b>減掉多的</b>，兩邊一樣多，再 <b>÷ 2</b>。',
+ sets:[{H:'合唱團有 48 人，女生比男生多 12 人。',s:48,d:12,L:'女生',S:'男生',u:'人',w:[24,24]},{H:'宇翔和弟弟共有 300 元，宇翔比弟弟多 40 元。',s:300,d:40,L:'宇翔',S:'弟弟',u:'元',w:[150,150]}],
+ mk:p=>{const a=p.s-p.d,m=a/2,M=m+p.d,u=' '+p.u;return{qs:[
+  Q(p.H+'先減掉多出來的，剩下多少？',[a+u,`對！${p.s}－${p.d}＝${a}，這樣兩邊就一樣多了。`],[p.s+p.d+u,'要「減掉」多出來的，不是加上去。'],[p.s/2+u,'兩邊還不一樣多，不能先 ÷ 2。']),
+  Q(p.H+`${p.S}有多少？`,[m+u,`對！(${p.s}－${p.d})÷2＝${m}。`],[a+u,`這是兩邊合起來的，還要 ÷ 2。`],[p.s/2+u,`兩邊不一樣多，要先減掉 ${p.d}，再 ÷ 2。`],1),
+  Q(p.H+`${p.S}有 ${m}${u}，${p.L}有多少？`,[M+u,`對！${p.L}比較多，${m}＋${p.d}＝${M}。`],[Math.abs(m-p.d)+u,`${p.L}比較多，要加，不是減。`],[a+u,`${p.L}是${p.S}再加上 ${p.d}。`],1)],
+  fig:k=>{const w=200,e=110,x=130;return T(118,92,p.S,BU,'',22,'end')+RC(x,62,w,46,'','#8ec5ee',BU,3)+T(118,168,p.L,'#b04b17','',22,'end')+RC(x,138,w,46,'','#8ec5ee',BU,3)+G('ex',RC(x+w,138,e,46,'','#f7a59a',RD,3)+T(x+w+e/2,169,'多 '+p.d,IK,'',20))+PA('M480 62Q500 62 500 92Q500 122 514 122Q500 122 500 152Q500 184 480 184','','none',IK,3)+T(526,130,`共 ${p.s} ${p.u}`,IK,'to',21,'start')+T(x+w/2,93,m,IK,'m1',24)+T(x+w/2,169,m,IK,'m2',24)+BAN(320,300,[`${p.s}－${p.d}＝${a}`,`${a}÷2＝${m}（${p.u}）`,`${m}＋${p.d}＝${M}（${p.u}）`][k.qi],'bb',26)},
+  run:(k,A)=>{const f=t=>{A.$('ex').setAttribute('transform',tr(0,60*t));A.$('ex').setAttribute('opacity',n2(1-.6*t))};if(k.qi===2){f(0);A.show('m1')(1);A.ok(400,A.show('m2'))}else{A.hint(900,f);if(k.qi===1)A.ok(400,t=>{A.show('m1')(t);A.show('m2')(t)});else{A.show('m1')(0);A.show('m2')(0)}}A.ok(400,A.show('bb'))}}}},
+
+{t:'分到一樣多',sec:'5-1',item:'🍊',it:'橘子補給箱',story:'兩箱點心要一樣多，該搬幾顆過去呢？',key:'先算<b>相差多少</b>，再 <b>÷ 2</b>，把一半搬過去。',
+ sets:[{H:'甲箱有 42 顆橘子，乙箱有 32 顆。',a:42,b:32,A:'甲箱',B:'乙箱',u:'顆',G:'哥哥給弟弟 6 點後，兩人的點數一樣多。',g:6,gu:'點',w:3},{H:'姐姐有 72 張貼紙，品妍有 60 張。',a:72,b:60,A:'姐姐',B:'品妍',u:'張',G:'承恩給妹妹 15 元後，兩人的錢一樣多。',g:15,gu:'元',w:7.5}],
+ mk:p=>{const d=p.a-p.b,h=d/2,u=' '+p.u,g=' '+p.gu;return{qs:[
+  Q(p.H+'兩邊相差多少？',[d+u,`對！${p.a}－${p.b}＝${d}。`],[p.a+p.b+u,'這是合起來的。相差要用減的。'],[h+u,'這已經 ÷ 2 了。先算相差多少就好。']),
+  Q(p.H+`${p.A}要給${p.B}多少，兩邊才會一樣多？`,[h+u,`對！相差 ${d}，拿一半過去，${d}÷2＝${h}。`],[d+u,`全部拿過去，換${p.B}變多了。只要拿一半。`],[p.b+u,`太多了！想想兩邊相差多少，再拿一半。`]),
+  Q(p.G+'原來兩人相差多少？',[p.g*2+g,`對！給出去少 ${p.g}，對方多 ${p.g}，所以相差 ${p.g}×2＝${p.g*2}。`],[p.g+g,`一個變少、一個變多，相差是 ${p.g} 的 2 倍。`],[p.w+g,'倒過來想：給的是相差的一半，所以相差要 × 2。'])],
+  fig:k=>{const c=k.qi===2,D=c?p.g*2:d,h2=D/2,N=c?(p.g===6?['哥哥','弟弟']:['承恩','妹妹']):[p.A,p.B],x=130,w=230,e=80;return T(118,98,N[0],'#b04b17','',22,'end')+RC(x,68,w,46,'','#f6bd8c',IK,2.5)+RC(x+w,68,e,46,'','#f7a59a',RD,3)+G('mv',RC(0,0,e,46,'','#f7a59a',RD,3)+T(e/2,31,h2,IK,'hn',22))+T(118,180,N[1],BU,'',22,'end')+RC(x,150,w,46,'','#8ec5ee',IK,2.5)+(c?'':T(x+w/2,99,p.a+' '+p.u,IK,'',21)+T(x+w/2,181,p.b+' '+p.u,IK,'',21))+LN(x+w,58,x+w,206,'',GN,3,DASH)+DIM(x+w,x+w+2*e,212,c?'相差？':`相差 ${k.qi?D:'？'}`,'dd',GN)+BAN(320,310,[`${p.a}－${p.b}＝${d}（${p.u}）`,`${d}÷2＝${h}（${p.u}）`,`${p.g}×2＝${p.g*2}（${p.gu}）`][k.qi],'bb',26)},
+  run:(k,A)=>{const x=130+230,e=80,f=t=>A.$('mv').setAttribute('transform',tr(x+e-e*t,68+82*t));if(k.qi===0){f(0);A.show('hn')(0)}else{A.hint(1200,f);if(k.qi===1)A.ok(300,A.show('hn'));else A.show('hn')(1)}A.ok(400,A.show('bb'))}}}},
+
+{t:'一起長大',sec:'5-2',item:'🎂',it:'生日蛋糕',story:'今天是團員生日！算出他和家人的年齡關係。',key:'每人每年都長 1 歲，<b>年齡差不變</b>。<br>孩子的年齡 ＝ 年齡差 ÷（倍數 － 1）。',
+ sets:[{P:'爸爸',C:'芯語',a:31,b:3,n:3,w:[28,17]},{P:'媽媽',C:'兒子',a:39,b:6,n:4,w:[33,17]}],
+ mk:p=>{const d=p.a-p.b,r=d/(p.n-1),H=`今年${p.P} ${p.a} 歲，${p.C} ${p.b} 歲。`;return{qs:[
+  Q(H+'過了 2 年，兩人相差幾歲？',[d+' 歲',`對！兩人都多 2 歲，還是相差 ${d} 歲。`],[d+2+' 歲',`不只${p.P}變大，${p.C}也多了 2 歲，相差不變。`],[d-2+' 歲','兩個人都會長大，相差不會變少。']),
+  Q(H+`當${p.P}的年齡是${p.C}的 ${p.n} 倍時，兩人相差幾倍？`,[p.n-1+' 倍',`對！${p.P} ${p.n} 份，${p.C} 1 份，相差 ${p.n-1} 份。`],[p.n+' 倍',`${p.P}是 ${p.n} 份，還要減掉${p.C}的 1 份。`],[p.n+1+' 倍','相差要用減的，不是加的。']),
+  Q(H+`當${p.P}的年齡是${p.C}的 ${p.n} 倍時，${p.C}幾歲？`,[r+' 歲',`對！${d}÷(${p.n}－1)＝${d}÷${p.n-1}＝${r}。`],[p.w[0]+' 歲',`這是年齡差，它是 ${p.n-1} 份，還要 ÷ ${p.n-1}。`],[p.w[1]+' 歲',`${r} 歲就是那時候的年齡，不用再加今年的 ${p.b} 歲。`],1)],
+  fig:k=>{const x=130;if(k.qi===0){const s=11;return T(118,96,p.P,'#b04b17','',22,'end')+RC(x,66,p.a*s,46,'pa','#f6bd8c',IK,2.5)+T(x+14,97,p.a+' 歲',IK,'t1',20,'start')+T(x+14,97,p.a+2+' 歲',IK,'t3',20,'start')+T(118,174,p.C,BU,'',22,'end')+RC(x,144,p.b*s,46,'ch','#8ec5ee',IK,2.5)+T(x+p.b*s+34,175,p.b+' 歲',BU,'t2',20,'start')+T(x+p.b*s+34,175,p.b+2+' 歲',BU,'t4',20,'start')+G('dd',DIM(x+p.b*s,x+p.a*s,206,'相差 '+d+' 歲','',GN))+BAN(320,310,`${p.a}－${p.b}＝${d}，一直不變`,'bb',25)}
+   const u=400/p.n;return T(118,98,p.C,BU,'',22,'end')+RC(x,68,u,46,'','#8ec5ee',IK,2.5)+T(x+u/2,99,'1 份',IK,'',20)+T(118,176,p.P,'#b04b17','',22,'end')+Array.from({length:p.n},(_,j)=>RC(x+j*u,146,u,46,'','#f6bd8c',IK,2.5)).join('')+G('df',RC(x+u,146,400-u,46,'','rgba(210,69,59,.3)',RD,4))+DIM(x+u,x+400,206,`相差 ${d} 歲`,'dd',GN)+BAN(320,310,k.qi===1?`${p.n}－1＝${p.n-1}（倍）`:`${d}÷${p.n-1}＝${r}（歲）`,'bb',26)},
+  run:(k,A)=>{if(k.qi===0){const s=11;A.hint(1100,t=>{A.$('pa').setAttribute('width',n2((p.a+2*t)*s));A.$('ch').setAttribute('width',n2((p.b+2*t)*s));A.$('dd').setAttribute('transform',tr(2*t*s,0));['t1','t2'].forEach(i=>A.show(i)(t<1?1:0));['t3','t4'].forEach(i=>A.show(i)(t<1?0:1))});A.show('dd')(1)}else{A.hint(500,A.show('df'));A.show('dd')(1)}A.ok(400,A.show('bb'))}}}},
+
+{t:'雞兔點點名',sec:'5-3',item:'🐰',it:'兔子道具服',story:'動物演員到齊了嗎？數一數頭和腳就知道！',key:'① 先當作<b>全部都是雞</b>。<br>② 看少了幾隻腳。③ 少的腳 <b>÷ 2</b> ＝ 兔。',
+ sets:[{n:10,f:26},{n:9,f:26}],
+ mk:p=>{const c=p.n*2,l=p.f-c,r=l/2,H=`雞和兔共 ${p.n} 隻，一共有 ${p.f} 隻腳。`;return{qs:[
+  Q(H+'如果全部都是雞，會有幾隻腳？',[c+' 隻腳',`對！一隻雞 2 隻腳，2×${p.n}＝${c}。`],[p.n*4+' 隻腳','這是全部都是兔。雞只有 2 隻腳。'],[p.f+' 隻腳','這是真正的腳數。題目問「全部都是雞」的時候。']),
+  Q(H+`全部當作雞是 ${c} 隻腳，少了 ${l} 隻。兔有幾隻？`,[r+' 隻',`對！1 隻雞換成 1 隻兔，多 2 隻腳，${l}÷2＝${r}。`],[l+' 隻',`${l} 是少的「腳」。每換 1 隻只多 2 隻腳，要 ÷ 2。`],[l*2+' 隻','每換 1 隻兔會多 2 隻腳，所以是 ÷ 2，不是 × 2。']),
+  Q(H+`兔有 ${r} 隻，雞有幾隻？`,[p.n-r+' 隻',`對！${p.n}－${r}＝${p.n-r}。`],[p.n+' 隻',`${p.n} 是雞和兔合起來的，要減掉兔子。`],[p.n+r+' 隻','不能用加的。全部減掉兔，剩下就是雞。'])],
+  fig:k=>{const g=560/p.n;return Array.from({length:p.n},(_,j)=>{const x=40+g*(j+.5);return LN(x-5,112,x-12,146,'',IK,4)+LN(x+5,112,x+12,146,'',IK,4)+G('lg'+j,LN(x-2,114,x-3,148,'',RD,4)+LN(x+2,114,x+4,148,'',RD,4)+PA(`M${x-9} 82Q${x-14} 52 ${x-5} 56Q${x-1} 66 ${x-3} 80ZM${x+9} 82Q${x+14} 52 ${x+5} 56Q${x+1} 66 ${x+3} 80Z`,'','#fff',IK,2.5))+CI(x,98,19,'h'+j,'#ffe08a',IK,3)}).join('')+T(320,40,`共 ${p.n} 隻，${p.f} 隻腳`,IK,'',22)+T(320,190,`全部當作雞：${c} 隻腳，少 ${l} 隻腳`,BU,'nt',21)+T(320,224,'雞換成兔，每次多 2 隻腳',RD,'n2',20)+BAN(320,304,[`2×${p.n}＝${c}（隻腳）`,`${l}÷2＝${r}（隻兔）`,`${p.n}－${r}＝${p.n-r}（隻雞）`][k.qi],'bb',26)},
+  run:(k,A)=>{for(let j=0;j<p.n;j++)A.show('lg'+j)(0);if(k.qi===0){A.show('nt')(0);A.show('n2')(0)}else{A.show('nt')(1);if(k.qi===1)A.hint(300,A.show('n2'));else A.show('n2')(0);for(let j=0;j<r;j++){const f=t=>{A.show('lg'+j)(t);A.$('h'+j).setAttribute('fill',t>.5?'#f7d9e3':'#ffe08a')};if(k.qi===1)A.ok(450,f);else f(1)}}A.ok(400,A.show('bb'))}}}},
+
+{t:'有幾種選法？',sec:'5-4',item:'👕',it:'表演服裝',story:'演員要挑服裝和道具，一共有幾種搭配？',key:'只選其中一個：用<b>加</b>的。<br>每一種都要選（配對）：用<b>乘</b>的。',
+ sets:[{a:5,b:6,X:'紅盒子有 5 根魔法棒，藍盒子有 6 根。',n:'挑選一根',c:4,d:2,e:4,f:3},{a:4,b:5,X:'第一攤有 4 種粽子，第二攤有 5 種。',n:'買一顆',c:5,d:2,e:3,f:2}],
+ mk:p=>({qs:[
+  Q(p.X+`只能${p.n}，有幾種選法？`,[p.a+p.b+' 種',`對！只選一個，${p.a}＋${p.b}＝${p.a+p.b}。`],[p.a*p.b+' 種','乘法是「兩邊都要選」。這裡只選一個，用加的。'],[p.b+' 種',`只算了一邊，另一邊的 ${p.a} 種也可以選。`]),
+  Q(`${p.c} 件上衣和 ${p.d} 條褲子，挑一套搭配。有幾種穿法？`,[p.c*p.d+' 種',`對！每件上衣都能配 ${p.d} 條褲子，${p.c}×${p.d}＝${p.c*p.d}。`],[p.c+p.d+' 種','上衣和褲子「都要選」，要用乘的。'],[p.c+' 種',`每件上衣可以配 ${p.d} 條褲子，還要 × ${p.d}。`]),
+  Q(`單點有 ${p.e} 種主食。套餐要選 1 種主食，再選 1 種附餐（${p.f} 種）。點一份餐，有幾種選擇？`,[p.e+p.e*p.f+' 種',`對！單點 ${p.e} 種，套餐 ${p.e}×${p.f}＝${p.e*p.f} 種，合起來 ${p.e+p.e*p.f} 種。`],[p.e*p.f+' 種',`這只有套餐。也可以只選單點，再加 ${p.e} 種。`],[p.e+p.f+' 種','套餐的主食和附餐都要選，要先相乘。'],1)],
+  fig:k=>{const P=(x0,x1,n)=>j=>x0+(x1-x0)*(j+.5)/n;
+   if(k.qi===0){const A=P(40,290,p.a),B=P(330,600,p.b);let s=RC(36,80,254,110,'','#fbd3cd',RD,3,'rx="12"')+RC(326,80,278,110,'','#d3e8f8',BU,3,'rx="12"');for(let j=0;j<p.a;j++)s+=CI(A(j),135,17,'d'+j,'#f28b7d',IK,2.5)+T(A(j),142,j+1,'#fff','m'+j,18);for(let j=0;j<p.b;j++)s+=CI(B(j),135,17,'d'+(p.a+j),'#6fb1e4',IK,2.5)+T(B(j),142,p.a+j+1,'#fff','m'+(p.a+j),18);return s.replace(/class="lab"/g,'class="lab ns"')+T(320,48,`只能${p.n}`,IK,'',24)+T(163,222,p.a+(p.b===6?' 根':' 種'),RD,'',22)+T(465,222,p.b+(p.b===6?' 根':' 種'),BU,'',22)+BAN(320,310,`${p.a}＋${p.b}＝${p.a+p.b}（種）`,'bb',26)}
+   const n=k.qi===1?p.c:p.e,m=k.qi===1?p.d:p.f,up=P(60,k.qi===1?580:430,n),dn=P(k.qi===1?160:80,k.qi===1?480:410,m),CL=['#e06c5c','#3f8fd2','#3a9b62','#c98a1d','#8461c4'];let L='';for(let a=0;a<n;a++)for(let b=0;b<m;b++)L+=LN(up(a),104,dn(b),196,'l'+(a*m+b),CL[a],4,DR);
+   const shirt=(x,c)=>PA(`M${x-14} 62L${x-32} 74L${x-24} 88L${x-16} 83V108H${x+16}V83L${x+24} 88L${x+32} 74L${x+14} 62Q${x} 72 ${x-14} 62Z`,'',c,IK,2.5),pants=x=>PA(`M${x-18} 192H${x+18}L${x+22} 236H${x+5}L${x} 210L${x-5} 236H${x-22}Z`,'','#7d8fb3',IK,2.5),box=(x,y,t,c)=>RC(x-36,y,72,36,'',c,IK,2.5,'rx="8"')+T(x,y+25,t,IK,'',18);
+   let s=L;for(let a=0;a<n;a++)s+=k.qi===1?shirt(up(a),CL[a]):box(up(a),70,'主食'+(a+1),'#ffe3bf');for(let b=0;b<m;b++)s+=k.qi===1?pants(dn(b)):box(dn(b),194,'附餐'+(b+1),'#cfe8d2');
+   return s+(k.qi===1?T(320,40,'上衣和褲子都要選',IK,'',22):T(245,46,'套餐：主食配附餐',IK,'',20)+T(540,46,'單點：只有主食',IK,'',20)+Array.from({length:n},(_,j)=>G('sg'+j,box(540,66+j*44,'主食'+(j+1),'#ffe3bf'))).join(''))+BAN(320,310,k.qi===1?`${p.c}×${p.d}＝${p.c*p.d}（種）`:`${p.e}＋${p.e}×${p.f}＝${p.e+p.e*p.f}（種）`,'bb',26)},
+  run:(k,A)=>{if(k.qi===0){for(let j=0;j<p.a+p.b;j++)A.hint(140,A.show('m'+j))}else{const n=(k.qi===1?p.c*p.d:p.e*p.f),m=k.qi===1?p.d:p.f;for(let a=0;a<n/m;a++)A.hint(420,t=>{for(let b=0;b<m;b++)A.draw('l'+(a*m+b))(t)})}A.ok(400,A.show('bb'))}})},
+
+{t:'疊疊樂',sec:'5-5',item:'🏆',it:'表演獎盃',story:'最後要把杯子疊起來放進箱子，會有多高？',key:'總高度 ＝ 第 1 個 ＋ <b>每次增加的 ×（個數 － 1）</b>。',
+ sets:[{n:'杯子',a:8,d:3,m:10},{n:'碗',a:6,d:2,m:8}],
+ mk:p=>{const S=p.a+p.d*(p.m-1),H=`1 個${p.n}高 ${p.a} 公分，每多疊 1 個，增加 ${p.d} 公分。`;return{qs:[
+  Q(H+`疊 2 個，一共多高？`,[p.a+p.d+' 公分',`對！第 1 個 ${p.a}，再增加 ${p.d}，${p.a}＋${p.d}＝${p.a+p.d}。`],[p.a*2+' 公分',`${p.n}會套在一起，第 2 個只露出 ${p.d} 公分。`],[p.a+p.d*2+' 公分',`只多疊 1 個，只要加一次 ${p.d}。`]),
+  Q(H+`疊 ${p.m} 個，會增加幾次 ${p.d} 公分？`,[p.m-1+' 次',`對！第 1 個不算增加，${p.m}－1＝${p.m-1}。`],[p.m+' 次','第 1 個是原來的高度，不算增加。'],[p.m+1+' 次','要減 1，不是加 1。第 1 個不算增加。']),
+  Q(H+`疊 ${p.m} 個，一共多高？`,[S+' 公分',`對！${p.a}＋${p.d}×${p.m-1}＝${p.a}＋${p.d*(p.m-1)}＝${S}。`],[p.a+p.d*p.m+' 公分',`多加一次了。只增加 ${p.m-1} 次，不是 ${p.m} 次。`],[p.a*p.m+' 公分',`${p.n}會套在一起，不是一個一個站著疊。`],1)],
+  fig:k=>{const s=k.qi===0?11:6,n=k.qi===0?2:p.m,x=170,g=290,w=k.qi===0?70:52;let c='';for(let j=0;j<n;j++){const y=g-j*p.d*s,h=p.a*s;c+=G('c'+j,PA(`M${x-w*.7} ${y}L${x-w} ${y-h}H${x+w}L${x+w*.7} ${y}Z`,'',['#8ec5ee','#f6bd8c'][j%2],IK,2.5)+RC(x-w-4,y-h-4,2*w+8,8,'','#fff',IK,2,'rx="4"'))}
+   const top=g-p.a*s;return `<g>${c}</g>`+LN(60,g,300,g,'',IK,4)+DIMV(x+w+24,top,g,p.a+' 公分','h1',BU)+Array.from({length:n-1},(_,j)=>G('u'+j,DIMV(x+w+24,top-(j+1)*p.d*s,top-j*p.d*s,(k.qi===0||j===0||j===n-2)?`＋${p.d}${k.qi?`（第 ${j+1} 次）`:''}`:'','',RD))).join('')+BAN(k.qi?478:440,k.qi?250:180,[`${p.a}＋${p.d}＝${p.a+p.d}（公分）`,`${p.m}－1＝${p.m-1}（次）`,`${p.a}＋${p.d}×${p.m-1}＝${S}`][k.qi],'bb',22)},
+  run:(k,A)=>{const n=k.qi===0?2:p.m;for(let j=1;j<n;j++){A.on(k.qi?170:700,t=>{A.show('c'+j)(Math.min(1,t*2));A.$('c'+j).setAttribute('transform',tr(0,-40*(1-t)))})}for(let j=0;j<n-1;j++)(k.qi===2?A.hint:A.ok)(k.qi?120:400,A.show('u'+j));A.ok(400,A.show('bb'))}}}}
+]};
+
+/* ===== 單元 6　圓形圖　荷蘭・海洋吸塵器 ===== */
+const U6={no:6,name:'圓形圖',land:'荷蘭',place:'海洋吸塵器',col:'#5a48a8',
+ brief:'坐上荷蘭發明的海洋吸塵器去淨灘！看懂圓形圖，把海洋垃圾清乾淨，救回海龜。',treasure:'海龜送的珍珠',
+ stages:[
+{t:'看懂圓形圖',sec:'6-1',item:'🧤',it:'淨灘手套',story:'先看懂淨灘紀錄，知道哪一種垃圾最多。',key:'整個圓是 <b>100%</b>。<br>那一塊越大，占得越多。',
+ sets:[{t:'淨灘清除的物品',D:[['一般垃圾',22],['鐵鋁罐',20],['塑膠類',32],['玻璃類',26]],M:2,a:2,b:1,o:3,w:[52,32]},{t:'最喜歡的水果',D:[['蘋果',20],['芭樂',35],['香蕉',10],['西瓜',25],['其他',10]],M:1,a:1,b:2,o:3,w:[45,35]}],
+ mk:p=>{const a=p.D[p.a],b=p.D[p.b],m=p.D[p.M],d=a[1]-b[1];return{qs:[
+  Q(`看圖，哪一種最多？`,[m[0],`對！${m[0]}占 ${m[1]}%，那一塊最大。`],[p.D[p.o][0],`${p.D[p.o][0]}是 ${p.D[p.o][1]}%，還有更大的一塊。`],[p.D[0][0],`${p.D[0][0]}是 ${p.D[0][1]}%，找找看最大的一塊。`]),
+  Q(`${a[0]}比${b[0]}多百分之幾？`,[d+'%',`對！${a[1]}%－${b[1]}%＝${d}%。`],[p.w[0]+'%','這是合起來的。問「多」多少，要相減。'],[p.w[1]+'%',`這是${a[0]}的，還要減掉${b[0]}的 ${b[1]}%。`]),
+  Q('把圓形百分圖的每一塊加起來，一共是多少？',['100%','對！整個圓就是全部，是 100%。'],['360%','整個圓的角度是 360 度，百分率是 100%。'],['50%','50% 只有半個圓。整個圓是全部。'])],
+  fig:k=>pie(200,185,145,p.D)+T(490,70,p.t,IK,'',22)+T(490,102,'圓形百分圖',IK,'',20)+BAN(490,200,[`${m[0]} ${m[1]}%`,`${a[1]}%－${b[1]}%＝${d}%`,p.D.map(x=>x[1]).join('＋')][k.qi],'bb',k.qi===2&&p.D.length>4?17:21)+BAN(490,260,['最大的一塊','相減','＝100%'][k.qi],'b2',21),
+  run:(k,A)=>{const e=j=>{const D=p.D;let s=-90;for(let i=0;i<j;i++)s+=D[i][1]*3.6;const q=pt(0,0,16,s+D[j][1]*1.8);return t=>A.$('p'+j).setAttribute('transform',tr(q[0]*t,q[1]*t))};if(k.qi===0)A.ok(700,e(p.M));if(k.qi===1)A.hint(700,t=>{e(p.a)(t);e(p.b)(t)});if(k.qi===2)p.D.forEach((x,j)=>A.hint(300,t=>{A.$('p'+j).setAttribute('stroke-width',n2(2.5+4*t))}));A.ok(400,A.show('bb'));A.ok(300,A.show('b2'))}}}},
+
+{t:'占全部的幾 %',sec:'6-1',item:'🪣',it:'分類桶',story:'大家分工合作，算出每一組占全部的百分之幾。',key:'百分率 ＝ <b>部分 ÷ 全部</b>，再變成 %。<br>0.18 ＝ 18%。',
+ sets:[{H:'榮華國小有 200 人參加淨灘',N:200,a:['三年級',36],b:['六年級',62],u:'人',w:['0.18%','1.8%'],v:['62%','3.1%'],vm:'62 是人數，不是百分率。要用 62÷200。'},{H:'披薩店上星期賣出 240 個披薩',N:240,a:['海鮮口味',96],b:['夏威夷口味',72],u:'個',w:['0.4%','4%'],v:['72%','3%'],vm:'72 是個數，不是百分率。要用 72÷240。'}],
+ mk:p=>{const x=r4(p.a[1]/p.N),y=r4(p.b[1]/p.N),P=v=>r4(v*100)+'%',h=q=>`${p.H}，${q[0]} ${q[1]} ${p.u}。`;return{qs:[
+  Q(h(p.a)+'占全部的百分之幾，怎麼列式？',[`${p.a[1]}÷${p.N}`,'對！部分 ÷ 全部。'],[`${p.N}÷${p.a[1]}`,'倒過來了。「全部」要放在 ÷ 的後面。'],[`${p.N}－${p.a[1]}`,'這是其他的數量。求百分率要用除法。']),
+  Q(`${p.a[1]}÷${p.N}＝${x}，是百分之幾？`,[P(x),`對！${x}＝${P(x)}，小數點往右移兩位。`],[p.w[0],'不能直接加上 %。小數要先 × 100。'],[p.w[1],'小數點要往右移「兩位」，再加上 %。']),
+  Q(h(p.b)+'占全部的百分之幾？',[P(y),`對！${p.b[1]}÷${p.N}＝${y}＝${P(y)}。`],[p.v[0],p.vm],[p.v[1],'小數點要往右移「兩位」，再加上 %。'],1)],
+  fig:k=>{const q=k.qi===2?p.b:p.a,v=q[1]/p.N;let tk='';for(let i=0;i<100;i++){const a=pt(180,180,130,i*3.6-90),b=pt(180,180,i%10?122:114,i*3.6-90);tk+=`M${n2(a[0])} ${n2(a[1])}L${n2(b[0])} ${n2(b[1])}`}return CI(180,180,130,'','#ece7f8',IK,3)+PA('','sl','#b9a5ea',IK,3)+PA(tk,'','none',IK,1.5)+T(470,76,`全部 ${p.N} ${p.u}`,IK,'',22)+T(470,112,`${q[0]} ${q[1]} ${p.u}`,'#5a48a8','',22)+T(180,336,'圓周平分成 100 格',IK,'',18)+BAN(470,190,k.qi===2?`${q[1]}÷${p.N}＝${y}`:`${q[1]}÷${p.N}${k.qi?`＝${x}`:''}`,'b0',24)+BAN(470,256,`${k.qi===2?y:x}＝${P(v)}`,'b1',26)},
+  run:(k,A)=>{const v=(k.qi===2?p.b:p.a)[1]/p.N;const f=t=>{A.$('sl').setAttribute('d',t>.005?secD(180,180,130,-90,-90+360*v*t):'')};if(k.qi===0)A.on(1200,f);else A.ok(1200,f);if(k.qi===1)A.show('b0')(1);else A.ok(400,A.show('b0'));if(k.qi)A.ok(400,A.show('b1'));else A.show('b1')(0)}}}},
+
+{t:'畫出圓心角',sec:'6-2',item:'📐',it:'神奇量角器',story:'果菜汁可以補充體力！畫出成分的圓形圖。',key:'整個圓是 360 度。<br>圓心角 ＝ <b>360 × 百分率</b>。',
+ sets:[{a:['胡蘿蔔汁',15],b:['蘋果汁',25],w:[15,150],v:[25,45]},{a:['芹菜汁',20],b:['柳橙汁',40],w:[20,200],v:[40,72]}],
+ mk:p=>{const x=360*p.a[1]/100,y=360*p.b[1]/100;return{qs:[
+  Q('整個圓的圓心角是幾度？',['360 度','對！轉一整圈是 360 度。'],['100 度','100 是百分率（100%）。角度是 360 度。'],['180 度','180 度只有半個圓。']),
+  Q(`${p.a[0]}占 ${p.a[1]}%，圓心角是幾度？`,[x+' 度',`對！360×${p.a[1]/100}＝${x}。`],[p.w[0]+' 度',`${p.a[1]}% 不是 ${p.a[1]} 度。整個圓是 360 度，要用 360 去乘。`],[p.w[1]+' 度',`${p.a[1]}% 不到半個圓，不會這麼大。用計算機按 360×${p.a[1]/100}。`],1),
+  Q(`${p.b[0]}占 ${p.b[1]}%，圓心角是幾度？`,[y+' 度',`對！360×${p.b[1]/100}＝${y}。`],[p.v[0]+' 度',`${p.b[1]}% 不是 ${p.b[1]} 度，要用 360 去乘。`],[p.v[1]+' 度',`少了一半。整個圓是 360 度，不是 180 度。`],1)],
+  fig:k=>{const q=k.qi===2?p.b:p.a;return CI(190,180,138,'','#ece7f8',IK,3)+PA('','sl',k.qi===2?'#a9dcb5':'#f7b98a',IK,3)+PA('','ar','none',RD,5)+LN(190,180,190,42,'',IK,3)+dot(190,180)+T(480,80,k.qi?`${q[0]} ${q[1]}%`:'轉一整圈',IK,'',24)+BAN(480,160,k.qi?`360×${q[1]/100}`:'360 度','b0',26)+BAN(480,230,k.qi?`＝${360*q[1]/100} 度`:'＝100%','b1',26)},
+  run:(k,A)=>{const g=k.qi?(k.qi===2?p.b:p.a)[1]*3.6:360,c=t=>{A.$('sl').setAttribute('d',t>.005?secD(190,180,138,-90,-90+g*t):'');A.$('ar').setAttribute('d',t>.005?arcD(190,180,42,-90,-90+g*t):'')};if(k.qi===0)A.on(1800,c);else A.ok(1300,c);if(k.qi)A.hint(400,A.show('b0'));else A.ok(400,A.show('b0'));A.ok(400,A.show('b1'))}}}},
+
+{t:'從圖算出數量',sec:'6-3',item:'🎒',it:'旅行背包',story:'畢業旅行的錢花在哪裡？從圓形圖算出來。',key:'部分的量 ＝ <b>全部 × 百分率</b>。<br>百分率一樣，全部不同，數量也不同。',
+ sets:[{a:['住宿',40],w:[40,3240],z:0},{a:['交通',25],w:[25,4050],z:1}],
+ mk:p=>{const N=5400,v=N*p.a[1]/100,D=[['住宿',40],['交通',25],['門票',5],['餐飲',20],['其他',10]];return{qs:[
+  Q(`畢業旅行每人收 ${N} 元，${p.a[0]}占 ${p.a[1]}%。${p.a[0]}費用怎麼列式？`,[`${N}×${p.a[1]}%`,'對！全部 × 百分率。'],[`${N}÷${p.a[1]}%`,'用除的會變得比全部還多。求部分要用乘的。'],[`${N}－${p.a[1]}`,`${p.a[1]} 是百分率，不是 ${p.a[1]} 元，不能相減。`]),
+  Q(`${N}×${p.a[1]}% 是幾元？`,[v+' 元',`對！${p.a[1]}%＝${p.a[1]/100}，${N}×${p.a[1]/100}＝${v}。`],[p.w[0]+' 元',`${p.a[1]}% 不是 ${p.a[1]} 元，要用 ${N}×${p.a[1]/100}。`],[p.w[1]+' 元',`這是「不是${p.a[0]}」的部分。`],1),
+  p.z?Q('上半年產量 3500 公噸，稻米占 60%。下半年產量 6000 公噸，稻米占 40%。哪一個的稻米比較多？',['下半年','對！3500×60%＝2100，6000×40%＝2400，下半年比較多。'],['上半年','不能只看百分率。全部的產量不一樣，要算出來比。'],['一樣多','分別用「全部×百分率」算算看。'],1)
+   :Q('上半年產量 3500 公噸，麥占 25%。下半年產量 6000 公噸，麥也占 25%。哪一個的麥比較多？',['下半年','對！都是 25%，但是下半年的全部比較多。'],['一樣多','百分率一樣，可是全部不一樣多，數量就不同。'],['上半年','看看哪一個「全部」比較多：3500 還是 6000？'])],
+  fig:k=>{if(k.qi<2)return pie(180,185,140,D)+T(480,66,`全部 ${N} 元`,IK,'',24)+T(480,102,`${p.a[0]} ${p.a[1]}%`,'#5a48a8','',22)+BAN(480,180,`${N}×${p.a[1]/100}`,'b0',26)+BAN(480,250,`＝${v}（元）`,'b1',26);
+   const X=p.z?'稻米':'麥',a=p.z?60:25,b=p.z?40:25;return pie(150,190,78,[[X,a,'#ffd97a'],['其他',100-a,'#ece7f8']],'q')+pie(440,170,104,[[X,b,'#ffd97a'],['其他',100-b,'#ece7f8']],'r')+T(150,60,'上半年 3500 公噸',IK,'',20)+T(440,46,'下半年 6000 公噸',IK,'',20)+T(150,296,`${X} ${3500*a/100} 公噸`,RD,'n0',21)+T(440,300,`${X} ${6000*b/100} 公噸`,RD,'n1',21)+BAN(320,338,'下半年比較多','bb',20)},
+  run:(k,A)=>{if(k.qi===2){A.hint(400,A.show('n0'));A.hint(400,A.show('n1'));A.ok(400,A.show('bb'));return}const j=p.z,D0=[40,25],s=-90+(j?144:0)+D0[j]*1.8,q=pt(0,0,16,s);A.on(700,t=>A.$('p'+j).setAttribute('transform',tr(q[0]*t,q[1]*t)));rev(k,A,['b0','b1'])}}}},
+
+{t:'選對統計圖',sec:'6-3',item:'📊',it:'資料平板',story:'要把淨灘成果畫成圖，哪一種圖最適合？',key:'<b>長條圖</b>：比多少。<b>折線圖</b>：看變化。<br><b>圓形圖</b>：看占全部多少。',
+ sets:[[['每個月圖書館使用人次的變化',1],['各年級借書的數量，比一比多少',0],['各年級借書的數量，各占全部的百分之幾',2]],[['自己半年來每個月的體重變化',1],['每種才藝班的報名人數，比一比多少',0],['公司每種產品的銷售量，各占全部的百分之幾',2]]],
+ mk:P=>{const N=['長條圖','折線圖','圓形圖'],R=['比多少，用長條的高低最清楚。','看變化，用折線的上上下下最清楚。','看占全部多少，用圓形圖最清楚。'],W=['長條圖適合「比多少」。','折線圖適合「看變化」。','圓形圖適合「占全部多少」。'],Y=['題目要「比多少」。','題目有「變化」兩個字。','題目問「占全部的百分之幾」。'];return{qs:P.map(q=>{const o=[0,1,2].filter(i=>i!==q[1]);return Q(`想知道「${q[0]}」，用哪一種圖最適合？`,[N[q[1]],'對！'+R[q[1]]],[N[o[0]],W[o[0]]+Y[q[1]]],[N[o[1]],W[o[1]]+Y[q[1]]])}),
+  fig:k=>{const c=P[k.qi][1],fr0=(x,i)=>RC(x,70,180,170,'','#fff',IK,3,'rx="8"')+RC(x,70,180,170,'f'+i,'none',RD,8,'rx="8"');const H=[70,110,50,130],L=[[0,60],[40,100],[80,80],[120,130]];
+   return fr0(30,0)+fr0(230,1)+fr0(430,2)+LN(46,224,196,224,'',IK,3)+H.map((h,j)=>RC(56+j*35,224-h,24,h,'h'+j,PC[j],IK,2)).join('')+LN(246,224,396,224,'',IK,3)+LN(246,224,246,84,'',IK,3)+PA('M'+L.map(q=>`${260+q[0]} ${224-q[1]}`).join('L'),'ln','none',BU,5,DR)+L.map(q=>dot(260+q[0],224-q[1],'',BU)).join('')+pie(520,155,68,[['',40],['',25],['',20],['',15]],'p',0)+T(120,272,'長條圖',IK,'',22)+T(320,272,'折線圖',IK,'',22)+T(520,272,'圓形圖',IK,'',22)+T(320,44,'哪一種最適合？',IK,'',22)+BAN(320,330,['比多少','看變化','看占全部多少'][c]+'：'+N[c],'bb',23)},
+  run:(k,A)=>{const c=P[k.qi][1];const H=[70,110,50,130];A.on(900,t=>{H.forEach((h,j)=>{const e=A.$('h'+j);e.setAttribute('height',n2(h*t));e.setAttribute('y',n2(224-h*t))});A.draw('ln')(t)});[0,1,2].forEach(i=>{if(i===c)A.ok(500,A.show('f'+i));else A.show('f'+i)(0)});A.ok(400,A.show('bb'))}}}},
+
+{t:'可能還是不可能？',sec:'6-4',item:'🎡',it:'幸運轉盤',story:'最後的轉盤遊戲！猜猜看哪一種比較容易出現。',key:'占得越多，越<b>容易</b>出現。沒有的，<b>不可能</b>出現。<br>贏的可能性一樣大，才<b>公平</b>。',
+ sets:[{S:[['再來一瓶',25],['銘謝惠顧',75]],m:1,H:'轉盤上有「再來一瓶」和「銘謝惠顧」。',B:[['白棋',1,'#fff'],['黑棋',5,'#333']],T:'黑棋',R:'比較容易',c:1},{S:[['糖果',60],['汽水',30],['巧克力',10]],m:0,H:'轉盤上有糖果、汽水和巧克力。',B:[['紅球',2,'#f28b7d'],['藍球',6,'#6fb1e4']],T:'綠球',R:'不可能',c:0}],
+ mk:p=>{const m=p.S[p.m][0],b=p.B,bag=`袋子裡有 ${b[0][1]} 顆${b[0][0]}和 ${b[1][1]} 顆${b[1][0]}。`;return{qs:[
+  p.S.length===2?Q(p.H+'哪一個比較容易轉到？',[m,`對！${m}占的地方最大。`],[p.S[0][0],`${p.S[0][0]}只占一小塊，比較不容易轉到。`],['兩個一樣','兩塊的大小不一樣，可能性就不一樣。'])
+   :Q(p.H+'哪一個最容易轉到？',[m,`對！${m}占的地方最大。`],[p.S[1][0],`${p.S[1][0]}不是最大的一塊，再看看。`],[p.S[2][0],`${p.S[2][0]}占得最小，最不容易轉到。`]),
+  p.c?Q(bag+'隨意抽 1 顆，抽到黑棋的情形是？',['比較容易抽到','對！黑棋比較多，比較容易抽到，但是不一定。'],['一定抽到','袋子裡還有 1 顆白棋，所以不是「一定」。'],['不可能抽到','袋子裡有黑棋，所以有可能抽到。'])
+   :Q(bag+'隨意抽 1 顆，抽到綠球的情形是？',['不可能抽到','對！袋子裡沒有綠球，不可能抽到。'],['比較不容易抽到','「不容易」是有但是很少。袋子裡有綠球嗎？'],['一定抽到','看看袋子裡，有綠球嗎？']),
+  p.c?Q('丟 10 元硬幣，出現「人頭」你贏，出現「字」對方贏。這個遊戲公平嗎？',['公平，可能性一樣大','對！硬幣有兩面，出現的可能性一樣大。'],['不公平，你比較容易贏','人頭只有一面，字也是一面，可能性一樣大。'],['不公平，對方比較容易贏','人頭和字都是一面，可能性一樣大。'])
+   :Q('丟一顆骰子，出現 1 點你贏，出現 2～6 點對方贏。這個遊戲公平嗎？',['不公平，對方比較容易贏','對！你只有 1 種，對方有 5 種。'],['公平，可能性一樣大','你有 1 種，對方有 5 種，不一樣大。'],['不公平，你比較容易贏','你只有 1 點會贏，反而比較難。'])],
+  fig:k=>{if(k.qi===0)return pie(200,180,135,p.S)+G('nd',PA('M-9 0L0 -52L9 0Z','',RD,IK,2.5)+CI(0,0,14,'','#fff',IK,3))+BAN(480,180,m+'最大塊','bb',24);
+   if(k.qi===1){const L=[];p.B.forEach(q=>{for(let j=0;j<q[1];j++)L.push(q[2])});const c=p.c?5:6;return PA('M110 120Q70 330 200 330H330Q450 330 410 120Q260 150 110 120Z','','#e8d9b8',IK,4)+L.map((c0,j)=>CI(160+(j%4)*66,205+Math.floor(j/4)*62,24,'k'+j,c0,IK,3)).join('')+T(262,84,'袋子',IK,'',22)+(p.c?'':CI(520,110,24,'','#7cc79c',IK,3)+T(520,160,'綠球？',GN,'',21))+BAN(520,240,p.c?'黑 5 顆、白 1 顆':'沒有綠球','bb',19)}
+   if(p.c)return CI(170,150,80,'','#e3e3df',IK,4)+CI(170,150,66,'','none',IK,2)+PA('M170 104A24 26 0 1 1 169 104ZM126 196Q130 160 170 160Q210 160 214 196Z','','#b9b9b2',IK,2.5)+CI(450,150,80,'','#e3e3df',IK,4)+CI(450,150,66,'','none',IK,2)+T(450,166,'10',IK,'',46)+T(170,264,'人頭：你贏',BU,'',22)+T(450,264,'字：對方贏','#b04b17','',22)+BAN(320,322,'1 面和 1 面，一樣大','bb',24);
+   const P=[[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[1,-1],[-1,1],[1,1]],[[-1,-1],[1,-1],[-1,1],[1,1],[0,0]],[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]];
+   return P.map((q,j)=>{const x=80+j*96+(j?14:-14);return RC(x-36,110,72,72,'dc'+j,j?'#f6bd8c':'#8ec5ee',IK,3,'rx="12"')+q.map(d=>CI(x+d[0]*19,146+d[1]*19,7,'',IK)).join('')}).join('')+T(66,216,'你贏',BU,'',22)+T(382,216,'對方贏','#b04b17','',22)+BAN(320,300,'你 1 種，對方 5 種','bb',25)},
+  run:(k,A)=>{if(k.qi===0){let s=0;for(let j=0;j<p.m;j++)s+=p.S[j][1]*3.6;const g=s+p.S[p.m][1]*1.8;const f=v=>t=>A.$('nd').setAttribute('transform',tr(200,180,v*t));if(k.st==='ok'){A.ok(1800,f(1080+g))}else A.on(1200,f(720))}
+   A.ok(400,A.show('bb'))}}}}
+]};
+
+/* ---------- 六個國家的明信片（畫布 320 × 180） ---------- */
+const sky=(i,a,b)=>`<defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#sk${i})"/>`;
+const pth=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const SCENE={
+1:i=>sky(i,'#2f4b8f','#f6b08a')+'<circle cx="252" cy="52" r="17" fill="#fff1cf"/>'+pth('M0 118V86H14V76H60V86H104V70H128V86H200V76H226V86H320V118Z','#a77a63')+pth('M0 118V96H320V118Z','#8c604f')+[14,40,66,92,200,226,252,278,304].map(x=>`<path d="M${x} 118V106a6 6 0 0 1 12 0V118Z" fill="#ffd98c"/>`).join('')+pth('M0 118H320V180H0Z','#cbb29b')+pth('M160 38L246 138H74Z','#7cc7dc')+pth('M160 38L246 138H172Z','#4a9dbb')+'<path d="M160 38L117 138M160 38L203 138M138.500 63L181 138M181.500 63L138 138M117 88L160 138L203 88M95 113L117 138L160 88L203 138L224 113M117 88H203M95 113H224" stroke="#e9fbff" stroke-width="1.600" fill="none" opacity=".85"/>'+pth('M40 150Q160 136 280 150Q160 172 40 150Z','#a98f7a'),
+2:i=>sky(i,'#5fb3dd','#dff2e4')+pth('M0 96L50 58L96 92L150 46L200 88L250 56L320 100V180H0Z','#9cc3b3')+pth('M96 180L176 20Q188 8 199 26L262 180Z','#4f8b4d')+pth('M186 14Q193 14 199 26L262 180H208Q196 90 186 14Z','#386b3d')+pth('M0 128Q80 104 170 128T320 122V180H0Z','#79b15a')+[[18,134],[36,146],[54,158]].map(p=>pth(`M${p[0]} ${p[1]}H${p[0]+150}V${p[1]+9}H${p[0]}Z`,'#d8cbb0')+pth(`M${p[0]} ${p[1]+9}H${p[0]+150}V${p[1]+12}H${p[0]}Z`,'#a8987b')).join('')+pth('M52 134V118L62 110L72 118V134ZM88 134V120L98 112L108 120V134Z','#b9a98a')+pth('M244 172V146Q244 138 252 138H270V112Q270 104 277 104L281 97L284 105L294 111V118H284V152Q284 158 281 160V172H275V160H254V172Z','#fff6e6')+'<circle cx="286" cy="112" r="1.800" fill="#333"/><path d="M270 126H284V131H270Z" fill="#d8474b"/>',
+3:i=>sky(i,'#6cc3ea','#fdeccb')+[['#e4573d',0,54],['#f2b632',56,42],['#3f9d6b',112,60],['#d9578c',168,46],['#3a7fc4',222,56],['#ef8a3a',276,40]].map(h=>pth(`M${h[1]} 122V${h[2]}H${h[1]+54}V122Z`,h[0])+pth(`M${h[1]-2} ${h[2]}L${h[1]+27} ${h[2]-15}L${h[1]+56} ${h[2]}Z`,'#a54a32')+[8,33].map(x=>pth(`M${h[1]+x} ${h[2]+12}h13v17h-13Z`,'#fff7e0')+pth(`M${h[1]+x+4} ${h[2]+12}h5v17h-5Z`,'#5b7f8d')).join('')+pth(`M${h[1]+20} 122V96h14V122Z`,'#6b3b2b')).join('')+pth('M0 122H320V130H0Z','#d9c7a5')+pth('M0 130H320V180H0Z','#2d9aa8')+['#e4573d','#f2b632','#3f9d6b','#d9578c','#3a7fc4','#ef8a3a'].map((c,j)=>`<path d="M${j*56+4} 134h46v26h-46Z" fill="${c}" opacity=".32"/>`).join('')+pth('M92 150Q160 168 236 146L228 160Q160 178 104 162Z','#1f2b3a')+pth('M228 160L236 146L246 134L243 148Z','#e8c04a')+'<path d="M112 152L142 108" stroke="#6b3b2b" stroke-width="3"/>'+pth('M108 152V134h9v18Z','#d8474b')+'<circle cx="112.500" cy="129" r="5" fill="#ffd9b8"/>',
+4:i=>sky(i,'#f08a4b','#ffe3ae')+'<circle cx="82" cy="78" r="26" fill="#fff3d0"/>'+[[0,96,30],[34,82,22],[60,104,34],[98,88,20],[122,108,24],[196,94,24],[224,80,22],[250,102,30],[284,86,36]].map(b=>pth(`M${b[0]} 142V${b[1]}h${b[2]}V142Z`,'#c98a5f')).join('')+pth('M136 142V96H142V66H148V40H153L158 4L163 40H168V66H174V96H180V142Z','#5e7690')+pth('M158 4L163 40H168V66H174V96H180V142H158Z','#3f566f')+[52,64,76,88,100,112,124,136].map(y=>`<path d="M${y<66?149:y<96?143:137} ${y}H${y<66?167:y<96?173:179}" stroke="#bfe0f0" stroke-width="1.400"/>`).join('')+pth('M0 142Q80 126 170 144T320 138V180H0Z','#e9b872')+pth('M0 160Q110 140 210 162T320 158V180H0Z','#d79c55')+pth('M40 172V156q2-12 10-10q4-10 12 0q8 0 8 10l8-14q8 0 8 6h-6l-6 14v10h-4v-12H48v12Z','#8a5a2c'),
+5:i=>sky(i,'#3fa0dc','#d8f0f8')+pth('M0 104Q60 92 120 104T320 100V122H0Z','#7fa98a')+'<path d="M196 104Q256 40 316 104" fill="none" stroke="#56697c" stroke-width="5"/><path d="M190 104H320" stroke="#56697c" stroke-width="4"/>'+[214,232,250,268,286].map(x=>`<path d="M${x} 104V${Math.round(72+Math.pow((x-256)/60,2)*32)}" stroke="#56697c" stroke-width="1.600"/>`).join('')+pth('M0 120H320V180H0Z','#1d7fae')+pth('M36 126H232L224 140H44Z','#b98d6c')+pth('M54 126Q58 82 98 66Q98 104 84 126Z','#fff')+pth('M98 66Q98 104 84 126H92Q112 100 98 66Z','#cfd9e0')+pth('M88 126Q92 62 144 38Q146 92 122 126Z','#fff')+pth('M144 38Q146 92 122 126H132Q160 86 144 38Z','#cfd9e0')+pth('M132 126Q138 76 180 58Q182 100 164 126Z','#fff')+pth('M180 58Q182 100 164 126H172Q194 96 180 58Z','#cfd9e0')+pth('M176 126Q180 94 210 82Q210 108 198 126Z','#fff')+'<path d="M20 156q12-6 24 0t24 0M120 164q12-6 24 0t24 0M240 154q12-6 24 0t24 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>'+pth('M262 142L278 112V142ZM282 142V118L294 142ZM256 146H300L292 156H264Z','#fff8ea'),
+6:i=>sky(i,'#77b8e6','#eaf5ff')+pth('M0 100H320V180H0Z','#2c86b8')+pth('M0 100Q60 92 130 100H0Z','#6fae63')+pth('M44 100L50 58H64L70 100Z','#f3e4cc')+pth('M48 58L57 46L66 58Z','#a5433a')+'<g stroke="#5a3b2a" stroke-width="3"><path d="M57 58L30 32M57 58L84 84M57 58L84 32M57 58L30 84"/></g>'+[['#e0526b',6],['#f4c63d',18],['#e0526b',86],['#f4c63d',98],['#8b62c9',110]].map(t=>`<path d="M${t[1]} 104V96" stroke="#3b7a3b" stroke-width="2"/><path d="M${t[1]-4} 96V89l4 3l4-3V96q-4 4-8 0Z" fill="${t[0]}"/>`).join('')+pth('M150 118H296L286 142H162Z','#f4f7f9')+pth('M158 118V84Q222 62 288 84V118Z','#21506b')+pth('M168 118V92h20V118ZM196 118V88h20V118ZM224 118V88h20V118ZM252 118V92h20V118Z','#9fdcf0')+'<path d="M150 118H296" stroke="#e8b21c" stroke-width="6"/><path d="M150 124Q96 126 60 158" fill="none" stroke="#e8b21c" stroke-width="5" stroke-dasharray="7 4"/>'+pth('M96 146h16v8h-16ZM122 156h12v7h-12Z','#fff')+pth('M112 134l12 3l-3 10l-12-3Z','#f08a4b')+'<ellipse cx="226" cy="162" rx="17" ry="10" fill="#4d9a57"/><circle cx="248" cy="160" r="6" fill="#86c98b"/><circle cx="250" cy="158.500" r="1.200" fill="#222"/>'+pth('M212 168l-9 7l13-2ZM236 169l5 8l-10-4Z','#86c98b')};
+
+/* ---------- 狀態與紀錄（只存在這台平板） ---------- */
+const UNITS=[U1,U2,U3,U4,U5,U6],KEY='g6b-quest-v1',PASS=3;
+const TEAM=['老虎','熊貓','狐狸','無尾熊','獅子','猴子','青蛙','兔子','企鵝','貓頭鷹','鯨魚','駱馬'],FACE=['🐯','🐼','🦊','🐨','🦁','🐵','🐸','🐰','🐧','🦉','🐳','🦙'];
+let DB={cur:-1,open:false,sfx:true,read:false,P:{}},canSave=true;
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&o.P)DB=o}}catch(e){canSave=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){canSave=false}};
+/* S：每關 {n 次數,b 最多星,f 最近第一次就答對題數,d 日期}　F：最終任務紀錄　W：每題最近一次的作答次數　L：答題紀錄 */
+const me=()=>DB.P[DB.cur]||(DB.P[DB.cur]={S:{},F:{},W:{},L:[],km:0});
+const sk=(u,s)=>u+'-'+s,qk=(u,s,q)=>u+'-'+s+'-'+q;
+const clearN=(p,u)=>UNITS[u].stages.filter((x,s)=>p.S[sk(u,s)]).length;
+const starsOf=(p,u)=>UNITS[u].stages.reduce((n,x,s)=>n+(p.S[sk(u,s)]?p.S[sk(u,s)].b:0),0);
+const bestF=(p,u)=>(p.F[u]||[]).reduce((m,x)=>Math.max(m,x.s),0);
+const stamped=(p,u)=>bestF(p,u)>=PASS;
+/* 依序解鎖：前一個單元蓋章，才開放下一個單元；單元內過了前一關，才開放下一關（老師可以全部開放） */
+const uOpen=(p,u)=>DB.open||u===0||stamped(p,u-1)||clearN(p,u)>0;
+const sOpen=(p,u,s)=>uOpen(p,u)&&(DB.open||s===0||!!p.S[sk(u,s-1)]||!!p.S[sk(u,s)]);
+const fOpen=(p,u)=>uOpen(p,u)&&(DB.open||clearN(p,u)===UNITS[u].stages.length);
+const today=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()};
+const now=()=>{const d=new Date();return today()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)};
+/* ---------- 小零件 ---------- */
+const main=$('main');
+const SP='<path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z"/>';
+const star=on=>`<svg class="st${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true">${SP}</svg>`;
+const stars3=n=>`<span class="stars3" role="img" aria-label="${n} 顆星">${[0,1,2].map(i=>star(i<n)).join('')}</span>`;
+const SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+const LOCK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11V8a4.500 4.500 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.400" fill="currentColor"/></svg>';
+let sid=0;const scene=u=>`<svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[u+1](++sid)}</svg>`;
+const stamp=(u,s)=>`<span class="stampm" style="--c:${UNITS[u].col}"><b>${UNITS[u].land}</b><i>${s} / 5</i><small>任務完成</small></span>`;
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function head(t,back,bar){$('ttl').textContent=t;$('home').style.display=back?'':'none';$('home').onclick=()=>go(back||'map');
+  $('prog').parentNode.style.display=bar?'':'none';$('app').className=bar?'app p':'app';const on=DB.cur>=0;$('who').style.display=on?'':'none';$('km').style.display=on?'':'none';
+  if(on){$('who').querySelector('b').textContent=FACE[DB.cur];$('who').querySelector('span').textContent=TEAM[DB.cur];$('kmN').textContent=me().km}
+  $('readT').setAttribute('aria-pressed',DB.read);$('sfxT').setAttribute('aria-pressed',DB.sfx)}
+const show=(cls,html)=>{animTok++;stopSpeak();calcClose();main.className=cls;main.innerHTML=html;window.scrollTo(0,0)};
+/* ---------- 圖與動畫 ---------- */
+const LINES=(()=>{let g='';for(let x=-320;x<=960;x+=32)g+=`M${x} -160V520`;for(let y=-160;y<=520;y+=32)g+=`M-320 ${y}H960`;return `<path class="gl" d="${g}"/>`})();
+const svg=inner=>`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet">${LINES}${inner}</svg>`;
+let animTok=0;
+function play(p,k,root,instant){
+  const L=[],still=instant||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const A={$:i=>root.querySelector('[data-i="'+i+'"]'),
+    show:i=>t=>{const e=A.$(i);if(e)e.setAttribute('opacity',n2(t))},
+    draw:i=>t=>{const e=A.$(i);if(!e)return;e.setAttribute('opacity',t>0?1:0);e.setAttribute('stroke-dashoffset',n2(1-t))},
+    on:(ms,f,e)=>{f(0);L.push([k.fr?ms:0,f,e])},
+    hint:(ms,f,e)=>{f(0);if(k.st!=='q')L.push([k.old?0:ms,f,e])},
+    ok:(ms,f,e)=>{f(0);if(k.st==='ok')L.push([ms,f,e])}};
+  p.run(k,A);
+  if(still){L.forEach(q=>q[1](1));return}
+  const tok=++animTok;let i=0,t0=0;
+  const step=now=>{if(tok!==animTok)return;if(!t0)t0=now;
+    while(i<L.length){const q=L[i],t=q[0]?Math.min(1,(now-t0)/q[0]):1;q[1](q[2]==='lin'?t:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);if(t<1)break;i++;t0=now}
+    if(i<L.length)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* ---------- 選代號 ---------- */
+const SITE=location.hostname==='seteacherko.github.io';
+function pickWho(){head('115B-6K　環遊世界任務','');if(SITE){$('home').style.display='';$('home').onclick=()=>{location.href='../'}}
+  show('who',`<section class="hero"><div class="hs">${scene(4)}</div><div class="ht"><h2><small>115B-6K</small>環遊世界任務</h2><p>飛到六個國家，完成數學任務，把護照蓋滿印章！</p></div></section>
+  <section class="pickw"><h3>選你的特派員代號</h3><div class="team">${TEAM.map((n,i)=>`<button data-w="${i}" class="${DB.cur===i?'cur':''}"><b>${FACE[i]}</b><span>${n}</span><small>${DB.P[i]?UNITS.filter((x,u)=>stamped(DB.P[i],u)).length+' 個印章':'新護照'}</small></button>`).join('')}</div>
+  <p class="note">${canSave?'紀錄會存在這台平板。每次請選同一個代號。':'這個瀏覽器不能存紀錄，關掉後紀錄會不見。'}</p><button class="txt" id="tea">老師查看紀錄</button></section>`);
+  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{DB.cur=+b.dataset.w;me();save();tone([523,784],.1);go('map')});$('tea').onclick=()=>go('teacher')}
+/* ---------- 世界地圖 ---------- */
+function map(){if(DB.cur<0)return go('who');const p=me(),n=UNITS.filter((x,u)=>stamped(p,u)).length,nx=UNITS.findIndex((x,u)=>!stamped(p,u));head('115B-6K　環遊世界任務','');
+  show('map',`<div class="mapt"><h2>${n===6?'六個國家都完成了，你是環球特派員！':`下一站：單元 ${nx+1}　${UNITS[nx].land}`}</h2><div class="acts">${weak(p).length?'<button class="btn y" id="redo">再挑戰錯題 '+Math.min(8,weak(p).length)+' 題</button>':''}<button class="btn w" id="pas">我的護照</button></div></div>
+  <div class="cards">${UNITS.map((U,u)=>{const c=clearN(p,u),N=U.stages.length,o=uOpen(p,u);return `<button class="pc${o?'':' locked'}${u===nx?' next':''}" data-u="${u}" ${o?'':'disabled'} style="--c:${U.col}"><span class="ps">${scene(u)}<b class="no">${U.no}</b>${o?'':LOCK}</span>${stamped(p,u)?stamp(u,bestF(p,u)):''}<span class="pt"><em>單元 ${U.no}・${U.land}</em><strong>${U.name}</strong><span class="pb"><i style="width:${c/N*100}%"></i></span><small>${!o?`先完成單元 ${u} 的最終任務`:c?`過了 ${c} 關　星星 ${starsOf(p,u)} / ${N*3}`:'可以出發'}</small></span></button>`}).join('')}</div>`);
+  main.querySelectorAll('.pc').forEach(b=>b.onclick=()=>go('unit-'+(+b.dataset.u+1)));$('pas').onclick=()=>go('passport');const r=$('redo');if(r)r.onclick=()=>go('redo')}
+/* ---------- 單元任務 ---------- */
+function unit(u){const p=me(),U=UNITS[u],c=clearN(p,u),N=U.stages.length,all=c===N;head(`單元 ${U.no}　${U.name}`,'map');
+  const opened=s=>sOpen(p,u,s);let nxt=U.stages.findIndex((x,s)=>!p.S[sk(u,s)]);
+  show('unit',`<section class="brief" style="--c:${U.col}"><div class="hs">${scene(u)}${stamped(p,u)?stamp(u,bestF(p,u)):''}</div><div class="bt"><h2>${U.land}　${U.place}</h2><p>${U.brief}</p><div class="bag">${U.stages.map((S,s)=>`<span class="${p.S[sk(u,s)]?'got':''}" title="${S.it}">${p.S[sk(u,s)]?S.item:'？'}</span>`).join('')}</div></div></section>
+  <section class="route" style="--c:${U.col}">${U.stages.map((S,s)=>{const r=p.S[sk(u,s)],o=opened(s);return `<button class="node${r?' done':''}${s===nxt?' next':''}" data-s="${s}" ${o?'':'disabled'}><b>${s+1}</b><span><strong>${S.t}</strong><small>${S.sec}　${r?`最近一次：答對 ${r.f} / 3`:o?'可以出發':`先完成第 ${s} 關`}</small></span>${r?stars3(r.b):o?'':LOCK}</button>`}).join('')}
+  <button class="node fin${stamped(p,u)?' done':''}${all&&!stamped(p,u)?' next':''}" id="fin" ${all||DB.open?'':'disabled'}><b>★</b><span><strong>最終任務：${U.treasure}</strong><small>${bestF(p,u)?`最好成績 ${bestF(p,u)} / 5`:all||DB.open?'5 題，答對 3 題就能蓋章':`先完成第 1 到第 ${N} 關`}</small></span>${fOpen(p,u)?'':LOCK}</button></section>`);
+  main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(`play-${u+1}-${+b.dataset.s+1}`));$('fin').onclick=()=>go('final-'+(u+1))}
+/* ---------- 出題 ---------- */
+let R=null;
+const setOf=(u,s,set)=>{const S=UNITS[u].stages[s];return S.mk(S.sets[set%S.sets.length])};
+const rnd=n=>Math.floor(Math.random()*n);
+function shuf(n){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+const mkItem=(u,s,q,set)=>{const c=setOf(u,s,set);return{u:u,s:s,q:q,set:set,c:c,Q:c.qs[q],ord:shuf(3),tries:[],done:false}};
+const weak=p=>Object.keys(p.W).filter(k=>p.W[k]>1).map(k=>k.split('-').map(Number)).filter(a=>UNITS[a[0]]&&UNITS[a[0]].stages[a[1]]);
+function startStage(u,s){const r=me().S[sk(u,s)],set=r?r.n%2:0;R={mode:'stage',u:u,s:s,i:0,combo:0,t0:Date.now(),L:[0,1,2].map(q=>mkItem(u,s,q,set))};frame()}
+/* 最終任務：每一關各取一題，挑 5 關，優先挑還不熟的；數字用另一組 */
+function startFinal(u){const p=me(),U=UNITS[u];const a=U.stages.map((S,s)=>{const w=[0,1,2].map(q=>(p.W[qk(u,s,q)]||1)+Math.random()*.5+(q?.6:0));let q=0;w.forEach((v,i)=>{if(v>w[q])q=i});const r=p.S[sk(u,s)];return{s:s,q:q,w:w[q],set:r?r.n%2:1}}).sort((x,y)=>y.w-x.w).slice(0,5).sort((x,y)=>x.s-y.s);
+  R={mode:'final',u:u,i:0,combo:0,t0:Date.now(),L:a.map(x=>mkItem(u,x.s,x.q,x.set))};frame()}
+function startRedo(){const L=weak(me()).slice(0,8);if(!L.length)return go('map');R={mode:'redo',u:L[0][0],i:0,combo:0,t0:Date.now(),L:L.map(a=>mkItem(a[0],a[1],a[2],(me().S[sk(a[0],a[1])]||{n:1}).n%2))};frame()}
+function frame(){show('play',`<div class="left"><div class="photo"><div class="ft"><p class="figt" id="figt"></p><button class="rep" id="replay">再看一次動畫</button></div><div class="frame" id="fig"></div><div class="key" id="key"></div></div></div><section class="card" id="card" aria-live="polite"></section>`);$('replay').onclick=()=>drawFig(true);quest(true)}
+const stOf=x=>x.done?'ok':x.tries.length?'hint':'q';
+function drawFig(fresh){const x=R.L[R.i],k={qi:x.q,st:stOf(x),fr:fresh,old:!fresh&&x.tries.length>1,fin:R.mode!=='stage'};$('fig').innerHTML=svg(x.c.fig(k));play(x.c,k,$('fig'),false)}
+function quest(isNew){
+  const x=R.L[R.i],q=x.Q,S=UNITS[x.u].stages[x.s],U=UNITS[x.u],n=R.L.length,fin=R.mode==='final',done=x.done;
+  head(fin?`最終任務　${U.treasure}`:R.mode==='redo'?'再挑戰錯題':`${U.land}　第 ${x.s+1} 關`,R.mode==='redo'?'map':'unit-'+(R.u+1),true);
+  document.documentElement.style.setProperty('--c',U.col);
+  $('prog').style.width=(R.i+(done?1:0))/n*100+'%';$('figt').innerHTML=S.t+(R.mode==='stage'?`<small>${S.story}</small>`:'');$('key').innerHTML=fin&&!done?'<em>最終任務</em><span>先自己想一想，選好答案就會看到重點。</span>':`<em>重點</em><span>${S.key}</span>`;
+  const last=x.tries[x.tries.length-1],right=done&&last===0,cue=!done&&x.tries.length>=2;
+  const c=$('card');if(isNew){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+  const fb=done?(right?q.o[0][1]:`${q.o[last][1]}<br><b>答案是 ${q.o[0][0]}。</b>`):x.tries.length?q.o[last][1]:'';
+  c.innerHTML=`<div class="ch"><span class="tag">${fin?`第 ${R.i+1} 道鎖`:`第 ${R.i+1} 題`}（共 ${n} 題）</span>${fin?`<span class="locks">${R.L.map((y,j)=>`<i class="${y.done?(y.tries.length===1&&y.tries[0]===0?'o':'x'):j===R.i?'c':''}"></i>`).join('')}</span>`:R.combo>1?`<span class="combo">連續答對 ${R.combo} 題</span>`:''}</div>
+  <div class="row"><p class="q">${q.q}</p><button class="say" id="say" aria-label="唸給我聽">${SAY}</button></div>
+  <div class="opts ${isNew?'fresh':''}">${x.ord.map((o,i)=>{const ok=done&&o===0,no=x.tries.indexOf(o)>=0&&o!==0;return `<button class="opt ${ok?'ok':no?'no':''} ${no&&o===last&&!isNew?'just':''} ${cue&&o===0?'cue':''}" data-k="${o}" ${done||no?'disabled':''}><b>${ok?'✓':no?'✗':i+1}</b><span>${q.o[o][0]}</span></button>`}).join('')}</div>
+  ${fb?`<div class="fb ${right?'good':'bad'}"><strong>${right?(x.tries.length===1?'答對了！':'找到答案了！'):done?'差一點！':'再想一想'}</strong>${fb}</div>`:''}
+  <nav>${q.cal?'<button class="btn w" id="calc">計算機</button>':''}${done?`<button class="btn go" id="next">${R.i<n-1?(fin?'下一道鎖':'下一題'):'看結果'}</button>`:`<p class="lock">${fin?'最終任務每題只能選一次':'答對了才能往下走'}</p>`}</nav>`;
+  $('say').onclick=()=>speak(sayText(S,q),true);
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
+  const cb=$('calc');if(cb)cb.onclick=calcOpen;
+  const nb=$('next');if(nb)nb.onclick=()=>{calcClose();if(R.i<n-1){R.i++;quest(true)}else finish()};
+  if(isNew){drawFig(true);speak(sayText(S,q))}
+}
+const sayText=(S,q)=>q.q+'。'+R.L[R.i].ord.map((o,i)=>`${i+1}，${q.o[o][0]}`).join('。');
+function pick(o,btn){const x=R.L[R.i],p=me(),fin=R.mode==='final';if(x.done)return;x.tries.push(o);
+  if(o===0||fin){x.done=true;const n=x.tries.length,ok=o===0,first=ok&&n===1;if(first){R.combo++;p.km+=100}else{R.combo=0;p.km+=ok?(n===2?50:20):20}
+    p.W[qk(x.u,x.s,x.q)]=ok?n:3;p.L.push({t:now(),m:R.mode[0],u:x.u,s:x.s,q:x.q,e:x.set,a:x.tries.slice()});if(p.L.length>600)p.L=p.L.slice(-600);save()}
+  else R.combo=0;
+  if(o===0){tone(R.combo>2?[660,880,1175,1568]:[660,880,1175],.1);const r=btn.getBoundingClientRect();burst(R.combo>2?110:60,r.left+r.width/2,r.top+r.height/2)}else tone([220,180],.15);
+  quest(false);drawFig(false);speak(x.Q.o[o][1]);
+  const f=main.querySelector('.fb');if(f&&f.scrollIntoView)try{f.scrollIntoView({block:'nearest'})}catch(e){}}
+/* ---------- 結果 ---------- */
+const firstOK=x=>x.tries.length===1&&x.tries[0]===0;
+const plainQ=x=>`${UNITS[x.u].stages[x.s].t}　第 ${x.q+1} 題`;
+function finish(){const p=me(),was=stamped(p,R.u),n=R.L.length,f=R.L.filter(firstOK).length,min=Math.max(1,Math.round((Date.now()-R.t0)/60000)),U=UNITS[R.u];let top='',btn='',good=true;
+  if(R.mode==='stage'){const k=sk(R.u,R.s),S=U.stages[R.s],r=p.S[k]||{n:0,b:0},s=Math.max(1,f),nw=!r.n;p.S[k]={n:r.n+1,b:Math.max(r.b,s),f:f,d:today()};
+    const more=R.s<U.stages.length-1;top=`<div class="prize"><b>${S.item}</b></div><h2>${nw?'拿到':'再次過關，'}「${S.it}」${nw?'了！':''}</h2><div class="bigs">${stars3(s)}</div>`;
+    btn=`<button class="btn w" id="ag">換數字再玩</button><button class="btn go" id="nx">${more?'下一關':'最終任務'}</button>`;R.nx=more?`play-${R.u+1}-${R.s+2}`:'final-'+(R.u+1);R.ag=()=>startStage(R.u,R.s)}
+  else if(R.mode==='final'){good=f>=PASS;(p.F[R.u]=p.F[R.u]||[]).push({d:now(),s:f});top=good?`<div class="prize">${stamp(R.u,f)}</div><h2>打開了<br>「${U.treasure}」！</h2><p class="sub">${U.land}的印章蓋好了，答對 ${f} / 5 題。</p>${!was&&R.u<5?`<p class="unl">單元 ${R.u+2}「${UNITS[R.u+1].land}」解鎖了！</p>`:''}`:`<h2>還差一點點！</h2><p class="sub">答對 ${f} / 5 題，答對 ${PASS} 題就能蓋章。先練習下面打叉的關卡，再回來挑戰。</p>`;
+    btn=`<button class="btn w" id="ag">再挑戰一次</button><button class="btn go" id="nx">${good?'回世界地圖':'回去練習'}</button>`;R.nx=good?'map':'unit-'+(R.u+1);R.ag=()=>startFinal(R.u)}
+  else{top=`<h2>錯題練習完成！</h2><p class="sub">第一次就答對 ${f} / ${n} 題。${f<n?'還有題目可以再練習。':'全部學會了！'}</p>`;btn='<button class="btn go" id="nx">回世界地圖</button>';R.nx='map'}
+  save();const re=R;head($('ttl').textContent,'unit-'+(R.u+1));
+  show('res',`<section class="resc"><div class="rt">${top}</div><div class="rb"><ul class="rl">${R.L.map(x=>{const c=x.tries[x.tries.length-1]===0,a=firstOK(x);return `<li class="${a?'a':c?'b':'x'}"><b>${a?'✓':c?x.tries.length:'✗'}</b><span>${re.mode==='stage'?x.Q.q:plainQ(x)}</span><small>${a?'第一次就答對':c?`第 ${x.tries.length} 次答對`:'答錯了'}</small></li>`}).join('')}</ul><p class="note">用了約 ${min} 分鐘，成績已經記在你的護照。</p><nav>${btn}</nav></div></section>`);
+  $('nx').onclick=()=>go(re.nx);const ag=$('ag');if(ag)ag.onclick=re.ag;
+  if(good){burst(160);tone([523,659,784,1047],.12)}speak(main.querySelector('h2').textContent)}
+/* ---------- 護照（學習紀錄） ---------- */
+const rate=(p,u,s)=>{const L=p.L.filter(x=>x.u===u&&(s===undefined||x.s===s));return L.length?[L.filter(x=>x.a.length===1&&x.a[0]===0).length,L.length]:null};
+function passport(){if(DB.cur<0)return go('who');const p=me();head('我的護照','map');const t=p.L.length,ok=p.L.filter(x=>x.a.length===1&&x.a[0]===0).length,W={};weak(p).forEach(a=>W[sk(a[0],a[1])]=1);
+  show('pass',`<section class="cover"><b class="face">${FACE[DB.cur]}</b><h2>特派員　${TEAM[DB.cur]}</h2><dl><div><dt>飛行里程</dt><dd>${p.km}</dd></div><div><dt>國家印章</dt><dd>${UNITS.filter((x,u)=>stamped(p,u)).length} / 6</dd></div><div><dt>答過的題目</dt><dd>${t}</dd></div><div><dt>第一次就答對</dt><dd>${t?Math.round(ok/t*100)+'%':'還沒有'}</dd></div></dl>${weak(p).length?'<button class="btn y" id="redo">再挑戰錯題</button>':''}</section>
+  <section class="pages">${UNITS.map((U,u)=>`<article style="--c:${U.col}"><h3>${U.land}　<small>單元 ${U.no} ${U.name}</small></h3>${stamped(p,u)?stamp(u,bestF(p,u)):'<span class="stampm no">還沒蓋章</span>'}${uOpen(p,u)?'':`<p class="pl">${LOCK}先完成單元 ${u} 的最終任務</p>`}<ul>${(uOpen(p,u)?U.stages:[]).map((S,s)=>{const r=p.S[sk(u,s)];return `<li class="${W[sk(u,s)]?'wk':''}"><span>${S.t}</span>${r?stars3(r.b):'<small>還沒玩</small>'}${W[sk(u,s)]?`<button data-g="play-${u+1}-${s+1}">去練習</button>`:''}</li>`}).join('')}</ul></article>`).join('')}</section>`);
+  const r=$('redo');if(r)r.onclick=()=>go('redo');main.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g))}
+/* ---------- 老師查看 ---------- */
+const strip=h=>h.replace(/<span class="fr" data-s="([^"]+)">(?:<i>[^<]*<\/i>){2}<\/span>/g,'$1').replace(/<[^>]+>/g,'');
+const ids=()=>Object.keys(DB.P).map(Number).filter(i=>DB.P[i].L.length||DB.P[i].km);
+function report(i){const p=DB.P[i],o=[`特派員：${TEAM[i]}　（${today()}）`];UNITS.forEach((U,u)=>{const r=rate(p,u);if(!r)return;o.push('',`單元 ${U.no} ${U.name}：第一次就答對 ${r[0]}/${r[1]} 題，過關 ${clearN(p,u)}/${U.stages.length}，最終任務${(p.F[u]||[]).length?p.F[u].map(x=>x.s+'/5（'+x.d+'）').join('、'):'還沒做'}`);U.stages.forEach((S,s)=>{const q=rate(p,u,s);if(q)o.push(`　${S.sec} ${S.t}：${q[0]}/${q[1]}${q[0]/q[1]<.7?'　★要加強':''}`)})});return o.join('\n')}
+let tw_=-1,tOK=false,pin='';
+/* 老師密碼：4 個數字，離開老師頁或重新整理後要再輸入一次。CODE 是換算過的值：密碼 × 7919 除以 100003 的餘數 */
+const CODE=79913;
+function pinKey(k){if(k==='清除')pin='';else if(k==='←')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  let m='請輸入 4 個數字的密碼';if(pin.length===4){if(+pin*7919%100003===CODE){pin='';tOK=true;tone([523,784],.1);return teacher()}pin='';m='密碼不對，請再輸入一次';tone([220,180],.15)}
+  $('pinM').textContent=m;$('pinM').className=m.charAt(0)==='密'?'bad':'';main.querySelectorAll('.dots i').forEach((e,i)=>{e.className=i<pin.length?'on':''})}
+function gate(){pin='';head('老師查看紀錄',DB.cur<0?'who':'map');show('gate',`<section class="pin"><h2>老師專用</h2><p id="pinM" role="status">請輸入 4 個數字的密碼</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pk">${['1','2','3','4','5','6','7','8','9','清除','0','←'].map(k=>`<button data-p="${k}"${k==='←'?' aria-label="刪除一個數字"':''}>${k}</button>`).join('')}</div></section>`);
+  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>pinKey(b.dataset.p))}
+function teacher(){const L=ids();head('老師查看紀錄',DB.cur<0?'who':'map');if(L.indexOf(tw_)<0)tw_=L.length?L[0]:-1;const p=DB.P[tw_];
+  const wrong=p?p.L.filter(x=>x.a.some(a=>a!==0)).slice(-30).reverse():[];
+  show('tea',`<section class="tc"><h2>這台平板的學習紀錄</h2>${L.length?`<div class="tabs">${L.map(i=>`<button data-t="${i}" class="${i===tw_?'on':''}">${FACE[i]} ${TEAM[i]}</button>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>單元</th><th>過關</th><th>第一次就答對</th><th>最終任務</th><th>要加強的關卡</th></tr></thead><tbody>${UNITS.map((U,u)=>{const r=rate(p,u);const w=U.stages.map((S,s)=>[S.t,rate(p,u,s)]).filter(x=>x[1]&&x[1][0]/x[1][1]<.7).map(x=>`${x[0]}（${x[1][0]}/${x[1][1]}）`);return `<tr><td>${U.no} ${U.name}</td><td>${clearN(p,u)} / ${U.stages.length}</td><td>${r?`${r[0]} / ${r[1]} 題（${Math.round(r[0]/r[1]*100)}%）`:'還沒做'}</td><td>${(p.F[u]||[]).slice(-3).map(x=>x.s+'/5').join('、')||'還沒做'}</td><td>${w.join('、')||(r?'沒有':'')}</td></tr>`}).join('')}</tbody></table></div>
+  <h3>答錯的題目（最近 30 題）</h3>${wrong.length?`<ul class="wl">${wrong.map(x=>{const q=setOf(x.u,x.s,x.e).qs[x.q];return `<li><small>${x.t}　單元 ${x.u+1}　${UNITS[x.u].stages[x.s].t}</small><p>${q.q}</p><p class="wa">選了：${x.a.filter(a=>a!==0).map(a=>q.o[a][0]).join('、')}　　答案：${q.o[0][0]}</p></li>`}).join('')}</ul>`:'<p>目前沒有答錯的題目。</p>'}
+  <div class="acts"><button class="btn go" id="cp">複製這份紀錄</button><button class="btn w" id="del">清除「${TEAM[tw_]}」的紀錄</button></div><textarea id="tx" readonly aria-label="紀錄文字" style="display:none"></textarea>`:'<p>還沒有人玩過，所以沒有紀錄。</p>'}
+  <h3>關卡設定</h3><label class="sw"><input type="checkbox" id="op" ${DB.open?'checked':''}>開放所有單元和關卡（全部不上鎖）</label><p class="note">紀錄只存在這台平板的瀏覽器裡。清除瀏覽資料或換平板，紀錄就看不到了。請定期複製保存。</p></section>`);
+  $('op').onchange=e=>{DB.open=e.target.checked;save()};main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tw_=+b.dataset.t;teacher()});
+  const c=$('cp');if(c)c.onclick=()=>{const t=$('tx');t.value=report(tw_);const fail=()=>{t.style.display='';t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}c.textContent=ok?'複製好了':'請長按下面的文字複製'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>{c.textContent='複製好了'},fail);else fail()};
+  const d=$('del');if(d)d.onclick=()=>{if(!d.dataset.y){d.dataset.y=1;d.textContent='再按一次就會清除，不能復原';return}delete DB.P[tw_];if(DB.cur===tw_)DB.cur=-1;save();teacher()}}
+/* ---------- 計算機：一次算一步 ---------- */
+let C={a:null,op:'',b:'0',nw:true};
+function calcOpen(){C={a:null,op:'',b:'0',nw:true};$('calcP').classList.add('on');calcDraw()}
+function calcClose(){$('calcP').classList.remove('on')}
+function calcDraw(){$('calcD').textContent=C.b;$('calcE').textContent=C.op?`${C.a} ${C.op}`:'一次算一步'}
+function calcDo(){const a=+C.a,b=+C.b;return C.op==='＋'?a+b:C.op==='－'?a-b:C.op==='×'?a*b:b===0?NaN:a/b}
+function calcKey(k){if(/^[0-9.]$/.test(k)){if(C.nw){C.b=k==='.'?'0.':k;C.nw=false}else if(!(k==='.'&&C.b.indexOf('.')>=0)&&C.b.length<10)C.b=C.b==='0'&&k!=='.'?k:C.b+k}
+  else if(k==='清除')C={a:null,op:'',b:'0',nw:true};
+  else if(k==='＝'){if(C.op){const r=calcDo();C.b=isFinite(r)?String(+r.toFixed(6)):'不能除以 0';C.op='';C.nw=true}}
+  else{if(C.op&&!C.nw){const r=calcDo();C.b=isFinite(r)?String(+r.toFixed(6)):'0'}if(isNaN(+C.b))C.b='0';C.a=C.b;C.op=k;C.nw=true}calcDraw()}
+$('calcK').innerHTML=['7','8','9','÷','4','5','6','×','1','2','3','－','0','.','＝','＋'].map(k=>`<button class="${/[0-9.]/.test(k)?'':'op'}">${k}</button>`).join('');
+$('calcK').querySelectorAll('button').forEach(b=>b.onclick=()=>calcKey(b.textContent));$('calcC').onclick=()=>calcKey('清除');$('calcX').onclick=calcClose;
+/* ---------- 聲音 ---------- */
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function speak(t,force){try{if(!DB.read&&!force)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(t).replace(/[「」（）()]/g,' ').replace(/公尺\/分/g,'公尺每分').replace(/公里\/時/g,'公里每小時').replace(/([0-9.]+)%/g,'百分之$1').replace(/×/g,'乘以').replace(/÷/g,'除以').replace(/＝/g,'等於').replace(/＋/g,'加').replace(/－/g,'減'));u.lang='zh-TW';u.rate=.85;
+  const v=speechSynthesis.getVoices().filter(v=>/zh[-_]TW/i.test(v.lang))[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+let ac;function tone(fs,d){if(!DB.sfx)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;const t=ac.currentTime+i*d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.8)})}catch(e){}}
+$('readT').onclick=()=>{DB.read=!DB.read;save();$('readT').setAttribute('aria-pressed',DB.read);if(!DB.read)stopSpeak();else if(main.className==='play')speak(sayText(UNITS[R.L[R.i].u].stages[R.L[R.i].s],R.L[R.i].Q))};
+$('sfxT').onclick=()=>{DB.sfx=!DB.sfx;save();$('sfxT').setAttribute('aria-pressed',DB.sfx);tone([660],.1)};
+$('who').onclick=()=>go('who');
+/* ---------- 慶祝紙花 ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener('resize',fit);
+function burst(n,x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(cv.width!==innerWidth*devicePixelRatio)fit();x=x==null?innerWidth/2:x;y=y==null?innerHeight/3:y;const Cs=['#ffd93b','#1f6fb8','#21985a','#e3584b','#7cc0f5','#ff9f1c'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,c:Cs[i%6],s:5+Math.random()*7,l:60+Math.random()*30})}
+  if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){const d=devicePixelRatio;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.35;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight)}
+addEventListener('keydown',e=>{if(main.className==='gate'){if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('←');return}if(main.className!=='play'||$('calcP').classList.contains('on'))return;if(/^[1-3]$/.test(e.key)){const b=main.querySelectorAll('.opt')[+e.key-1];if(b&&!b.disabled)b.click()}else if(e.key==='ArrowRight'){const n=$('next');if(n)n.click()}});
+/* ---------- 換頁 ---------- */
+function route(){const h=location.hash.slice(1),m=h.match(/^(unit|play|final)-([1-6])(?:-(\d))?$/);
+  if(h==='teacher')return tOK?teacher():gate();tOK=false;if(h==='who'||!h||DB.cur<0)return pickWho();if(h==='passport')return passport();if(h==='redo')return startRedo();
+  if(m){const u=+m[2]-1;if(!uOpen(me(),u))return go('map');if(m[1]==='unit')return unit(u);if(m[1]==='final')return fOpen(me(),u)?startFinal(u):go('unit-'+m[2]);const s=(+m[3]||1)-1;if(UNITS[u].stages[s])return sOpen(me(),u,s)?startStage(u,s):go('unit-'+m[2])}
+  map()}
+addEventListener('hashchange',route);route();window.__boot=1;
+
+})();
+</script>
+</body>
+</html>
