@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>五下數學概念互動教材</title>
+<meta name="claude:search" content="國小五年級下學期數學的上課互動教材，共10個單元。每單元用一個生活故事帶出所有重點概念，約20分鐘、8到10頁：神祕金庫、巧克力分享會、方塊世界建築師、小小飲料店、過橋大挑戰、才藝發表會、露營冰桶大比拼、手機還剩多少電、禮物包裝店、剪紙小店。老師帶學生點按操作，每頁有老師提示、計時和重點。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--wall:#0D5560;--wall2:#0A434C;--ink:#17323A;--paper:#fff;--soft:#EAF3F3;--gold:#F6BE2C;--line:#9DB9BD;--red:#C9361F;--fz:#D9EDCB;--fy:#E6D8F5;--fw:#C9E7F9;--fo:#FFD9CE;--fd:#FFEDB5}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px;font-size:clamp(16px,min(1.85vw,2.6vh),34px)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:500 1rem/1.5 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #E0368C;outline-offset:2px}
+h1,h2,.key,.num{font-family:'LXGW WenKai TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+header{display:flex;align-items:center;gap:.6rem;padding:.4rem 1rem;color:#fff}
+header h1{font-size:1.15rem;margin:0;flex:1;line-height:1.2}
+.tool{min-height:44px;padding:.1rem .8rem;border:2px solid rgba(255,255,255,.55);border-radius:.6rem;background:transparent;color:#fff;font-size:.85rem;font-weight:700;white-space:nowrap}
+.tool.on{background:#fff;color:var(--wall)}
+main{flex:1;display:flex;flex-direction:column;margin:0 1rem;padding:.7rem 1.2rem .8rem;background:var(--paper);border-radius:1rem;width:calc(100% - 2rem);max-width:74rem;align-self:center}
+.top{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+h2{font-size:1.75rem;line-height:1.2;margin:0}
+.min{font-size:.85rem;font-weight:700;color:#4B686E}
+#ask{font-size:1.15rem;font-weight:700;margin:.15rem 0 .4rem}
+#act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;width:100%}
+#msg{min-height:2.2rem;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.1rem;font-weight:700;margin-top:.4rem}
+#msg.bad{color:var(--red)}#msg.ok{color:#14663F}
+.key{font-size:1.4rem;line-height:1.35;font-weight:700;text-align:center;padding:.45rem 1rem;border-radius:.8rem;background:var(--gold);visibility:hidden}
+.key.on{visibility:visible;animation:pop .4s both}
+#note{background:var(--soft);border-radius:.8rem;padding:.6rem 1rem;margin-bottom:.5rem;font-size:.95rem}
+#note p{margin:.1rem 0}
+nav{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem 1rem .6rem;flex-wrap:wrap}
+nav .go{min-height:2.7rem;padding:0 1.2rem;border:0;border-radius:.7rem;background:#fff;font-weight:700;font-size:1.05rem}
+nav .go.next{background:var(--gold)}nav .go:disabled{opacity:.35;cursor:default}
+#dots{display:flex;gap:.3rem}
+#dots button{width:2.5rem;height:2.5rem;min-width:36px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:var(--wall2);color:#fff;font-weight:700;padding:0}
+#dots button.ok{background:#CDEBD6;color:#14552F;border-color:#CDEBD6}
+#dots button.now{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.btn{min-height:3rem;padding:.3rem 1.3rem;border:3px solid var(--wall);border-radius:.8rem;background:#fff;font-size:1.15rem;font-weight:700}
+.btn.main{background:var(--wall);color:#fff}
+.btn.hot{background:var(--red);border-color:var(--red);color:#fff;font-size:1.6rem;animation:beat .8s ease-in-out infinite}
+.btn.ok{background:#CDEBD6;border-color:#14663F}.btn:disabled{cursor:default}.btn:disabled:not(.ok){opacity:.62}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;align-items:center}
+.num{font-weight:700;line-height:1.1}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 .15em}.fr b:first-child{border-bottom:.1em solid;padding:0 .15em}
+.shake{animation:shake .4s}
+/* 位值表 */
+.pv{display:grid;width:100%;max-width:58rem;border:3px solid var(--wall);border-radius:.7rem;overflow:hidden}
+.pv>*{border:0;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:.15rem 0;background:#fff;min-height:2.9rem}
+.pv .hd{font-size:.95rem;font-weight:700;line-height:1.15;min-height:2.3rem}
+.pv .hd span{max-width:2.2em}
+.pv .d{font-size:2rem;font-weight:700}
+.pv .fz{background:var(--fz)}.pv .fy{background:var(--fy)}.pv .fw{background:var(--fw)}.pv .fo{background:var(--fo)}.pv .fd{background:var(--fd)}
+.pv .dot{border-left:0;font-size:2rem;font-weight:700}
+.pv .fill{color:#8195A0}
+/* 錢 */
+.bd{display:grid;place-items:center;width:100%;height:100%;border-radius:.35rem;font-weight:700;color:#fff;font-size:.95rem;line-height:1;box-shadow:0 .28rem 0 rgba(0,0,0,.28);animation:drop .3s both;white-space:nowrap}
+.bd span{background:rgba(255,255,255,.95);color:var(--ink);padding:.25rem .3rem;border-radius:.15rem;width:100%;text-align:center}
+.u0{background:#2E7FB8}.u1{background:#7D55A8}.u2{background:#C4562F}
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem .6rem;width:100%;max-width:38rem}
+.ten>div{height:3.6rem;border:3px dashed var(--line);border-radius:.6rem;padding:.25rem .25rem .5rem}
+.zero{width:2.6rem;height:3.6rem;border:3px solid var(--line);border-radius:.5rem;background:#fff;font-size:2.4rem;padding:0;position:relative;line-height:1}
+.zero.on{background:var(--gold);border-color:#A87800}
+.zero small{position:absolute;left:0;right:0;bottom:-1.5rem;font-size:1rem}
+.one{font-size:2.8rem;padding:0 .3rem}
+/* 畫線 */
+.cut{display:flex;align-items:center;justify-content:center;width:100%;font-size:3.1rem}
+.cut.long{font-size:2.5rem}
+.cut span{padding:.1rem .02em;border-radius:.2rem;transition:background .3s}
+.cut button{width:.62em;max-width:44px;height:1.7em;border:0;background:none;padding:0;display:grid;place-items:center}
+.cut button::before{content:'';width:4px;height:.5em;border-radius:3px;background:#C3D4D6}
+.cut button.on::before{width:7px;height:1.6em;background:#E0368C}
+.fam{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;font-size:1.15rem;font-weight:700}
+.fam b{padding:.2rem .9rem;border-radius:.6rem}
+/* 比大小 */
+.cmp{display:grid;grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);gap:.6rem .8rem;width:100%;max-width:62rem;align-items:center}
+.cmp .pv{max-width:none}
+.pv button.col{cursor:pointer;font-size:.95rem;font-weight:700}
+.pv .hit{box-shadow:inset 0 0 0 4px #E0368C}
+.cmp .btn{width:100%;font-size:1.05rem;padding:.3rem .5rem}
+/* 金粉 */
+.bars{display:flex;flex-direction:column;gap:.8rem;width:100%;max-width:52rem}
+.lv{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem;align-items:center;animation:pop .4s both}
+.lv b{font-size:1.5rem;text-align:right}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);height:2.3rem;border:3px solid #A87800;border-radius:.35rem;overflow:hidden;background:#FFF3CC}
+.bar.w{display:block;background:var(--gold)}
+.bar i{border-left:2px solid #A87800}.bar i:first-child{border-left:0;background:var(--gold)}
+/* 跳格子 */
+.pv .slot{min-height:4.4rem;cursor:pointer}
+.card5{display:grid;place-items:center;width:min(3rem,92%);height:3.8rem;background:var(--gold);border:3px solid #A87800;border-radius:.5rem;font-size:2.5rem;animation:hop .35s both}
+.pv .z{color:#8195A0;font-size:1.8rem}
+/* 0 */
+.eq{display:flex;align-items:center;justify-content:center;gap:.25rem;font-size:3rem;flex-wrap:wrap}
+.eq button{width:1.05em;height:1.4em;font-size:3rem;border:3px solid var(--line);border-radius:.18em;background:#fff;padding:0;line-height:1}
+.eq button.on{background:var(--gold);border-color:#A87800;color:rgba(23,50,58,.25)}
+.eq button.cutz{background:#EEE;color:#A33;text-decoration:line-through}
+.eq .op{padding:0 .3em}
+/* 總整理 */
+.dragon{display:flex;width:100%;align-items:stretch;justify-content:center}
+.dragon b{flex:1 0 auto;padding:.6rem .35rem;text-align:center;border:3px solid var(--wall);border-left-width:0;font-size:1.05rem;white-space:nowrap}
+.dragon svg{width:5rem;flex:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;width:100%}
+.cards button{min-height:5.4rem;border:3px solid var(--wall);border-radius:.8rem;background:var(--wall);color:#fff;font-size:1.1rem;font-weight:700;padding:.5rem .7rem;line-height:1.4}
+.cards button.on{background:#fff;color:var(--ink);animation:pop .3s both}
+.cards small{display:block;font-size:.85rem;color:#4B686E}
+#door{width:100%;max-width:33rem;max-height:43vh;border:0;background:none;padding:0}
+#door svg{display:block;width:100%;height:100%;max-height:43vh}
+#leaf{transform-origin:112px 0;transition:transform 1.3s cubic-bezier(.6,0,.3,1)}
+#wheel{transform-origin:260px 160px;transition:transform .9s}
+.open #wheel{transform:rotate(200deg)}.open #leaf{transform:scaleX(.13);transition-delay:.7s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@keyframes drop{from{transform:translateY(-1.5rem);opacity:0}}
+@keyframes hop{0%{transform:translateY(0)}50%{transform:translateY(-1rem)}}
+@keyframes beat{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:700px){main{margin:0 .4rem;width:calc(100% - .8rem);padding:.6rem}header{flex-wrap:wrap;padding:.4rem .6rem}header h1{flex:1 0 100%}h2{font-size:1.4rem}.key{font-size:1.15rem}.pv .d,.pv .dot{font-size:1.25rem}.pv .hd,.pv button.col{font-size:.8rem}.cut{font-size:1.75rem}.cut.long{font-size:1.25rem}.one{font-size:2rem}.zero{width:1.75rem;font-size:1.6rem;height:2.8rem}.cmp{grid-template-columns:minmax(0,1fr)}.lv{grid-template-columns:4.2rem minmax(0,1fr)}.lv b{font-size:1.1rem}.eq,.eq button{font-size:1.9rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dragon svg{display:none}.dragon{flex-wrap:wrap;row-gap:.3rem}.dragon b{font-size:.95rem;border-left-width:1px}#dots{gap:.15rem}#dots button{width:2.25rem;height:2.25rem}#dots{order:3;flex-wrap:wrap;justify-content:center}.bd{font-size:.8rem}.bd span{padding:.2rem 0}.card5{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== 第 2～10 單元共用 ===== */
+.pic{width:100%;max-width:46rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.pic svg{display:block;width:100%;height:auto;font-family:inherit}
+.pic svg text{fill:var(--ink);font-weight:700}
+.pbtn{border:0;background:none;padding:0;width:100%}
+[data-k]{cursor:pointer}[data-k]:focus-visible{outline:4px solid #E0368C}
+.eqn{font-size:2.3rem;line-height:1.35}
+.eqn small{font-size:.6em}
+.num.hint{color:#8195A0}
+.bigb{font-size:1.5rem}
+.gps{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.gp{display:grid;gap:.35rem;padding:.6rem;border:3px dashed var(--line);border-radius:.7rem;background:#fff}
+.gp.hit{border:3px solid #A87800;background:#FFEDB5}
+.ch{display:block;width:2.7rem;height:2.7rem;border-radius:.6rem;background:#6B3A2A;border:.28rem solid #8C523D;box-shadow:0 .2rem 0 #47241A}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%;max-width:30rem}
+.two>div{border:3px solid var(--wall);border-radius:.7rem;overflow:hidden;font-size:3rem;line-height:1.5;text-align:center}
+.two small{display:block;background:var(--soft);font-size:1.1rem;font-weight:700;line-height:1.9}
+.two .new{background:var(--gold);animation:pop .4s both}
+.dj{display:flex;font-size:3.6rem;justify-content:center;align-items:flex-end;line-height:1.2}
+.dj span{width:.75em;text-align:center}.dj span.off{opacity:.16}
+.dj i{width:.42em;height:1em;display:flex;align-items:flex-end;justify-content:center}
+.dj b{width:.24em;height:.24em;border-radius:50%;background:#E0368C;margin-bottom:.05em;animation:hop .35s both}
+.dotq button{align-items:end}.dotq button::before{width:.2em;height:.2em;border-radius:50%;margin-bottom:.25em}.dotq button.on::before{width:.28em;height:.28em;border-radius:50%}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+svg .hit{animation:pop .3s both;transform-box:fill-box;transform-origin:center}
+.drive{animation:drive 1.6s ease-out both}@keyframes drive{from{transform:translateX(-190px)}}
+.fold{animation:fold 1.8s ease-in-out both}@keyframes fold{to{transform:scaleX(-1)}}
+.rise{animation:rise 1.2s ease-out both}@keyframes rise{from{transform:translateY(var(--dy,40px))}}
+#home{flex:1;width:calc(100% - 2rem);max-width:74rem;align-self:center;margin:0 1rem 1rem;color:#fff}
+#home h2{font-size:2rem;margin:.3rem 0 .2rem}#home p{margin:0 0 .8rem}
+.units{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.units button{border:0;border-radius:.9rem;padding:0;background:#fff;color:var(--ink);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.units .art{height:7.6rem;display:grid;place-items:center;padding:.6rem;width:100%}
+.units .art svg{width:100%;height:100%;max-height:6.4rem!important}
+.units .tx{padding:.5rem .7rem .7rem;font-size:.9rem;line-height:1.35}
+.units b{display:block;font-size:1.12rem;line-height:1.3}
+.units .st{font-weight:700;color:#14663F}
+[hidden]{display:none!important}
+@media(max-width:900px){.units{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.eqn{font-size:1.6rem}.ch{width:2rem;height:2rem}.dj{font-size:2.6rem}.pic svg{max-height:38vh}.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}#home{width:calc(100% - 1rem)}}
+.pic svg{max-height:36vh!important}
+@media(max-height:760px){.pic svg{max-height:33vh!important}.eqn{font-size:2rem}}
+.row .btn.ok~.btn.main{margin-left:.4rem}
+.pic svg:not(:last-child){max-height:23vh!important}
+/* 點對以後的顏色 */
+g.hit>rect:first-child{fill:#F6BE2C}g.hit>circle{fill:#E0368C}.ax.hit>path{stroke:#E0368C;stroke-width:6}.ax.hit>circle{stroke:#17323A}
+path.hit{opacity:1}path.hit[fill="none"]{stroke:#E0368C}path.hit[fill="#fff"]{fill:#E0368C}
+.btn.hit{background:#CDEBD6;border-color:#14663F}.zero.hit{background:var(--gold);border-color:#A87800}
+@media(prefers-reduced-motion:reduce){.fold{transform:scaleX(-1)}}
+a.tool{display:inline-flex;align-items:center;text-decoration:none}a.tool[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1></h1>
+<a class="tool" id="portal" href="../" hidden>回潛能教室</a>
+<button class="tool" id="menu" type="button">選單元</button>
+<button class="tool" id="clock" type="button" aria-label="上課計時，按一下開始或暫停">計時 00:00</button>
+<button class="tool" id="noteb" type="button" aria-expanded="false">老師提示</button>
+<button class="tool" id="say" type="button">唸一唸</button>
+<button class="tool" id="redo" type="button">重做這頁</button></header>
+<section id="home" hidden><h2>今天上哪一個單元？</h2><p>每單元約 20 分鐘，跟著一個故事認識所有重點概念。</p><div class="units"></div></section>
+<main hidden><div id="note" hidden></div>
+<div class="top"><h2 id="ttl"></h2><span class="min" id="min"></span></div>
+<div id="ask"></div><div id="act"></div><div id="msg" aria-live="polite"></div><div class="key" id="key"></div></main>
+<nav hidden><button class="go" id="prev" type="button">上一頁</button><div id="dots"></div><button class="go next" id="next" type="button">下一頁</button></nav>
+<script>
+(function(){
+'use strict';
+/* ===== 共用工具 ===== */
+var UNITS=[],U=null,S=[];
+
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var h=function(s){var t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild;};
+var F=function(a,b){return '<span class="fr" role="img" aria-label="'+b+'分之'+a+'"><b>'+a+'</b><b>'+b+'</b></span>';};
+var act=$('#act'),cur=0,okd={},guess='',run=0,G={};
+/* ---- 共用 ---- */
+var ac;function ding(good){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();(good?[660,880]:[220]).forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.26);});}catch(e){}}
+function msg(t,c){var m=$('#msg');m.className=c||'';m.innerHTML='<span>'+t+'</span>';}
+function ask(t){$('#ask').innerHTML=t;}
+function good(t){ding(1);msg(t,'ok');}
+function bad(el,t){ding(0);msg(t,'bad');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
+function done(){okd[cur]=1;$('#key').classList.add('on');dots();}
+function later(f,ms){var r=run;setTimeout(function(){if(r===run)f();},ms);}
+function nextBtn(t,f){var b=h('<button class="btn main" type="button">'+t+'</button>');b.onclick=function(){b.remove();f();};act.append(b);return b;}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.85;var v=speechSynthesis.getVoices().filter(function(v){return /zh[-_]TW/i.test(v.lang);})[0];if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+function choices(opts,ans,ok,hint){var r=h('<div class="row"></div>');opts.forEach(function(o){var b=h('<button class="btn" type="button">'+o+'</button>');b.onclick=function(){if(o===ans){b.classList.add('ok');$$('button',r).forEach(function(x){x.disabled=true;});ok();}else bad(b,hint);};r.append(b);});act.append(r);return r;}
+var FAMC={'兆':'fz','億':'fy','千萬':'fw','百萬':'fw','十萬':'fw','萬':'fw','千':'fo','百':'fo','十':'fo','個':'fo','十分':'fd','百分':'fd','千分':'fd'};
+function grid(cols){return 'grid-template-columns:'+cols.map(function(c){return c==='.'?'.7rem':'minmax(0,1fr)';}).join(' ');}
+function heads(cols){return cols.map(function(c){return c==='.'?'<div class="hd dot"></div>':'<div class="hd '+FAMC[c]+'"><span>'+c+'位</span></div>';}).join('');}
+
+/* ok(元素)：標記「現在按這個是對的」，只給自動檢查程式用 */
+function ok(e,v){e._ok=v===undefined?1:v;return e;}
+function btn(t,c,f,o){var b=h('<button class="btn '+(c||'')+'" type="button">'+t+'</button>');b.onclick=function(){f(b);};if(o)ok(b);return b;}
+function M(w,a,b){return w+F(a,b);}
+function bars(n,f){var o='';for(var i=0;i<n;i++)o+=f(i);return o;}
+/* 一步一步：每個步驟是 function(next)，全部做完才出現重點 */
+function seq(L){return function(){var i=0;(function go(){act.innerHTML='';msg('');var r=run;L[i](function(label){if(r!==run)return;i++;if(i<L.length){var nb=ok(nextBtn(label||'下一步',go));var rw=$$('.row',act).filter(function(x){return x.parentNode===act;}).pop();if(rw)rw.append(nb);}else done();});})();};}
+function pic(v,w){var e=h('<div class="pic"'+(w?' style="max-width:'+w+'rem"':'')+'>'+(v||'')+'</div>');act.append(e);return e;}
+/* 開場：點圖 → 猜一猜（先不公布答案） */
+function open(o){return function(){ask(o.q);var p=pic('',o.w),b=ok(h('<button class="pbtn" type="button" aria-label="'+o.tap+'">'+o.v+'</button>'));p.append(b);
+  var t=btn(o.tap,'main',function(){b.click();});act.append(t);
+  b.onclick=function(){if(b.dataset.on)return;b.dataset.on=1;b._ok=0;t.remove();b.innerHTML=o.v2;ding(1);tick(true);ask(o.q2);var r=h('<div class="row"></div>');
+    o.o.forEach(function(x,i){var c=btn(x,'',function(){G[U.n]=x;$$('.btn',r).forEach(function(y){y.classList.toggle('main',y===c);y._ok=0;});msg(o.y||'先記住：我們猜「'+x+'」。等一下就知道答案！');done();},!i);r.append(c);});act.append(r);};};}
+function gs(a){var g=G[U.n];return g?(g===a?'我們一開始猜對了！':'一開始猜「'+g+'」，現在知道了。'):'';}
+/* 選擇題：v 圖，v2 答對後的圖，o 選項，a 答案，y 答對說明，n 提示 */
+function Q(o){return function(next){ask(o.q);var p=pic(o.v,o.w),r=h('<div class="row"></div>');
+  o.o.forEach(function(x){x=''+x;var b=btn(x,o.big?'bigb':'',function(){if(x===''+o.a){b.classList.add('ok');$$('.btn',r).forEach(function(y){y.disabled=true;y._ok=0;});if(o.v2)p.innerHTML=o.v2;good(typeof o.y==='function'?o.y():o.y);next(o.nx);}else bad(b,o.n);});if(x===''+o.a)ok(b);else b._no=1;r.append(b);});act.append(r);};}
+/* 一個一個加：draw(n) 畫圖，max 加到幾個，by 每次加多少 */
+function adder(o){return function(next){ask(o.q);var n=o.from||0,p=pic(o.draw(n),o.w),r=h('<div class="row"></div>'),B=[],by=o.by||[1];
+  function mark(){B.forEach(function(b){b._ok=n+b._by<=o.max?1:0;});}
+  function set(k){n=k;p.innerHTML=o.draw(n);if(n===o.max){r.remove();good(typeof o.y==='function'?o.y():o.y);next(o.nx);}else{msg(o.say?o.say(n):'');mark();}}
+  by.forEach(function(s,i){var b=btn(o.label[i]||o.label,i?'':'main',function(){if(n+s>o.max)bad(b,o.n||'太多了，換少一點。');else set(n+s);});b._by=s;B.push(b);r.append(b);});
+  if(by.length===1&&o.max-n>3)r.append(btn('一次做完','',function(){set(o.max);}));
+  mark();act.append(r);};}
+/* 點圖：data-k="1" 是對的，data-k="0" 是錯的（data-m 可放專屬提示）。全部點到就完成 */
+function taps(o){return function(next){ask(o.q);var p=pic(o.v,o.w),T=$$('[data-k]',p),need=o.need||T.filter(function(t){return t.dataset.k==='1';}).length,k=0,fin=0;
+  T.forEach(function(t){t.setAttribute('role','button');t.setAttribute('tabindex','0');if(t.dataset.k==='1')ok(t);else t._no=1;
+    var f=function(){if(fin||t.dataset.on)return;if(t.dataset.k!=='1')return bad(t,t.dataset.m||o.n);t.dataset.on=1;t._ok=0;t.classList.add('hit');k++;
+      if(o.on)o.on(k,p,t);if(k===need){fin=1;T.forEach(function(x){x._ok=0;});if(o.v2)p.innerHTML=o.v2;good(typeof o.y==='function'?o.y():o.y);next(o.nx);}else{ding(1);msg(o.say?o.say(k):'對！還有 '+(need-k)+' 個。');}};
+    t.addEventListener('click',f);t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});};}
+/* 一段一段看：每按一次換一張圖 */
+function stages(o){return function(next){ask(o.q);var p=pic(o.v,o.w),i=0,b;(function go(){var s=o.S[i];b=btn(s.b,s.hot?'hot':'main',function(){b.remove();p.innerHTML=s.v;i++;good(typeof s.m==='function'?s.m():s.m);if(i<o.S.length)go();else next(o.nx);},1);act.append(b);})();};}
+/* 小數點跳跳：digits 是數字，at 小數點在第幾個數字後面，to 要到哪裡 */
+function dotJump(o){return function(next){ask(o.q);var at=o.at,D=o.d,p=pic('',44),v=h('<div class="num" style="font-size:2.4rem"></div>'),r=h('<div class="row"></div>'),fin=0;act.append(v,r);
+  function val(){var i=D.slice(0,at).replace(/^0+(?=\d)/,''),f=D.slice(at).replace(/0+$/,'');return i+(f?'.'+f:'');}
+  function draw(){var l=0,s=val(),i0=D.slice(0,at).search(/[1-9]/);if(i0<0)i0=at-1;p.innerHTML='<div class="dj num">'+D.split('').map(function(c,i){var hide=(i<i0)||(i>=at&&/^0*$/.test(D.slice(i)));return '<span class="'+(hide?'off':'')+'">'+c+'</span>'+(i<D.length-1?'<i>'+(i===at-1?'<b></b>':'')+'</i>':'');}).join('')+'</div>';v.textContent=val();}
+  function mv(d,b){if(fin)return;var dir=o.to>o.at?1:-1;if(d!==dir)return bad(b,o.n);at+=d;draw();if(at===o.to){fin=1;L._ok=R._ok=0;r.remove();good(o.y);next(o.nx);}else{ding(1);msg('再跳 1 位！');}}
+  var L=btn('← 往左跳','main',function(b){mv(-1,b);}),R=btn('往右跳 →','main',function(b){mv(1,b);});ok(o.to>o.at?R:L);(o.to>o.at?L:R)._no=1;r.append(L,R);draw();};}
+/* 總整理翻牌 */
+function recap(o){return function(){ask(o.q);if(o.v)pic(o.v,o.w);var k=0,c=h('<div class="cards"></div>');o.Q.forEach(function(q){var b=ok(h('<button type="button">'+q[0]+'</button>'));b.onclick=function(){if(b.classList.contains('on'))return;b._ok=0;b.classList.add('on');b.innerHTML='<span class="num" style="font-size:1.6rem">'+q[1]+'</span><small>'+(q[2]||'')+'</small>';ding(1);if(++k===o.Q.length){msg('全部翻開了！每一組說一個今天學到的重點。','ok');done();}};c.append(b);});act.append(c);};}
+/* ===== 畫圖 ===== */
+function svg(w,hh,s,m){return '<svg viewBox="0 0 '+w+' '+hh+'" style="max-height:'+(m||40)+'vh">'+s+'</svg>';}
+function R(x,y,w,hh,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+f+'" '+(e||'')+'/>';}
+function T(x,y,t,z,e){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||18)+'" text-anchor="middle" '+(e||'')+'>'+t+'</text>';}
+function P(d,f,e){return '<path d="'+d+'" fill="'+(f||'none')+'" '+(e||'')+'/>';}
+var INK='stroke="#17323A" stroke-width="2.5" stroke-linejoin="round"';
+/* 立體方塊：[x,y,z,寬,深,高,顏色]；x 往右、y 往後、z 往上。顏色 'ghost' 只畫虛線 */
+function iso(L,o){o=o||{};var s=o.s||40,kx=.46*s,ky=.34*s,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,out='';
+  function pt(x,y,z){var a=x*s+y*kx,b=-z*s-y*ky;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);return a.toFixed(1)+' '+b.toFixed(1);}
+  L.slice().sort(function(a,b){return (b[6]==='ghost')-(a[6]==='ghost')||b[1]-a[1]||a[2]-b[2]||a[0]-b[0];}).forEach(function(c){var x=c[0],y=c[1],z=c[2],w=c[3]||1,d=c[4]||1,t=c[5]||1,f=c[6]||'#F6BE2C',g=f==='ghost';
+    var st=g?'stroke="#7C8E93" stroke-width="2" stroke-dasharray="6 5"':'stroke="#17323A" stroke-width="1.8" stroke-linejoin="round"',q=function(p,sh,cf){var dd='M'+p.join('L')+'z';out+=P(dd,g?'rgba(255,255,255,.25)':(cf||f),st)+(sh&&!g?P(dd,sh):'');};
+    q([pt(x,y,z),pt(x+w,y,z),pt(x+w,y,z+t),pt(x,y,z+t)],'',c[7]&&c[7].f);q([pt(x,y,z+t),pt(x+w,y,z+t),pt(x+w,y+d,z+t),pt(x,y+d,z+t)],'rgba(255,255,255,.4)',c[7]&&c[7].t);q([pt(x+w,y,z),pt(x+w,y+d,z),pt(x+w,y+d,z+t),pt(x+w,y,z+t)],'rgba(0,0,0,.2)',c[7]&&c[7].r);});
+  (o.T||[]).forEach(function(t){var p=pt(t[0],t[1],t[2]).split(' ');var ox=t[4]||0,an=ox<=-20?'end':ox>=20?'start':'middle',px=+p[0]+(an==='end'?ox+20:an==='start'?ox-18:ox),w2=0;String(t[3]).split('').forEach(function(q){w2+=q>'z'?18:10;});out+='<text x="'+px+'" y="'+(+p[1]+(t[5]||0))+'" font-size="'+(o.z||18)+'" text-anchor="'+an+'">'+t[3]+'</text>';x0=Math.min(x0,an==='end'?px-w2+20:an==='middle'?px-w2/2+20:x0);x1=Math.max(x1,an==='start'?px+w2-20:an==='middle'?px+w2/2-20:x1);});
+  var m=o.m||34;return '<svg viewBox="'+(x0-m)+' '+(y0-m*.6)+' '+(x1-x0+2*m)+' '+(y1-y0+1.5*m)+'" style="max-height:'+(o.mh||40)+'vh">'+out+'</svg>';}
+function dims(a,b,c,u){u=u||'';return [[a/2,0,0,'長 '+a+u,0,24],[a,b/2,0,'寬 '+b+u,32,16],[0,0,c/2,'高 '+c+u,-34,6]];}
+function cubes(a,b,c,f){var L=[];for(var z=0;z<c;z++)for(var y=0;y<b;y++)for(var x=0;x<a;x++)L.push([x,y,z,1,1,1,f]);return L;}
+/* 分數面積圖：直分 d1 份塗 n1 份，再橫分 d2 份塗 n2 份 */
+function area(d1,n1,d2,n2,st,o){o=o||{};var W=o.W||360,H=o.H||220,o1='',i;o1+=R(0,0,W,H,'#fff');o1+=R(0,0,W*n1/d1,H,o.c1||'#F6BE2C');if(st>1)o1+=R(0,0,W*(n1/d1),H*n2/d2,o.c2||'#D9532F');
+  for(i=1;i<d1;i++)o1+=P('M'+W*i/d1+' 0V'+H,'',INK);if(st>0&&d2>1)for(i=1;i<d2;i++)o1+=P('M0 '+H*i/d2+'H'+W,'',INK);o1+=R(0,0,W,H,'none',INK);return '<svg viewBox="-3 -3 '+(W+6)+' '+(H+6)+'" style="max-height:34vh">'+o1+'</svg>';}
+var person=function(x,y,k,c){return '<g transform="translate('+x+' '+y+') scale('+k+')"><circle cx="10" cy="8" r="8" fill="#F3C79B"/><path d="M0 40V26q0-9 10-9t10 9v14z" fill="'+(c||'#2E7FB8')+'"/></g>';};
+var eqn=function(t){return '<div class="num eqn">'+t+'</div>';};
+/* 第 1 單元 神祕金庫 */
+(function(){
+/* ---- 1 開門 ---- */
+function s1(){
+  ask('轉動門把，看看金庫裡有什麼？');
+  var st=function(x,y,n){var o='';for(var i=0;i<n;i++)o+='<g transform="translate('+x+' '+(y-i*17)+')"><rect width="58" height="15" rx="2" fill="#2E7FB8"/><rect x="21" width="16" height="15" fill="#fff"/></g>';return o;};
+  var sp='';for(var i=0;i<5;i++)sp+='<rect x="254" y="98" width="12" height="62" rx="6" fill="#F6BE2C" transform="rotate('+i*72+' 260 160)"/><circle cx="260" cy="98" r="10" fill="#F6BE2C" transform="rotate('+i*72+' 260 160)"/>';
+  var bo='';for(i=0;i<12;i++)bo+='<circle cx="260" cy="26" r="6" fill="#5B7C83" transform="rotate('+i*30+' 260 160)"/>';
+  var d=h('<button id="door" type="button" aria-label="打開金庫"><svg viewBox="0 0 520 320"><rect x="60" width="400" height="320" rx="22" fill="#0A434C"/><circle cx="260" cy="160" r="150" fill="#FFE9AE"/><path d="M118 208h284M128 262h264" stroke="#A87800" stroke-width="6"/>'+st(140,190,4)+st(206,190,6)+st(150,245,1)+st(214,245,2)+st(278,245,2)+'<g><path d="M318 130h34v14l12 14v36a10 10 0 0 1-10 10h-38a10 10 0 0 1-10-10v-36l12-14z" fill="#fff" stroke="#17323A" stroke-width="4"/><path d="M309 178h52v15a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8z" fill="#F6BE2C"/><rect x="314" y="120" width="42" height="12" rx="3" fill="#A0623A"/></g><g id="leaf"><circle cx="260" cy="160" r="148" fill="#8FAEB4"/><circle cx="260" cy="160" r="118" fill="#B9D0D4" stroke="#5B7C83" stroke-width="5"/>'+bo+'<g id="wheel">'+sp+'<circle cx="260" cy="160" r="24" fill="#D99B0B"/></g></g></svg></button>');
+  act.append(d);
+  d.onclick=function(){if(d.classList.contains('open'))return;d.classList.add('open');ding(1);tick(true);
+    later(function(){ask('一疊千元鈔是 10 萬元。猜猜看，1 億元要幾疊？');var r=h('<div class="row"></div>');
+      ['10 疊','100 疊','1000 疊'].forEach(function(o){var b=h('<button class="btn" type="button">'+o+'</button>');b.onclick=function(){guess=o;$$('button',r).forEach(function(x){x.classList.toggle('main',x===b);});msg('先記住：我們猜 '+o+'。答案在下一頁！旁邊那瓶金粉，等一下也要用。');done();};r.append(b);});act.append(r);},1700);};
+}
+/* ---- 2 滿10就換 ---- */
+function s2(){
+  var N=['10 萬','100 萬','1000 萬','1 億'],lv=0,n=1,C=['億','千萬','百萬','十萬','萬','千','百','十','個'];
+  var t=h('<div class="pv"></div>'),f=h('<div class="ten"></div>'),r=h('<div class="row"></div>');act.append(t,f,r);t.style.cssText=grid(C);
+  function draw(){var v=String(n*Math.pow(10,5+lv));v=new Array(10-v.length).join(' ')+v;
+    t.innerHTML=heads(C)+v.split('').map(function(c){return '<div class="d num">'+c+'</div>';}).join('');}
+  function put(k){for(var i=0;i<k&&n<10;i++){n++;f.children[n-1].innerHTML='<div class="bd u'+lv+'" style="animation-delay:'+i*70+'ms"><span>'+N[lv]+'</span></div>';}draw();if(n===10)full();}
+  function full(){r.innerHTML='';msg('滿 10 個了！大家一起喊：');var b=h('<button class="btn hot" type="button">換！</button>');b.onclick=swap;r.append(b);}
+  function stage(){f.innerHTML='';for(var i=0;i<10;i++)f.append(h('<div>'+(i?'':'<div class="bd u'+lv+'"><span>'+N[lv]+'</span></div>')+'</div>'));draw();
+    ask('每次放 1 個 '+N[lv]+'，放滿 10 個。');r.innerHTML='';
+    var a=h('<button class="btn main" type="button">放 1 個</button>'),b=h('<button class="btn" type="button">一次放滿</button>');a.onclick=function(){put(1);};b.onclick=function(){put(9);};r.append(a,b);}
+  function swap(){good('10 個 '+N[lv]+'，換成 1 個 '+N[lv+1]+'。往左 1 格！');lv++;n=1;if(lv<3)stage();else count();}
+  function count(){draw();f.remove();r.innerHTML='';ask('1 億的 1 後面有幾個 0？一個一個點。');var k=0;r.style.paddingBottom='1.6rem';r.style.gap='.3rem';r.append(h('<span class="one num">1</span>'));
+    for(var i=0;i<8;i++)(function(){var b=h('<button class="zero num" type="button">0</button>');b.onclick=function(){if(b.classList.contains('on'))return;k++;b.classList.add('on');b.append(h('<small>'+k+'</small>'));if(k===8){good('有 8 個 0。10 × 10 × 10 ＝ 1000，所以 1 億元要 1000 疊！'+(guess?(guess==='1000 疊'?'我們猜對了！':'剛才猜 '+guess+'，原來更多。'):''));done();}};r.append(b);})();}
+  stage();
+}
+/* ---- 3 每4格一家 ---- */
+function s3(){
+  var R=[{n:'320000000',q:'這是金庫裡的錢。從右邊開始，每 4 格畫一條線。',p:['3','2000','0000'],r:'3 億 2000 萬'},{n:'1000000000000',q:'10 個 1000 億換成 1 兆。1 兆怎麼分家？',p:['1','0000','0000','0000'],r:'1 兆'}],k=0;
+  function go(){act.innerHTML='';msg('');var o=R[k],L=o.n.length,left=Math.floor((L-1)/4),nx=4;ask(o.q);
+    var c=h('<div class="cut num'+(L>10?' long':'')+'"></div>');
+    o.n.split('').forEach(function(x,i){if(i){var b=h('<button type="button" aria-label="在右邊數來第 '+(L-i)+' 個數字左邊畫線"></button>');(function(p){b.onclick=function(){if(b.classList.contains('on'))return;
+        if(p===nx){b.classList.add('on');nx+=4;left--;if(left)good('對，這 4 格是一家。再往左數 4 格。');else fin();}else bad(c,p%4===0?'先畫最右邊的一家。':'從右邊數：1、2、3、4，數完 4 格再畫線。');};})(L-i);c.append(b);}
+      c.append(h('<span data-p="'+(L-1-i)+'">'+x+'</span>'));});
+    act.append(c);
+    function fin(){$$('span',c).forEach(function(s){s.style.background=['var(--fo)','var(--fw)','var(--fy)','var(--fz)'][Math.floor(s.dataset.p/4)];});
+      var nm=['一','萬','億','兆'],cl=['--fo','--fw','--fy','--fz'],m=o.p.length;act.append(h('<div class="fam">'+o.p.map(function(p,i){return '<b style="background:var('+cl[m-1-i]+')">'+p+'　'+nm[m-1-i]+'的家族</b>';}).join('')+'</div>'));
+      msg('由左往右讀，讀讀看！');var b=nextBtn('看讀法',function(){act.append(h('<div class="num" style="font-size:2.6rem">'+o.r+'</div>'));good('讀作：'+o.r);k++;if(k<R.length)nextBtn('再看比億更大的數',go);else done();});}
+  }
+  go();
+}
+/* ---- 4、6 比大小 ---- */
+function compare(R){var k=0;
+  function go(){act.innerHTML='';msg('');var o=R[k],picked=o.len;
+    var box=h('<div class="cmp"><span></span><div class="pv" style="'+grid(o.c)+'"></div></div>'),hd=box.lastChild;
+    o.c.forEach(function(c,i){if(c==='.')return hd.append(h('<div class="hd dot"></div>'));
+      if(o.len)return hd.append(h('<div class="hd '+FAMC[c]+'"><span>'+c+'位</span></div>'));
+      var b=h('<button type="button" class="col hd '+FAMC[c]+'"><span>'+c+'位</span></button>');b.onclick=function(){if(picked)return;
+        if(i===o.diff){picked=1;$$('.pv',box).forEach(function(g){g.children[i].classList.add('hit');});good('找到了，'+c+'位先不一樣。');ask(o.q2);$$('.btn',box).forEach(function(x){x.disabled=false;});}
+        else bad(b,i<o.diff?'這一位一樣，再往右看一位。':'前面還有不一樣的，要從左邊開始找。');};hd.append(b);});
+    [0,1].forEach(function(j){var b=h('<button class="btn" type="button">'+o.n[j]+'</button>');b.disabled=!o.len;
+      b.onclick=function(){if(j===o.big){b.classList.add('ok');$$('.btn',box).forEach(function(x){x.disabled=true;});good(o.why);k++;if(k<R.length)nextBtn('下一題',go);else done();}else bad(b,o.hint);};
+      box.append(b,h('<div class="pv" style="'+grid(o.c)+'">'+o.v[j].split('').map(function(x){return x==='.'?'<div class="dot">.</div>':x==='_'?'<div class="d num fill" title="補 0">0</div>':'<div class="d num">'+x+'</div>';}).join('')+'</div>'));});
+    act.append(box);ask(o.q1);}
+  go();}
+var B=['億','千萬','百萬','十萬','萬','千','百','十','個'];
+function s4(){compare([
+  {len:1,c:B,n:['9000 萬','1 億'],v:[' 90000000','100000000'],big:1,q1:'先數位數。哪個金庫的錢比較多？點它。',hint:'數一數有幾個數字。位數多的比較大。',why:'9000 萬是 8 位數，1 億是 9 位數。位數多的比較大！'},
+  {c:B,n:['3 億 5000 萬','3 億 2000 萬'],v:['350000000','320000000'],diff:1,big:0,q1:'位數一樣多。從左邊開始找，哪一位先不一樣？點上面的位名。',q2:'5 和 2 比，哪個金庫的錢比較多？',hint:'比一比千萬位：5 和 2，哪個大？',why:'5 比 2 大，所以 3 億 5000 萬比較大！'}]);}
+function s6(){compare([{c:['個','.','十分','百分','千分'],n:['0.35 公克','0.305 公克'],v:['0.35_','0.305'],diff:3,big:0,q1:'從左邊開始找，哪一位先不一樣？點上面的位名。灰色的 0 是補上去的。',q2:'5 和 0 比，哪瓶金粉比較重？',hint:'不是數字多就大。比百分位：5 和 0，哪個大？',why:'百分位 5 比 0 大，所以 0.35 比較大！數字多，不一定比較大。'}]);}
+/* ---- 5 金粉 ---- */
+function s5(){
+  var L=['1','0.1','0.01','0.001','0.0001'],P=['','十分位','百分位','千分位','萬分位'],n=0,b=h('<div class="bars"></div>'),r=h('<div class="row"></div>');act.append(b,r);
+  ask('這是 1 公克的金粉。每次都平分成 10 份，只拿 1 份。');
+  b.append(h('<div class="lv"><b class="num">1</b><div class="bar w"></div></div>'));
+  var c=h('<button class="btn main" type="button">平分成 10 份</button>');r.append(c);
+  c.onclick=function(){n++;b.append(h('<div class="lv"><b class="num">'+L[n]+'</b><div class="bar">'+new Array(11).join('<i></i>')+'</div></div>'));
+    good('把 '+L[n-1]+' 放大來看，分成 10 份，1 份是 '+L[n]+'，寫在'+P[n]+'。');
+    if(n===4){c.remove();nextBtn('來讀小數',read);}};
+  function read(){act.innerHTML='';msg('');ask('這瓶金粉重 0.305 公克。小數點右邊，一個一個點，一個一個讀。');
+    var S=['零','點','三','零','五'],C=['個','.','十分','百分','千分'],k=0,g=h('<div class="pv" style="max-width:34rem;'+grid(C)+'">'+heads(C)+'</div>'),w=h('<div class="num" style="font-size:2.2rem;min-height:2.6rem"></div>');
+    '0.305'.split('').forEach(function(x,i){var e=h(x==='.'?'<div class="dot">.</div>':'<button type="button" class="d num">'+x+'</button>');g.append(e);if(x==='.')return;
+      e.onclick=function(){if(i!==k){if(i>k)bad(e,'從左邊開始讀。');return;}e.style.background='var(--gold)';w.textContent+=S[i]+(i===0?S[1]:'');say(S[i]+(i===0?S[1]:''));k+=i===0?2:1;if(k===5)q();};});
+    act.append(g,w);
+    function q(){ask('5 在哪一位？');msg('');choices(['十分位','百分位','千分位'],'千分位',function(){good('5 在千分位，表示 5 個 0.001。百分位沒有，要寫 0。');done();},'看 5 上面的位名。小數點右邊第 3 位。');}}
+}
+/* ---- 7 換位子 ---- */
+function s7(){
+  var C=['千','百','十','個','.','十分','百分','千分'],V=['5000','500','50','5','','0.5','0.05','0.005'],I=[0,1,2,3,5,6,7],p=3,m=0,busy=0;
+  var M=[{to:2,t:'把 5 變成 50。要往哪邊跳？',w:'往左 1 格，變成 10 倍：5 × 10 ＝ 50'},{to:4,t:'再從 5 開始，變成 0.5。要往哪邊跳？',w:'往右 1 格，變成 '+F(1,10)+' 倍：5 ÷ 10 ＝ 0.5'},{to:1,t:'從 5 變成 500。要跳幾格？',w:'往左 2 格，10 × 10 ＝ 100，變成 100 倍'}];
+  var g=h('<div class="pv"></div>'),v=h('<div class="num" style="font-size:2.6rem"></div>'),r=h('<div class="row"></div>');g.style.cssText=grid(C);act.append(g,v,r);
+  var L=h('<button class="btn main" type="button">← 往左跳 1 格</button>'),Rr=h('<button class="btn main" type="button">往右跳 1 格 →</button>');r.append(L,Rr);
+  function draw(){var at=I[p];g.innerHTML=heads(C)+C.map(function(c,i){if(c==='.')return '<div class="dot">'+(at>4?'.':'')+'</div>';var z=(at<3&&i>at&&i<=3)||(at>4&&i<at&&i>=3);return '<div class="slot">'+(i===at?'<div class="card5 num">5</div>':z?'<span class="z num">0</span>':'')+'</div>';}).join('');v.textContent=V[at];}
+  function start(){p=3;busy=0;draw();ask(M[m].t);}
+  function mv(d,b){if(busy)return;var o=M[m],dir=o.to<3?-1:1;if(d!==dir){bad(b,dir<0?'要變大，往左跳。':'要變小，往右跳。');return;}p+=d;draw();
+    if(p===o.to){busy=1;good(o.w);m++;if(m<M.length)nextBtn('下一個任務',function(){msg('');start();});else{done();ask('任務完成！可以自由跳跳看，每次說出是幾倍。');free();}}else msg('再跳！');}
+  function free(){L.onclick=function(){if(p>0){p--;draw();msg('往左 1 格，10 倍');}};Rr.onclick=function(){if(p<6){p++;draw();msg('往右 1 格，'+F(1,10)+' 倍');}};}
+  L.onclick=function(){mv(-1,L);};Rr.onclick=function(){mv(1,Rr);};start();
+}
+/* ---- 8 乘除 ---- */
+function s8(){
+  function zeros(a,op,b,f){var e=h('<div class="eq num"></div>');[a,b].forEach(function(n,j){if(j)e.append(h('<span class="op">'+op+'</span>'));n.split('').forEach(function(x){if(x==='0'){var z=h('<button type="button" data-j="'+j+'">0</button>');z.onclick=function(){f(z,j,e);};e.append(z);}else e.append(h('<span>'+x+'</span>'));});});act.append(e);return e;}
+  ask('每袋 300 元，有 20 袋。300 × 20，先把 0 全部遮起來。點 0。');
+  var lock=0;zeros('300','×','20',function(z,j,e){if(lock)return;z.classList.toggle('on');if($$('button.on',e).length===3){lock=1;good('遮住 3 個 0。先算 3 × 2。');choices(['5','6','8'],'6',fill,'3 個 2 是多少？2、4、6。');}});
+  function fill(){ask('剛才遮住 3 個 0，要補回幾個 0？');msg('3 × 2 ＝ 6');var n=0,o=h('<div class="num" style="font-size:3rem">6</div>'),r=h('<div class="row"></div>'),a=h('<button class="btn" type="button">補 1 個 0</button>'),b=h('<button class="btn" type="button">拿掉 1 個 0</button>'),c=h('<button class="btn main" type="button">補好了</button>');
+    var d=function(){o.textContent='6'+new Array(n+1).join('0');};a.onclick=function(){if(n<5)n++;d();};b.onclick=function(){if(n)n--;d();};
+    c.onclick=function(){if(n===3){r.remove();good('300 × 20 ＝ 6000 元。乘法要把 0 全部補回去！');nextBtn('換除法',div);}else bad(o,n<3?'還不夠，數一數遮住了幾個 0。':'太多了，數一數遮住了幾個 0。');};r.append(a,b,c);act.append(o,r);}
+  function div(){act.innerHTML='';msg('');ask('6000 元，每 200 元裝一袋。6000 ÷ 200，兩邊去掉一樣多的 0。');lock=0;
+    var e=zeros('6000','÷','200',function(z){if(lock)return;z.classList.toggle('cutz');msg('左邊去掉 '+$$('[data-j="0"].cutz',e).length+' 個，右邊去掉 '+$$('[data-j="1"].cutz',e).length+' 個');});
+    var b=h('<button class="btn main" type="button">去好了</button>');act.append(b);
+    b.onclick=function(){var l=$$('[data-j="0"].cutz',e).length,r=$$('[data-j="1"].cutz',e).length;if(l!==r)return bad(e,'兩邊要去掉一樣多。');if(r<2)return bad(e,'200 還有 0 可以去掉。');lock=1;b.remove();good('變成 60 ÷ 2。');
+      choices(['3','30','300'],'30',function(){good('6000 ÷ 200 ＝ 30 袋。除法的 0 不用補回去！');done();},'6 個十分成 2 份，每份是 3 個十。');};}
+}
+/* ---- 9 總整理 ---- */
+function s9(){
+  ask('這條位值長龍，從右邊往左走，每一格都是 10 倍。說出答案，再翻牌！');
+  var D=[['1 兆','--fz'],['1000 億','--fy'],['…',''],['1 億','--fy'],['1000 萬','--fw'],['…',''],['10','--fo'],['1','--fo'],['0.1','--fd'],['0.01','--fd'],['0.001','--fd']];
+  act.append(h('<div class="dragon"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M100 5v50H48L8 46Q2 34 14 26L40 20 48 5z" fill="#D9EDCB" stroke="#0D5560" stroke-width="5"/><circle cx="50" cy="24" r="5" fill="#17323A"/><path d="M12 38h30" stroke="#C9361F" stroke-width="4"/><path d="M56 6 66-6 72 6" fill="#F6BE2C"/></svg>'+D.map(function(d){return '<b class="num" style="background:'+(d[1]?'var('+d[1]+')':'#fff')+'">'+d[0]+'</b>';}).join('')+'</div>'));
+  var Q=[['10 個 1000 萬是多少？','1 億','後面有 8 個 0'],['讀大數，幾格一家？','4 格','一、萬、億、兆'],['0.305 的 5 在哪一位？','千分位','5 個 0.001'],['0.35 和 0.305，哪個大？','0.35','從左邊一位一位比'],['往左跳 1 格，是幾倍？','10 倍','往右是 '+F(1,10)+' 倍'],['300 × 20 是多少？','6000','3 × 2 ＝ 6，補 3 個 0']],k=0;
+  var c=h('<div class="cards"></div>');Q.forEach(function(q){var b=h('<button type="button">'+q[0]+'</button>');b.onclick=function(){if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML='<span class="num" style="font-size:1.7rem">'+q[1]+'</span><small>'+q[2]+'</small>';ding(1);if(++k===6){msg('全部翻開了！每一組說一個今天學到的重點。','ok');done();}};c.append(b);});act.append(c);
+}
+UNITS[1]={name:"數的十進位結構",theme:"神祕金庫",wall:"#0D5560",wall2:"#0A434C",bg:'#FFE9AE',ic:svg(120,80,bars(3,function(i){return bars(i+2,function(j){return R(12+i*34,60-j*13,28,11,'#2E7FB8','rx="2"')+R(22+i*34,60-j*13,8,11,'#fff');});})),
+S:[
+ {t:'金庫打開了',m:1,f:s1,k:'今天要認識很大的數，也要認識很小的數',n:['問：1 億元有多少？最小的金粉有多小？','學生自由猜，先不公布答案。下一頁最後會對答案。','打開金庫時，計時會自動開始；按計時可以暫停。']},
+ {t:'滿 10 就換',m:2,f:s2,k:'10 個 1000 萬是 1 億',n:['請學生輪流按「放 1 個」，滿 10 個全班喊「換！」。時間不夠時按「一次放滿」。','答案：1 億元是 1000 疊；1 的後面有 8 個 0。','課本 1-1']},
+ {t:'比億更大',m:2,f:s3,k:'每 4 格一家：一、萬、億、兆',n:['從右邊開始數 4 格再畫線。點錯沒關係，會有提示。','答案：3 億 2000 萬；1 兆。','課本 1-1']},
+ {t:'哪個金庫多',m:2,f:s4,k:'大數比大小：先比位數，再從左邊比',n:['先讓學生用手勢比出答案，再點。','答案：1 億；3 億 5000 萬。','課本 1-1']},
+ {t:'超小的金粉',m:3,f:s5,k:'0.001 在千分位，沒有的位子寫 0',n:['每按一次，都是把上一條的 1 份放大，再分成 10 份。','問：0.305 為什麼中間有 0？因為百分位沒有。','0.305 讀作零點三零五。課本 1-2']},
+ {t:'哪瓶金粉重',m:2,f:s6,k:'小數比大小：從左邊一位一位比',n:['先問全班：0.35 和 0.305，哪個大？很多學生會以為數字多的比較大。','答案：0.35。課本 1-2']},
+ {t:'換位子',m:3,f:s7,k:'往左 1 格是 10 倍，往右 1 格是 '+F(1,10)+' 倍',kt:'往左1格是10倍，往右1格是十分之一倍',n:['可以請一位學生拿數字卡 5，在地上跟著跳格子。','三個任務：50、0.5、500。完成後可以自由跳。課本 1-3']},
+ {t:'快速數鈔',m:3,f:s8,k:'乘法補回 0，除法去掉一樣多的 0',n:['提醒：除法去掉的 0 不用補回去。','答案：300 × 20 ＝ 6000；6000 ÷ 200 ＝ 30。課本 1-4']},
+ {t:'總整理',m:2,f:s9,k:'每一格都是滿 10 就換',n:['一組選一張牌，先說答案再翻。','最後每組說一個今天學到的重點。長龍中間的「…」是省略的位子。']}
+]};
+})();
+/* 第 2 單元 巧克力分享會：分數的計算 */
+(function(){
+var CH='<i class="ch"></i>',Y='#F6BE2C',RD='#D9532F',BR='#8C523D';
+var gp=function(n,c,a){return '<div class="gp" style="grid-template-columns:repeat('+c+',auto)" '+(a||'')+'>'+bars(n,function(){return CH;})+'</div>';};
+var box=function(open){return svg(300,206,'<g transform="translate(0 14)">'+R(30,60,240,110,'#C4304A','rx="10" '+INK)+(open?R(44,72,212,86,'#FFF3DC','rx="6"')+bars(12,function(i){return R(56+(i%6)*33,80+Math.floor(i/6)*38,25,30,'#6B3A2A','rx="6" stroke="#8C523D" stroke-width="4"');})+R(30,8,240,34,'#E2556D','rx="8" transform="rotate(-6 150 25)" '+INK):R(20,42,260,34,'#E2556D','rx="8" '+INK)+R(140,42,20,128,Y)+P('M150 42q-46-44-40-8 4 12 40 8q46-44 40-8-4 12-40 8',Y,INK))+'</g>');};
+var line=function(n,max,c,t){return '<g>'+R(110,0,300*n/max,34,c,'rx="4" '+INK)+'<text x="100" y="24" font-size="20" text-anchor="end">'+t+'</text><text x="'+(120+300*n/max)+'" y="24" font-size="20">'+n+'</text></g>';};
+var cmp=function(t,n,sh){return svg(460,104,'<g transform="translate(0 4)">'+line(12,18,'#CDB4A5','原來 12 顆')+'<g transform="translate(0 52)">'+(sh?line(n,18,BR,t):'<text x="100" y="24" font-size="20" text-anchor="end">'+t+'</text><text x="125" y="24" font-size="20">？</text>')+'</g></g>');};
+var size=function(f,n,t){return Q({q:'12 顆 × '+f+'，答案會變大、一樣，還是變小？先比手勢。',v:cmp('乘完以後',n,0),v2:cmp('乘完以後',n,1),o:['變大','一樣','變小'],a:n>12?'變大':n<12?'變小':'一樣',y:n>12?f+' 比 1 大，乘完變大：12 顆變 '+n+' 顆。':n<12?f+' 比 1 小，乘完變小：12 顆變 '+n+' 顆。':'乘 1，還是 12 顆。',n:'看乘的數，和 1 比一比。',nx:'下一個'});};
+UNITS[2]={name:'分數的計算',theme:'巧克力分享會',wall:'#6B3A2A',wall2:'#4E281C',bg:'#FBE3C8',ic:box(1),S:[
+{t:'分享會開始',m:1,k:'今天要學：用分數來分東西',f:open({q:'打開禮盒，看看有什麼？',tap:'打開禮盒',v:box(0),v2:box(1),w:26,q2:'一盒有 12 顆。拿一盒的 '+F(3,4)+'，猜猜看是幾顆？',o:['3 顆','4 顆','9 顆']}),n:['先讓學生自由猜，不公布答案，下一頁會算出來。','按「打開禮盒」後，計時自動開始。']},
+{t:'分一盒',m:3,k:'整數的分數倍：先平分，再拿幾份',f:seq([
+  stages({q:'拿 12 顆的 '+F(3,4)+'。分母是 4，先做什麼？',v:gp(12,6),S:[{b:'平分成 4 份',v:'<div class="gps">'+bars(4,function(){return gp(3,3);})+'</div>',m:'12 ÷ 4 ＝ 3，每份 3 顆。'}]}),
+  taps({q:'分子是 3，要拿 3 份。點 3 份。',v:'<div class="gps">'+bars(4,function(){return gp(3,3,'data-k="1"');})+'</div>',need:3,say:function(k){return '拿了 '+k+' 份，'+k*3+' 顆。';},y:function(){return '3 份是 9 顆。'+gs('9 顆');}}),
+  Q({q:'寫成算式：12 × '+F(3,4)+' ＝ ？',v:eqn('12 ÷ 4 × 3'),v2:eqn('12 × '+F(3,4)+' ＝ 9'),o:[3,9,16],a:9,y:'先除以 4，再乘 3，答案是 9 顆。',n:'先算 12 ÷ 4 ＝ 3，再算 3 × 3。'})]),n:['口訣：分母是分成幾份，分子是拿幾份。','答案：9 顆。課本 2-1']},
+{t:'比一盒多',m:2,k:'有帶分數，先換成假分數再乘',f:seq([
+  Q({q:'一盒 6 顆，要 '+M(1,1,2)+' 盒。'+M(1,1,2)+' 是幾個 '+F(1,2)+'？',v:'<div class="gps">'+gp(6,3)+gp(3,3)+'</div>',v2:'<div class="gps">'+gp(3,3)+gp(3,3)+gp(3,3)+'</div>',o:['2 個','3 個','4 個'],a:'3 個',y:'1 盒是 2 個半盒，再加 1 個半盒：'+M(1,1,2)+' ＝ '+F(3,2),n:'1 整盒可以切成 2 個半盒。'}),
+  Q({q:'6 × '+F(3,2)+' ＝ ？ 半盒是 3 顆，有 3 個半盒。',v:'<div class="gps">'+gp(3,3)+gp(3,3)+gp(3,3)+'</div>',o:[6,9,12],a:9,y:'6 ÷ 2 × 3 ＝ 9 顆。',n:'3 顆、6 顆、再加 3 顆。'})]),n:['重點放在「1 盒是 2 個半盒」。','答案：9 顆。課本 2-1']},
+{t:'一半再分一次',m:4,k:'一半的 '+F(1,3)+'，是全部的 '+F(1,6),kt:'一半的三分之一，是全部的六分之一',f:seq([
+  stages({q:'剩下半片巧克力，弟弟吃剩下的 '+F(1,3)+'。跟著摺紙、塗色。',w:26,v:area(1,0,1,0,0),S:[{b:'對摺，一半塗黃色',v:area(2,1,1,0,1),m:'黃色是剩下的 '+F(1,2)+' 片。'},{b:'橫的分成 3 份',v:area(2,1,3,0,1),m:'整張紙都平分成 3 份。'},{b:'黃色裡的 1 份塗紅色',v:area(2,1,3,1,2),m:'紅色就是弟弟吃的。'}]}),
+  Q({q:'整片一共分成幾格？',w:26,v:area(2,1,3,1,2),o:[3,5,6],a:6,y:'全部有 6 格，每格一樣大。',n:'黃色、白色的格子都要數。'}),
+  Q({q:'弟弟吃了整片的幾分之幾？',w:26,v:area(2,1,3,1,2),o:[F(1,3),F(1,6),F(1,2)],big:1,a:F(1,6),y:F(1,2)+' × '+F(1,3)+' ＝ '+F(1,6),n:'紅色 1 格，全部 6 格。'})]),n:['每位學生拿一張色紙，跟著畫面一起摺、一起塗。','容易錯：只看黃色的 3 格，答成 1/3。提醒「整片」要數全部。','答案：1/6。課本 2-2']},
+{t:'找到規則',m:2,k:'分數乘分數：上乘上，下乘下',f:seq([
+  Q({q:F(3,4)+' × '+F(1,2)+'，先算上面：3 × 1 ＝ ？',w:26,v:area(4,3,2,1,2),o:[3,4,6],a:3,y:'紅色有 3 格，寫在上面。',n:'數一數紅色有幾格。'}),
+  Q({q:'再算下面：4 × 2 ＝ ？',w:26,v:area(4,3,2,1,2),v2:area(4,3,2,1,2)+eqn(F(3,4)+' × '+F(1,2)+' ＝ '+F(3,8)),o:[6,8,2],a:8,y:'全部有 8 格，寫在下面。答案是 '+F(3,8),n:'數一數全部有幾格。'})]),n:['請學生用手指著上面和下面，邊唸邊算。','答案：3/8。課本 2-2']},
+{t:'變大還是變小',m:3,k:'乘比 1 小的數變小，乘 1 一樣，乘比 1 大的數變大',f:seq([size(F(1,2),6,'1/2'),size('1',12,'1'),size(F(3,2),18,'3/2')]),n:['手勢：變大張開手，一樣手平放，變小縮起來。','先判斷再看圖，不必先算。答案：6、12、18。課本 2-3']},
+{t:'平分給兩人',m:3,k:'÷ 2 就是 × '+F(1,2),kt:'除以2，就是乘二分之一',f:seq([
+  stages({q:F(1,3)+' 片，平分給 2 個人。',w:26,v:area(3,1,1,0,1),S:[{b:'平分成 2 份',v:area(3,1,2,1,2),m:'一個人拿紅色的 1 份。'}]}),
+  Q({q:'一個人拿整片的幾分之幾？',w:26,v:area(3,1,2,1,2),v2:area(3,1,2,1,2)+eqn(F(1,3)+' ÷ 2 ＝ '+F(1,3)+' × '+F(1,2)+' ＝ '+F(1,6)),o:[F(1,2),F(1,5),F(1,6)],big:1,a:F(1,6),y:'紅色 1 格，全部 6 格，是 '+F(1,6),n:'全部有幾格？3 × 2。'}),
+  Q({q:F(4,5)+' 片平分給 2 個人。4 份分成 2 堆，一人拿幾份？',w:26,v:area(5,4,1,0,1),v2:area(5,4,1,0,1)+eqn(F(4,5)+' ÷ 2 ＝ '+F(4,10)+' ＝ '+F(2,5)),o:[F(1,5),F(2,5),F(4,5)],big:1,a:F(2,5),y:'一人 2 份，是 '+F(2,5)+'。用 '+F(4,5)+' × '+F(1,2)+' 算是 '+F(4,10)+'，一樣大。',n:'黃色有 4 份，分成 2 堆。'})]),n:['先看圖，再帶出「除以 2 就是乘 1/2」。','4/10 和 2/5 一樣大，答哪一個都對。課本 2-4']},
+{t:'總整理',m:2,k:'先分，再拿',f:recap({q:'先說答案，再翻牌！',Q:[['12 的 '+F(3,4)+' 是多少？','9','12 ÷ 4 × 3'],[M(1,1,2)+' 換成假分數','<span>'+F(3,2)+'</span>','3 個 '+F(1,2)],[F(1,2)+' × '+F(1,3),F(1,6),'上乘上，下乘下'],['乘比 1 小的數，會怎樣？','變小','乘比 1 大的數會變大'],[F(1,3)+' ÷ 2',F(1,6),'÷ 2 就是 × '+F(1,2)],[F(3,4)+' × '+F(1,2),F(3,8),'3 × 1，4 × 2']]}),n:['一組選一張牌，先說答案再翻。','可以請學生回家和家人分一片吐司，說說看是幾分之幾。']}
+]};
+})();
+/* 第 3 單元 方塊世界建築師：長方體與正方體的體積 */
+(function(){
+var W='#E0A458',GR='#6FAE57',ST='#8FA6B2',BL='#5BA3D0';
+var house=function(n,o){return iso(cubes(4,2,3,W).slice(0,n),o);};
+var ghost=function(n){return iso([[0,0,0,4,2,3,'ghost']].concat(cubes(4,2,3,W).slice(0,n)),{T:dims(4,2,3)});};
+var L1=[[0,0,0,4,2,1,W]],L2=[[0,0,1,2,2,1,GR]];
+var meter=function(on,a){var e=[['M90 260H250','90','長'],['M250 260L306 218','306','寬'],['M90 260V100','90','高']];return svg(512,300,P('M90 100H250V260H90z','#CDE8F6',INK)+P('M90 100L146 58H306L250 100z','#E6F4FB',INK)+P('M250 260V100L306 58V218z','#A9D3E8',INK)+person(368,44,5.4,'#C4562F')+T(422,284,'同學 140 公分',17)+
+  (a?e.map(function(x){return P(x[0],'','stroke="#E0368C" stroke-width="9" stroke-linecap="round" opacity="'+(on?1:.28)+'" data-k="1"');}).join(''):'')+(on?T(170,288,'1 公尺',20)+T(318,258,'1 公尺',20)+T(48,185,'1 公尺',20):''));};
+var whole='<div style="width:100%">'+iso([[0,0,0,4,2,1,W],[0,0,1,2,2,1,W]],{T:[[2,0,0,'4',0,24],[4,1,0,'2',22,14],[0,0,1,'2',-18,6],[1,0,2,'2',0,-24],[3.4,0,1.5,'1',34,6],[4,0,1.5,'',0,0]]})+'</div>';
+UNITS[3]={name:'長方體與正方體的體積',theme:'方塊世界建築師',wall:'#2F6B3A',wall2:'#20502A',bg:'#D8EEF8',ic:iso(cubes(3,2,2,W)),S:[
+{t:'接到訂單',m:1,k:'今天要學：不用一個一個數，也知道有幾塊',f:open({q:'客人送來一張設計圖。打開看看！',tap:'打開設計圖',v:iso([[0,0,0,4,2,3,'ghost']],{T:dims(4,2,3)}),v2:house(24,{T:dims(4,2,3)}),w:28,q2:'蓋這棟方塊屋，要幾塊方塊？',o:['9 塊','12 塊','24 塊']}),n:['先讓學生自由猜，不公布答案。','按下按鈕後，計時自動開始。']},
+{t:'一層一層蓋',m:4,k:'長方體體積 ＝ 長 × 寬 × 高',f:seq([
+  adder({q:'先鋪地板。每按一次，放 1 排，1 排有 4 塊。',w:30,max:2,label:'放 1 排',draw:function(n){return ghost(n*4);},say:function(n){return n*4+' 塊';},y:'一排 4 塊，有 2 排：4 × 2 ＝ 8 塊。這是一層。'}),
+  adder({q:'一層一層往上蓋，蓋到 3 層。',w:30,from:1,max:3,label:'蓋 1 層',draw:function(n){return ghost(n*8);},say:function(n){return n+' 層，'+n*8+' 塊';},y:function(){return '3 層：8 × 3 ＝ 24 塊。'+gs('24 塊');}}),
+  Q({q:'4 × 2 × 3，「4 × 2」算的是什麼？',w:30,v:house(24,{T:dims(4,2,3)}),o:['一層有幾塊','有幾層','全部有幾塊'],a:'一層有幾塊',y:'長 × 寬是一層，再乘高，就是全部。4 × 2 × 3 ＝ 24 立方公分。',n:'想一想：鋪地板時，算了什麼？'})]),n:['每組用 24 個 1 立方公分的積木，跟著畫面一起蓋。','請學生指出長、寬、高。答案：24。課本 3-1']},
+{t:'蓋方塊塔',m:2,k:'正方體體積 ＝ 邊長 × 邊長 × 邊長',f:seq([
+  adder({q:'這座塔每一邊都是 2 公分。蓋到 2 層。',w:22,max:2,label:'蓋 1 層',draw:function(n){return iso([[0,0,0,2,2,2,'ghost']].concat(cubes(2,2,n,BL)),{T:dims(2,2,2)});},say:function(n){return n*4+' 塊';},y:'每一邊都一樣長，這是正方體。'}),
+  Q({q:'2 × 2 × 2 ＝ ？',w:22,v:iso(cubes(2,2,2,BL),{T:dims(2,2,2)}),o:[6,8,4],a:8,y:'2 × 2 ＝ 4，4 × 2 ＝ 8 立方公分。',n:'先算 2 × 2 ＝ 4，再乘 2。不是 2 ＋ 2 ＋ 2。'})]),n:['常見錯誤：把 2 × 2 × 2 算成 6。','答案：8 立方公分。課本 3-1']},
+{t:'真實大小的方塊',m:3,k:'邊長 1 公尺的正方體，體積是 1 立方公尺',f:seq([
+  taps({q:'這個大方塊每一邊都是 1 公尺。點長、寬、高三條粉紅色的邊。',w:34,v:meter(0,1),v2:meter(1,1).replace(/data-k="1"/g,''),y:'長、寬、高都是 1 公尺，體積是 1 立方公尺。'}),
+  Q({q:'哪一個東西，大約有 1 立方公尺那麼大？',w:34,v:meter(1,0),o:['一塊橡皮擦','一個大冰箱紙箱','一個水杯'],a:'一個大冰箱紙箱',y:'大冰箱的紙箱，大約就是 1 立方公尺。',n:'想一想，要幾個同學才圍得起來？'})]),n:['先在地上貼出邊長 1 公尺的正方形，再請幾位同學手牽手圍出 1 立方公尺。','課本 3-2']},
+{t:'要多少小方塊',m:2,k:'1 立方公尺 ＝ 1000000 立方公分',f:seq([
+  stages({q:'1 公尺是 100 公分。用 1 立方公分的小方塊，排滿 1 立方公尺。',v:eqn('長可以排 100 個'),S:[{b:'鋪滿一層',v:eqn('100 × 100 ＝ 10000'),m:'一層有 10000 個。'},{b:'疊 100 層',v:eqn('100 × 100 × 100 ＝ 1000000'),m:'全部有 1000000 個，就是一百萬個！'}]}),
+  taps({q:'1 的後面有幾個 0？一個一個點。',v:'<div class="row" style="gap:.3rem;padding-bottom:1.5rem"><span class="one num">1</span>'+bars(6,function(){return '<span class="zero num" data-k="1" style="display:grid;place-items:center">0</span>';})+'</div>',on:function(k,p,t){t.classList.add('on');t.append(h('<small>'+k+'</small>'));},say:function(k){return k+' 個';},y:'有 6 個 0。1 立方公尺 ＝ 1000000 立方公分。'})]),n:['只要記得 6 個 0，不必算很大的乘法。','課本 3-2']},
+{t:'單位不一樣',m:2,k:'先換成一樣的單位再算',f:seq([
+  taps({q:'倉庫長 200 公分、寬 3 公尺、高 1 公尺。哪一個單位不一樣？點它。',v:'<div class="row"><button class="btn bigb" data-k="1">長 200 公分</button><button class="btn bigb" data-k="0">寬 3 公尺</button><button class="btn bigb" data-k="0">高 1 公尺</button></div>',n:'另外兩個都是公尺。',y:'只有長是「公分」，要先換。'}),
+  Q({q:'200 公分是幾公尺？',v:eqn('100 公分 ＝ 1 公尺'),v2:eqn('200 公分 ＝ 2 公尺'),o:['2 公尺','20 公尺','200 公尺'],a:'2 公尺',y:'200 公分有 2 個 100 公分，是 2 公尺。',n:'100 公分是 1 公尺，200 公分呢？'}),
+  Q({q:'2 × 3 × 1 ＝ ？ 立方公尺',w:24,v:iso(cubes(2,3,1,ST),{T:dims(2,3,1,' 公尺')}),o:[5,6,600],a:6,y:'倉庫的體積是 6 立方公尺。',n:'2 × 3 ＝ 6，再乘 1。'})]),n:['常見錯誤：直接算 200 × 3 × 1。','答案：6 立方公尺。課本 3-2']},
+{t:'樓梯屋：切開',m:2,k:'切開 → 一塊一塊算 → 加起來',f:seq([
+  stages({q:'樓梯屋不是長方體。把它切成兩塊長方體。',w:28,v:iso([[0,0,0,4,2,1,W],[0,0,1,2,2,1,W]]),S:[{b:'橫的切一刀',v:iso(L1.concat([[0,0,1.7,2,2,1,GR]]),{T:[[2,0,0,'4 × 2 × 1',0,26],[1,0,1.7,'2 × 2 × 1',150,-12]]}),m:'下面一塊、上面一塊，都是長方體。'}]}),
+  Q({q:'下面 4 × 2 × 1 ＝ 8，上面 2 × 2 × 1 ＝ 4。全部是多少？',w:28,v:iso(L1.concat([[0,0,1.7,2,2,1,GR]]),{T:[[2,0,.5,'8',0,8],[1,0,2.2,'4',0,8]]}),v2:iso(L1.concat(L2)),o:[4,12,32],a:12,y:'切開就相加：8 ＋ 4 ＝ 12 立方公分。',n:'兩塊合起來，用加的。'})]),n:['答案：12 立方公分。下一頁會用另一種方法算同一棟。課本 3-3']},
+{t:'樓梯屋：補滿',m:2,k:'補滿 → 算一大塊 → 減掉',f:seq([
+  stages({q:'同一棟樓梯屋，這次把缺的地方補滿。',w:28,v:iso(L1.concat(L2)),S:[{b:'補滿它',v:iso(L1.concat(L2,[[2,0,1,2,2,1,'ghost']]),{T:dims(4,2,2)}),m:'變成一個大長方體：4 × 2 × 2 ＝ 16。'}]}),
+  Q({q:'大長方體是 16，補上去的是 2 × 2 × 1 ＝ 4。樓梯屋是多少？',w:28,v:iso(L1.concat(L2,[[2,0,1,2,2,1,'ghost']]),{T:[[3,0,1.5,'4',0,8]]}),v2:iso(L1.concat(L2)),o:[12,20,16],a:12,y:'補滿就相減：16 − 4 ＝ 12 立方公分，和切開的答案一樣！',n:'補上去的不是我們的，要減掉。'})]),n:['比較兩種方法：切開用加，補滿用減，答案一樣。','課本 3-3']},
+{t:'總整理',m:2,k:'切開就加，補滿就減',f:recap({q:'先說答案，再翻牌！',Q:[['長方體體積怎麼算？','長 × 寬 × 高','先算一層，再乘層數'],['每邊 2 公分的正方體','8 立方公分','2 × 2 × 2'],['每邊 1 公尺的正方體','1 立方公尺',''],['1 立方公尺是幾立方公分？','1000000','6 個 0'],['單位不一樣怎麼辦？','先換成一樣','再算'],['樓梯屋切開後，要加還是減？','加','補滿才用減']]}),n:['一組選一張牌，先說答案再翻。']}
+]};
+})();
+/* 第 4 單元 小小飲料店：小數 */
+(function(){
+var cup=function(x,n,c,t,o){o=o||{};return '<g transform="translate('+x+' 0)">'+R(4,196-18*n,92,18*n+(n?2:0),c)+bars(10,function(i){return P('M4 '+(196-18*(i+1))+'h'+(i===4||i===9?34:20),'','stroke="#17323A" stroke-width="2"');})+P('M0 8V188q0 12 12 12H88q12 0 12-12V8','','stroke="#17323A" stroke-width="4"')+T(-20,22,o.top===undefined?'1':o.top,17)+T(50,226,t||'',18)+'</g>';};
+var MK='#C99A6B',JU='#F28C38';
+var cups=function(L,w){return svg(w||L.length*170+20,236,L.map(function(a,i){return cup(50+i*170,a[0],a[1]||MK,a[2]);}).join(''),36);};
+var shop=function(o){return svg(360,210,R(30,70,300,130,'#FFF3DC',INK)+(o?R(50,92,260,70,'#5B3A2A')+[0,1].map(function(i){return '<g transform="translate('+(110+i*90)+' 98)">'+P('M0 6h46l-6 56H6z',MK,INK)+R(-4,0,54,8,'#fff',INK)+P('M28 0L34-22','','stroke="#C4304A" stroke-width="5"')+'</g>';}).join(''):bars(6,function(i){return R(50,92+i*12,260,10,'#B9C4C8');}))+bars(6,function(i){return P('M'+(20+i*53.4)+' 30h53.4v40q-26.7 26-53.4 0z',i%2?'#fff':'#D9436A',INK);})+R(40,162,280,14,'#A0623A',INK));};
+var hund=function(st){return area(10,3,10,5,st,{W:240,H:240});};
+var ten10=function(n,g){var o='';for(var i=0;i<n;i++)o+=R((i%10)*26+Math.floor((i%10)/(g||99))*14,Math.floor(i/10)*34,22,28,JU,'rx="4" '+INK);return o;};
+var sz=function(t,n,a,y){return Q({q:'一杯用 0.3 公升牛奶，做 '+t+' 杯。牛奶用得比 0.3 多，還是少？',v:cups([[3,MK,'1 杯'],[0,MK,t+' 杯']]),v2:cups([[3,MK,'1 杯'],[n,MK,t+' 杯']]),w:26,o:['變多','一樣','變少'],a:a,y:y,n:'看乘的數，和 1 比一比。',nx:'下一個'});};
+UNITS[4]={name:'小數',theme:'小小飲料店',wall:'#A8325A',wall2:'#7F2242',bg:'#FFE3EA',ic:shop(1),S:[
+{t:'飲料店開張',m:1,k:'今天要學：小數點要點在哪裡',f:open({q:'拉開鐵門，準備開店！',tap:'拉開鐵門',v:shop(0),v2:shop(1),w:30,q2:'一杯奶茶用 0.3 公升牛奶，客人點 2 杯。要準備多少牛奶？',o:['6 公升','0.6 公升','0.06 公升']}),n:['先讓學生自由猜，不公布答案，下一頁倒倒看。','按下按鈕後，計時自動開始。']},
+{t:'做 2 杯',m:2,k:'小數 × 整數：先當整數乘，再點小數點',f:seq([
+  adder({q:'每格是 0.1 公升。倒 2 次，每次 0.3 公升。',w:14,max:2,label:'倒 0.3 公升',draw:function(n){return cups([[n*3,MK,'']]);},say:function(n){return n*3+' 格，是 0.'+n*3+' 公升';},y:function(){return '6 個 0.1 是 0.6 公升。'+gs('0.6 公升');}}),
+  Q({q:'每杯加 0.002 公斤茶粉，3 杯要多少？先算 2 × 3 ＝ 6。',v:eqn('0.002 × 3 ＝ ？'),v2:eqn('0.002 × 3 ＝ 0.006'),o:['0.06','0.006','0.6'],a:'0.006',y:'0.002 有 3 位小數，答案也有 3 位。',n:'數一數，0.002 的小數點右邊有幾位？'})]),n:['先算整數，再看小數有幾位。','答案：0.6、0.006。課本 4-1']},
+{t:'加糖漿',m:2,k:'整數 × 小數：做法一樣，小數有幾位，答案就有幾位',f:seq([
+  Q({q:'1 公升茶加 5 匙糖漿，0.7 公升要加幾匙？先當整數算：5 × 7。',v:eqn('5 × 0.7'),o:[12,35,30],a:35,y:'5 × 7 ＝ 35。再來點小數點。',n:'五七？背九九：5、10、15、20、25、30、35。'}),
+  Q({q:'0.7 有 1 位小數。所以 5 × 0.7 ＝ ？',v:eqn('5 × 7 ＝ 35'),v2:eqn('5 × 0.7 ＝ 3.5'),o:['0.35','3.5','35'],a:'3.5',y:'答案有 1 位小數，是 3.5 匙。',n:'答案要有 1 位小數，數一數小數點右邊有幾位。'})]),n:['請學生說出理由：0.7 有 1 位小數，所以答案也有 1 位。','答案：3.5 匙。課本 4-2']},
+{t:'只要半杯',m:3,k:'小數 × 小數：兩個數的小數位數加起來',f:seq([
+  stages({q:'客人只要半杯：0.3 公升的 0.5 倍。大正方形是 1，分成 100 格。',w:18,v:area(10,0,10,0,1,{W:240,H:240}),S:[{b:'0.3：直的塗 3 排',v:hund(1),m:'黃色是 0.3。'},{b:'0.5 倍：橫的取 5 排',v:hund(2),m:'紅色就是半杯。'}]}),
+  Q({q:'紅色有幾格？一排 3 格，有 5 排。',w:18,v:hund(2),o:[8,15,35],a:15,y:'3 × 5 ＝ 15 格，是 100 格裡的 15 格。',n:'3 格、6 格、9 格、12 格⋯⋯'}),
+  Q({q:'0.3 有 1 位，0.5 有 1 位。0.3 × 0.5 ＝ ？',v:eqn('1 位 ＋ 1 位 ＝ 2 位'),v2:eqn('0.3 × 0.5 ＝ 0.15'),o:['1.5','0.15','15'],a:'0.15',y:'答案有 2 位小數，是 0.15 公升。',n:'答案要有 2 位小數。'})]),n:['每一格是 0.01。學生可以在 100 格方格紙上跟著塗。','答案：0.15 公升。課本 4-3']},
+{t:'變多還是變少',m:2,k:'乘比 1 小的數變小，乘比 1 大的數變大',f:seq([sz('0.5',1.5,'變少','0.5 比 1 小，變少：0.3 × 0.5 ＝ 0.15'),sz('1',3,'一樣','乘 1，一樣是 0.3'),sz('2',6,'變多','2 比 1 大，變多：0.3 × 2 ＝ 0.6')]),n:['先比手勢再點。和第 2 單元「分數」的規則一樣。','課本 4-3']},
+{t:'平分果汁',m:2,k:'小數 ÷ 整數：答案的小數點和原來的對齊',f:seq([
+  stages({q:'0.6 公升果汁，平分成 2 杯。',w:30,v:cups([[6,JU,'0.6'],[0,JU,'甲'],[0,JU,'乙']]),S:[{b:'平分',v:cups([[0,JU,''],[3,JU,'甲'],[3,JU,'乙']]),m:'6 個 0.1 分成 2 份，每份 3 個 0.1。'}]}),
+  Q({q:'0.6 ÷ 2 ＝ ？',v:eqn('0.6 ÷ 2'),v2:eqn('0.6 ÷ 2 ＝ 0.3'),o:['3','0.3','0.03'],a:'0.3',y:'3 個 0.1 是 0.3 公升。小數點對齊！',n:'每杯有 3 個 0.1。'})]),n:['答案：0.3 公升。課本 4-4']},
+{t:'不夠分怎麼辦',m:2,k:'不夠除就補 0；分數變小數：分子 ÷ 分母',f:seq([
+  stages({q:'3 公升平分給 5 人，每人分不到 1 公升。怎麼辦？',w:30,v:cups([[10,JU,''],[10,JU,''],[10,JU,'']]),S:[{b:'換成 0.1 公升',v:svg(274,100,ten10(30)),m:'3 公升是 30 個 0.1 公升。'},{b:'平分給 5 人',v:svg(330,48,bars(5,function(i){return '<g transform="translate('+i*66+' 4)">'+bars(6,function(j){return R(4+(j%3)*18,Math.floor(j/3)*20,15,17,JU,'rx="3" '+INK);})+'</g>';})),m:'30 ÷ 5 ＝ 6，每人 6 個 0.1。'}]}),
+  Q({q:'每人幾公升？ 3 ÷ 5 ＝ ？',v:eqn('3 ÷ 5 ＝ '+F(3,5)),v2:eqn('3 ÷ 5 ＝ '+F(3,5)+' ＝ 0.6'),o:['0.6','6','1.6'],a:'0.6',y:'6 個 0.1 是 0.6 公升。'+F(3,5)+' 變成小數也是 0.6。',n:'每人有 6 個 0.1。'})]),n:['直式記法：商先寫 0 和小數點，3 補 0 變 30，再除以 5。','答案：0.6 公升。課本 4-4']},
+{t:'分不完',m:2,k:'除不盡，用四捨五入取概數',f:seq([
+  taps({q:'2 公升平分給 3 人：2 ÷ 3 ＝ 0.6666⋯。要取到小數第二位，看哪一位？點它。',v:'<div class="row num" style="font-size:3rem;gap:.2rem"><span>0.</span>'+[0,1,2,3].map(function(i){return '<button class="zero num" data-k="'+(i===2?1:0)+'" data-m="'+(i===3?'只要看第三位就好。':'這位要留下來，要看它的下一位。')+'">6</button>';}).join('')+'<span>⋯</span></div>',y:'對，看小數第三位。'}),
+  Q({q:'第三位是 6。要捨去，還是進位？',v:eqn('0.66<span style="color:#C9361F">6</span>⋯'),v2:eqn('2 ÷ 3 大約是 0.67'),o:['捨去','進位'],a:'進位',y:'6 比 5 大，進位：0.66 變成 0.67 公升。',n:'0 到 4 捨去，5 到 9 進位。'})]),n:['口訣：要取到哪一位，就看它的下一位。','答案：大約 0.67 公升。課本 4-4']},
+{t:'小數點跳跳',m:2,k:'× 10 往右跳 1 位；÷ 10 或 × 0.1 往左跳 1 位',f:seq([
+  dotJump({q:'0.35 × 10，變大。小數點往哪邊跳？',d:'0350',at:1,to:2,n:'乘 10 會變大，往右跳。',y:'0.35 × 10 ＝ 3.5'}),
+  dotJump({q:'3.5 ÷ 10，變小。小數點往哪邊跳？',d:'0350',at:2,to:1,n:'除以 10 會變小，往左跳。',y:'3.5 ÷ 10 ＝ 0.35'}),
+  dotJump({q:'35 × 0.1，變大還是變小？',d:'0350',at:3,to:2,n:'乘 0.1 會變小，往左跳。',y:'35 × 0.1 ＝ 3.5'}),
+  dotJump({q:'0.35 × 100，要跳幾位？',d:'0350',at:1,to:3,n:'乘 100 會變大，往右跳。',y:'0.35 × 100 ＝ 35，100 有 2 個 0，跳 2 位。'})]),n:['先問：變大還是變小？變大往右，變小往左。','課本 4-1、4-2、4-4']},
+{t:'總整理',m:2,k:'先當整數算，再點小數點',f:recap({q:'先說答案，再翻牌！',Q:[['0.3 × 2','0.6','先算 3 × 2'],['5 × 0.7','3.5','先算 5 × 7'],['0.3 × 0.5','0.15','1 位加 1 位是 2 位'],['0.6 ÷ 2','0.3','小數點對齊'],['3 ÷ 5','0.6','補 0 變 30 再除'],['0.35 × 10','3.5','往右跳 1 位']]}),n:['一組選一張牌，先說答案再翻。']}
+]};
+})();
+/* 第 5 單元 過橋大挑戰：生活中的大單位 */
+(function(){
+var truck=function(c,t,s){return '<g>'+R(0,0,96,44,c,'rx="4" '+INK)+P('M98 12h26l16 18v14H98z',c,INK)+R(104,17,17,13,'#DDF1F8',INK)+[24,72,120].map(function(x){return '<circle cx="'+x+'" cy="47" r="10" fill="#333" stroke="#fff" stroke-width="3"/>';}).join('')+T(48,29,t,s||17,'style="fill:#fff"')+'</g>';};
+var scene=function(tr,cls,up){return svg(520,210,R(0,0,520,210,'#DFF1F8')+P('M0 210V130H150L175 210z M520 210V130H370L345 210z','#7DAA62')+R(165,190,190,20,'#6DB4D6')+R(140,124,240,14,'#8A6A4B',INK)+P('M150 138v50M370 138v50M200 138l-30 40M320 138l30 40','','stroke="#8A6A4B" stroke-width="7"')+
+  '<g transform="translate(118 0)">'+R(-3,60,6,64,'#667')+'<circle cx="0" cy="42" r="30" fill="#fff" stroke="#D23B2A" stroke-width="8"/>'+T(0,40,'限重',13)+T(0,56,'5 公噸',13)+'</g><g transform="translate(400 124) rotate('+(up?70:0)+')">'+R(-245,-34,245,8,'#F6BE2C',INK)+'</g>'+R(396,84,9,40,'#667')+(tr?'<g transform="translate('+(cls==='stop'?0:190)+' 68)"><g class="'+(cls==='go'?'drive':'')+'"'+(cls==='stop'?' transform="translate(6 0) scale(.75) translate(0 18)"':'')+'>'+tr+'</g></g>':''),38);};
+var people=function(n){return svg(520,190,bars(25,function(i){return person(8+(i%13)*39,8+Math.floor(i/13)*52,1.05,i<n?['#2E7FB8','#C4562F','#7D55A8'][i%3]:'#E1E8EA').replace('#F3C79B',i<n?'#F3C79B':'#E1E8EA');})+R(110,122,300,22,'#8FA6B2',INK)+R(180,144,160,40,'#17323A','rx="6"')+T(260,173,n*40+' 公斤',26,'style="fill:#F6BE2C"'),34);};
+/* 10×10 的大正方形，已經排好 n 排；c 是小格顏色 */
+var field=function(n,c,side,cell){var o='';for(var r=0;r<n;r++)for(var k=0;k<10;k++)o+=R(k*22,198-r*22,22,22,c,'stroke="#fff" stroke-width="1.2"');return svg(430,262,'<g transform="translate(95 6)">'+R(0,0,220,220,'#EEF4E6',INK)+o+R(0,198,22,22,'#F6BE2C',INK)+R(0,0,220,220,'none',INK)+T(110,246,side,18)+'<text x="232" y="214" font-size="16">← 黃色 1 格是</text><text x="246" y="234" font-size="16">'+cell+'</text></g>',36).replace('viewBox="0 0 430','viewBox="0 0 470');};
+var guard=function(name,c,w,pass,y,extra){return Q({q:name+'。可以過橋嗎？',v:scene(truck(c,w,w.length>6?14:17),'stop',0),v2:pass?scene(truck(c,w,w.length>6?14:17),'go',1):0,w:36,o:['可以過','不能過'],a:pass?'可以過':'不能過',y:y,n:extra||'和限重 5 公噸比一比。',nx:'下一輛車'});};
+var U4=['平方公尺','公畝','公頃','平方公里'],CL=['#BFE3B4','#8CC97A','#5FA957','#3E7F43'];
+var stairs=function(at,t){return svg(560,266,'<g transform="translate(0 36)">'+U4.map(function(u,i){return R(i*135+10,175-i*42,135,55+i*42,CL[i],INK)+T(i*135+77,200-i*42,u,19,i===3?'style="fill:#fff"':'');}).join('')+person(at*135+66,121-at*42,1.3,'#C4562F')+(t?R(at*135+(at>1?-130:100),108-at*42+(at>1?0:-46),at>1?180:170,36,'#fff','rx="8" '+INK)+T(at*135+(at>1?-40:185),133-at*42+(at>1?0:-46),t,19):'')+'</g>',38);};
+var step=function(o){return function(next){ask(o.q);var at=o.at,to=o.to,p=pic(stairs(at,o.a),38),fin=0,r=h('<div class="row"></div>');
+  var mk=function(t,d){var b=btn(t,'main',function(){if(fin)return;if(at+d!==to)return bad(b,o.n);fin=1;U_._ok=D_._ok=0;r.remove();p.innerHTML=stairs(to,o.b);good(o.y);next(o.nx||'下一題');});if(at+d===to)ok(b);else b._no=1;return b;};
+  var U_=mk('往上 1 階：去掉 2 個 0',1),D_=mk('往下 1 階：補 2 個 0',-1);r.append(D_,U_);act.append(r);};};
+var UP={
+ '大象':svg(260,170,P('M50 150V85q0-50 60-55h50q14-22 44-14 34 10 30 52-2 22 6 46 4 14-8 14-14-2-14-24l-2-24q-10 14-24 12v68h-30v-34H92v34z','#9AA8B0',INK)+'<circle cx="208" cy="48" r="4"/>'+P('M160 34q-14 40 20 52 16-22 8-52z','#B6C2C8',INK)),
+ '教室':svg(260,170,R(10,10,240,150,'#F6E7C8',INK)+R(50,26,160,62,'#2F6B4F',INK)+T(130,64,'5 ＋ 3 ＝ 8',22,'style="fill:#fff"')+[40,110,180].map(function(x){return R(x,112,44,12,'#B9743C',INK)+P('M'+(x+6)+' 124v28M'+(x+38)+' 124v28','',INK);}).join('')),
+ '學校':svg(300,170,R(0,130,300,40,'#8CC97A')+R(30,60,240,72,'#F2C9A0',INK)+R(120,30,60,102,'#E9A56B',INK)+P('M112 32L150 4 188 32z','#C4304A',INK)+'<circle cx="150" cy="54" r="13" fill="#fff" stroke="#17323A" stroke-width="2.5"/>'+P('M150 54v-8M150 54h6','',INK)+R(138,98,24,34,'#6B3A2A',INK)+[44,80,196,232].map(function(x){return R(x,78,24,24,'#CDE8F6',INK);}).join('')),
+ '城市':svg(300,170,R(0,0,300,170,'#DFF1F8')+[[10,70,40],[56,40,34],[96,90,44],[190,60,38],[234,84,50]].map(function(b,i){return R(b[0],b[1],b[2],170-b[1],['#8FA6B2','#6E8CA0','#A9B9C2'][i%3],INK);}).join('')+P('M150 170V44h6l4-34 4 34h6v126z','#3E7F93',INK)+R(0,156,300,14,'#7DAA62'))};
+var pickUnit=function(v,q,o,a,y,n){return Q({q:q,v:UP[v],w:20,o:o,a:a,y:y,n:n,nx:'下一個'});};
+UNITS[5]={name:'生活中的大單位',theme:'過橋大挑戰',wall:'#24527A',wall2:'#183B5A',bg:'#DFF1F8',ic:svg(150,66,'<g transform="translate(6 4)">'+truck('#C4562F','3 公噸')+'</g>'),S:[
+{t:'橋前的標誌',m:1,k:'今天要學：很重、很大的東西，要用大單位',f:open({q:'我們要開車過橋去農場。橋頭有一個標誌！',tap:'升起柵欄',v:scene('','',0),v2:scene('','',1),w:36,q2:'標誌寫「限重 5 公噸」。1 公噸是幾公斤？猜猜看。',o:['10 公斤','100 公斤','1000 公斤']}),n:['先解釋「限重」：超過 5 公噸就不能過，剛好 5 公噸可以過。','按下按鈕後，計時自動開始。']},
+{t:'用同學來比',m:3,k:'1 公噸 ＝ 1000 公斤',f:seq([
+  adder({q:'一個同學大約 40 公斤。每次請 5 個人站上大磅秤，看看幾個人是 1 公噸？',w:38,max:25,by:[5],label:['再站 5 人'],draw:people,say:function(n){return n+' 人，'+n*40+' 公斤';},y:function(){return '25 個同學，1000 公斤，就是 1 公噸！'+gs('1000 公斤');}})]),n:['可以算算看：班上幾個人合起來是多少公斤？','40 公斤是課本的大約數。課本 5-1']},
+{t:'當守橋人',m:3,k:'公噸換公斤補 3 個 0，公斤換公噸去掉 3 個 0',f:seq([
+  guard('小貨車重 3 公噸','#C4562F','3 公噸',1,'3 公噸比 5 公噸輕，可以過！3 公噸也是 3000 公斤。'),
+  guard('推土機重 10 公噸','#B8860B','10 公噸',0,'10 公噸超過 5 公噸，不能過。'),
+  Q({q:'卡車重 7000 公斤。先換成公噸：去掉 3 個 0。',v:svg(150,66,'<g transform="translate(6 4)">'+truck('#6A4FA0','7000 公斤',15)+'</g>',24),w:22,o:['7 公噸','70 公噸','700 公噸'],a:'7 公噸',y:'7000 公斤有 7 個 1000 公斤，是 7 公噸。',n:'1000 公斤是 1 公噸，7000 公斤呢？'}),
+  guard('卡車重 7 公噸','#6A4FA0','7 公噸',0,'7 公噸超過 5 公噸，不能過。')]),n:['請學生舉牌或比 O、X，再點答案。','小貨車、推土機的重量是課本的大約數。課本 5-1']},
+{t:'小菜園',m:3,k:'邊長 10 公尺的正方形，面積是 1 公畝',f:seq([
+  adder({q:'過橋了！菜園每邊 10 公尺。一排種 10 格，每格 1 平方公尺。',w:30,max:10,label:'種 1 排',draw:function(n){return field(n,CL[0],'10 公尺','1 平方公尺');},say:function(n){return n+' 排，'+n*10+' 平方公尺';},y:'10 × 10 ＝ 100 平方公尺，這就是 1 公畝。'})]),n:['1 平方公尺大約是一張方桌的大小，先用膠帶貼給學生看。','1 公畝 ＝ 100 平方公尺。課本 5-2']},
+{t:'大農場',m:2,k:'邊長 100 公尺的正方形，面積是 1 公頃',f:seq([
+  adder({q:'農場每邊 100 公尺。剛才的菜園（1 公畝）變成 1 小格！',w:30,max:10,label:'排 1 排菜園',draw:function(n){return field(n,CL[1],'100 公尺','1 公畝');},say:function(n){return n+' 排，'+n*10+' 公畝';},y:'100 塊菜園，100 公畝就是 1 公頃。'}),
+  Q({q:'1 公頃有 100 公畝，1 公畝有 100 平方公尺。1 公頃是幾平方公尺？',v:eqn('100 × 100'),v2:eqn('1 公頃 ＝ 10000 平方公尺'),o:['100','1000','10000'],a:'10000',y:'100 × 100 ＝ 10000 平方公尺，有 4 個 0。',n:'兩個 100 相乘，共有 4 個 0。'})]),n:['1 公頃比一個標準足球場（大約 0.7 公頃）大一點。','課本 5-2']},
+{t:'從空中看',m:2,k:'邊長 1 公里的正方形，面積是 1 平方公里',f:seq([
+  adder({q:'空拍機飛得更高！每邊 1000 公尺，就是 1 公里。農場（1 公頃）又變成 1 小格。',w:30,max:10,label:'排 1 排農場',draw:function(n){return field(n,CL[2],'1 公里','1 公頃');},say:function(n){return n+' 排，'+n*10+' 公頃';},y:'100 塊農場，100 公頃就是 1 平方公里。'})]),n:['1 平方公里 ＝ 100 公頃 ＝ 1000000 平方公尺（6 個 0）。','課本 5-2']},
+{t:'單位樓梯',m:2,k:'面積單位差 1 階，就是 100 倍',f:seq([
+  step({q:'3 公頃是幾公畝？要往下還是往上走 1 階？',at:2,to:1,a:'3 公頃',b:'300 公畝',n:'公畝在公頃的下面一階。',y:'往下走，補 2 個 0：3 公頃 ＝ 300 公畝。'}),
+  step({q:'500 公畝是幾公頃？',at:1,to:2,a:'500 公畝',b:'5 公頃',n:'公頃在公畝的上面一階。',y:'往上走，去掉 2 個 0：500 公畝 ＝ 5 公頃。'}),
+  step({q:'2 平方公里是幾公頃？',at:3,to:2,a:'2 平方公里',b:'200 公頃',n:'公頃在平方公里的下面一階。',y:'往下走，補 2 個 0：2 平方公里 ＝ 200 公頃。'})]),n:['換成小單位，數字變大；換成大單位，數字變小。','課本 5-2']},
+{t:'選對單位',m:2,k:'看東西有多大，選合適的單位',f:seq([
+  pickUnit('大象','一頭大象的重量，大約是 4（　）。',['公克','公斤','公噸'],'公噸','大象很重很重，用公噸。','4 公斤只有幾本書那麼重。'),
+  pickUnit('教室','一間教室的面積，大約是 60（　）。',['平方公尺','公頃','平方公里'],'平方公尺','教室用平方公尺。','60 公頃比很多學校都大！'),
+  pickUnit('學校','一所學校的面積，大約是 2（　）。',['平方公尺','公頃','平方公里'],'公頃','學校用公頃。','2 平方公尺只有一張床那麼大。'),
+  pickUnit('城市','臺北市的面積，大約是 272（　）。',['平方公尺','公畝','平方公里'],'平方公里','城市很大，用平方公里。','272 平方公尺只比幾間教室大。')]),n:['學校面積差很多，可以換成自己學校的實際面積。','課本 5-1、5-2']},
+{t:'總整理',m:2,k:'公噸差 1000，面積 1 階差 100',f:recap({q:'先說答案，再翻牌！',Q:[['1 公噸是幾公斤？','1000 公斤','補 3 個 0'],['7000 公斤是幾公噸？','7 公噸','去掉 3 個 0'],['邊長 10 公尺的正方形','1 公畝','100 平方公尺'],['邊長 100 公尺的正方形','1 公頃','100 公畝'],['邊長 1 公里的正方形','1 平方公里','100 公頃'],['3 公頃是幾公畝？','300 公畝','補 2 個 0']]}),n:['一組選一張牌，先說答案再翻。']}
+]};
+})();
+/* 第 6 單元 才藝發表會：時間的乘除 */
+(function(){
+var stage=function(o){return svg(420,230,R(0,0,420,230,'#3B1D45')+R(0,180,420,50,'#B9743C')+(o?'<circle cx="210" cy="110" r="95" fill="#F9E6A8" opacity=".35"/>'+[130,190,250].map(function(x,i){return person(x,92-(i===1?12:0),2.2,['#E0368C','#2E9E8F','#F28C38'][i])+P('M'+(x+4)+' '+(150-(i===1?12:0))+'l-22-24M'+(x+40)+' '+(150-(i===1?12:0))+'l22-24','','stroke="#F3C79B" stroke-width="8" stroke-linecap="round"');}).join('')+P('M0 0h60q10 90-20 190H0zM420 0h-60q-10 90 20 190h40z','#C4304A',INK):P('M0 0h420v195H0z','#C4304A',INK)+bars(9,function(i){return P('M'+(i*48+18)+' 0v195','','stroke="#9A1F36" stroke-width="8"');}))+P('M0 0h420v26H0z','#F6BE2C',INK));};
+/* 兩欄時間表：滿 base 就換到左邊 */
+var two=function(u,a,b,c){return '<div class="two"><div class="num '+(c==='a'?'new':'')+'"><small>'+u[0]+'</small>'+a+'</div><div class="num '+(c==='b'?'new':'')+'"><small>'+u[1]+'</small>'+b+'</div></div>';};
+var mul=function(o){var s=Math.floor(o.b*o.k/o.base),rest=o.b*o.k-s*o.base;return stages({q:o.q,v:two(o.u,o.a,o.b)+eqn('× '+o.k),S:[{b:'先乘「'+o.u[1]+'」：'+o.b+' × '+o.k,v:two(o.u,o.a,o.b*o.k,'b')+eqn('× '+o.k),m:o.b*o.k+' '+o.u[1]},{b:'再乘「'+o.u[0]+'」：'+o.a+' × '+o.k,v:two(o.u,o.a*o.k,o.b*o.k,'a'),m:o.b*o.k+' '+o.u[1]+'，滿 '+o.base+' 了嗎？滿了就要換！'},{b:'換！',hot:1,v:two(o.u,o.a*o.k+s,rest,'a'),m:o.y}]});};
+var coin=function(x,y,t,c){return '<g><circle cx="'+x+'" cy="'+y+'" r="24" fill="'+c+'" '+INK+'/>'+T(x,y+6,t,16)+'</g>';};
+var grp=function(a,b,l){var ds=function(n,x0){return bars(n[0],function(i){return coin(x0+38+i*54,52,'1 分','#F6BE2C');})+bars(n[1],function(i){return coin(x0+38+(i%3)*54,n[0]?108:60,'10 秒','#BFE3F2');});};return svg(520,190,R(10,14,190,130,'#fff','rx="12" '+INK)+R(320,14,190,130,'#fff','rx="12" '+INK)+T(105,170,'第 1 組',18)+T(415,170,'第 2 組',18)+ds(a,20)+ds(a,330)+(b[0]?bars(b[0],function(i){return coin(260,40+i*54,'1 分','#F6BE2C');}):'')+(b[1]?bars(b[1],function(i){return coin(236+(i%2)*50,38+Math.floor(i/2)*52,'10 秒','#BFE3F2');}):''),34);};
+var clock=function(hr,mn,t){var a=(hr%12)*30+mn*.5,b=mn*6;return '<g>'+'<circle cx="100" cy="100" r="92" fill="#fff" stroke="var(--wall)" stroke-width="8"/>'+bars(12,function(i){var r=i*Math.PI/6;return T(100+74*Math.sin(r),107-74*Math.cos(r),i||12,19);})+P('M100 100V56','','stroke="#17323A" stroke-width="8" stroke-linecap="round" transform="rotate('+a+' 100 100)"')+P('M100 100V34','','stroke="#C9361F" stroke-width="5" stroke-linecap="round" transform="rotate('+b+' 100 100)"')+'<circle cx="100" cy="100" r="7"/>'+T(100,222,t,20)+'</g>';};
+var tl=function(n){return svg(540,110,R(10,30,520,46,'#fff',INK)+bars(n,function(i){return R(10+i*130,30,130,46,['#F6BE2C','#BFE3F2','#F4B6C8','#C9E7B8'][i],INK)+T(75+i*130,59,'1 分 30 秒',18);})+T(14,20,'0',15)+T(516,20,'6 分鐘',15)+T(270,102,n*90+' 秒',18));};
+var gaps=function(rest){var x=[6,158,310,462],o='';for(var i=0;i<3;i++)o+=R(46+i*152,24,108,60,['#F6BE2C','#BFE3F2','#F4B6C8'][i],'rx="8" '+INK)+T(100+i*152,52,'第 '+(i+1)+' 場',18)+T(100+i*152,74,'20 分',16);
+  return svg(500,100,o+x.map(function(p,i){var g=i===1||i===2;return '<g data-k="'+(g?1:0)+'" data-m="'+(i?'表演結束了，不用再安排休息。':'還沒開始表演，不用休息。')+'">'+R(p,30,34,48,rest&&g?'#D9EDCB':'#fff','rx="6" stroke="#0D5560" stroke-width="2.5" stroke-dasharray="5 4"')+T(p+17,51,rest&&g?'休':'？',rest&&g?17:20)+(rest&&g?T(p+17,71,'10',15):'')+'</g>';}).join(''));};
+var work=function(c,r){return svg(420,200,bars(c,function(i){return person(60+i*(c===4?84:58),4,1.1,['#2E7FB8','#C4562F','#7D55A8','#2E9E8F','#E0368C','#B8860B'][i])+bars(r,function(j){return R(46+i*(c===4?84:58),56+j*46,48,40,'#F6BE2C','rx="5" '+INK);});})+bars(r,function(j){return T(20,82+j*46,(j+1)+'時',15);}));};
+var MS=['分','秒'];
+UNITS[6]={name:'時間的乘除',theme:'才藝發表會',wall:'#6A2C70',wall2:'#4A1D50',bg:'#F4E3F5',ic:svg(200,200,clock(3,20,'').replace(/var\(--wall\)/g,'#6A2C70')),S:[
+{t:'節目單',m:1,k:'今天要學：算一算，節目要多久',f:open({q:'發表會要開始了，拉開布幕！',tap:'拉開布幕',v:stage(0),v2:stage(1),w:28,q2:'一支舞 1 分 30 秒，要跳 2 次。一共要多久？',o:['2 分 30 秒','3 分','4 分']}),n:['可以放一小段音樂，跟著動一動，再猜。','按下按鈕後，計時自動開始。']},
+{t:'跳 2 次',m:3,k:'分和秒分開乘，滿 60 秒換 1 分',f:seq([
+  mul({q:'1 分 30 秒 × 2。分和秒，分開乘。',u:MS,a:1,b:30,k:2,base:60,y:'60 秒換成 1 分：2 分 ＋ 1 分 ＝ 3 分。'}),
+  Q({q:'唱歌 2 分 20 秒，唱 3 次是 6 分 60 秒。換一換，是多久？',v:two(MS,6,60),v2:two(MS,7,0),o:['6 分 60 秒','7 分','6 分'],a:'7 分',y:function(){return '60 秒換成 1 分，6 分 ＋ 1 分 ＝ 7 分。'+gs('3 分').replace('知道了','知道跳 2 次是 3 分了');},n:'秒滿 60 了，要換成 1 分。'})]),n:['滿 60 時，全班一起喊「換！」。','答案：3 分、7 分。課本 6-1']},
+{t:'練習很多次',m:2,k:'滿 60 分換 1 時，滿 24 時換 1 日',f:seq([
+  mul({q:'每次練習 1 時 20 分，練 4 次。',u:['時','分'],a:1,b:20,k:4,base:60,y:'80 分是 1 時 20 分，所以是 5 時 20 分。'}),
+  mul({q:'做一個道具要 1 日 8 時，做 3 個。',u:['日','時'],a:1,b:8,k:3,base:24,y:'24 時換成 1 日：3 日 ＋ 1 日 ＝ 4 日。'})]),n:['提醒：秒和分滿 60 換，時滿 24 換。','答案：5 時 20 分；4 日。課本 6-1']},
+{t:'平分時間',m:3,k:'分不完的，換成小單位再分',f:seq([
+  stages({q:'3 分鐘平分給 2 組，每組多久？',v:grp([0,0],[3,0]),w:36,S:[{b:'每組先分 1 分',v:grp([1,0],[1,0]),m:'還剩 1 分，不夠分。'},{b:'1 分換成 60 秒',v:grp([1,0],[0,6]),m:'1 分 ＝ 60 秒，是 6 個 10 秒。'},{b:'再平分',v:grp([1,3],[0,0]),m:'每組再拿 3 個 10 秒。'}]}),
+  Q({q:'每組分到多久？ 3 分 ÷ 2 ＝ ？',v:grp([1,3],[0,0]),w:36,o:['1 分 5 秒','1 分 30 秒','1 分'],a:'1 分 30 秒',y:'1 分，再加 60 ÷ 2 ＝ 30 秒。',n:'數一數 10 秒有幾個。'})]),n:['可以用圓片當「分」和「10 秒」，讓學生實際分。','答案：1 分 30 秒。課本 6-2']},
+{t:'可以排幾個',m:2,k:'先換成一樣的單位，再除',f:seq([
+  adder({q:'舞臺只有 6 分鐘，每個節目 1 分 30 秒。一直排，排到滿。',w:38,max:4,label:'排 1 個節目',draw:tl,say:function(n){return n+' 個節目，'+n*90+' 秒';},y:'剛好排滿 4 個節目！'}),
+  Q({q:'用算的：6 分是 360 秒，1 分 30 秒是 90 秒。360 ÷ 90 ＝ ？',v:tl(4),w:38,o:[4,40,3],a:4,y:'先換成秒再除：36 ÷ 9 ＝ 4 個。',n:'兩邊去掉 1 個 0：36 ÷ 9。'})]),n:['90 秒 ＝ 60 秒 ＋ 30 秒。360 秒 ＝ 6 × 60。','答案：4 個。課本 6-2']},
+{t:'幾點結束',m:2,k:'開始時刻 ＋ 經過時間 ＝ 結束時刻',f:seq([
+  adder({q:'下午 2 時開始，每場 40 分鐘，連續 2 場。看時鐘走。',w:16,max:2,label:'演 1 場（40 分）',draw:function(n){return svg(200,232,clock(2+Math.floor(n*40/60),n*40%60,['下午 2 時','下午 2 時 40 分','下午 3 時 20 分'][n]));},say:function(){return '過了 40 分鐘';},y:'一共過了 80 分鐘。'}),
+  Q({q:'80 分是 1 時 20 分。下午 2 時再過 1 時 20 分，是幾點？',v:eqn('2 時 ＋ 1 時 20 分'),v2:eqn('下午 3 時 20 分'),o:['下午 2 時 80 分','下午 3 時 20 分','下午 4 時'],a:'下午 3 時 20 分',y:'下午 3 時 20 分結束。用 24 時制是 15 時 20 分。',n:'2 時加 1 時，再加 20 分。'})]),n:['答案：下午 3 時 20 分。課本 6-3']},
+{t:'中間休息',m:3,k:'休息次數比場數少 1',f:seq([
+  taps({q:'3 場表演，每兩場的中間休息 10 分鐘。點出要休息的地方。',w:36,v:gaps(0),v2:gaps(1).replace(/data-k="\d"/g,''),y:'3 場的中間，只有 2 次休息。'}),
+  Q({q:'表演 3 場，每場 20 分，是 60 分。休息 2 次，每次 10 分，是 20 分。一共多久？',w:36,v:gaps(1).replace(/data-k="\d"/g,''),o:['80 分','90 分','60 分'],a:'80 分',y:'60 ＋ 20 ＝ 80 分鐘。',n:'60 分再加休息的 20 分。'}),
+  Q({q:'如果有 5 場表演，中間要休息幾次？',v:eqn('5 場'),v2:eqn('5 − 1 ＝ 4 次'),o:[4,5,6],a:4,y:'比場數少 1，休息 4 次。',n:'最後一場演完，就不用休息了。'})]),n:['請 3 位同學站成一排，數一數中間有幾個空格。','答案：2 次、80 分鐘、4 次。課本 6-3']},
+{t:'一起布置',m:2,k:'先乘，算出全部；再除，分給大家',f:seq([
+  Q({q:'4 個人布置，要 3 小時。每人每小時做 1 份，全部有幾份？',w:28,v:work(4,3),o:[7,12,43],a:12,y:'4 × 3 ＝ 12 份工作。',n:'數一數黃色的格子。'}),
+  Q({q:'改成 6 個人一起做這 12 份，要幾小時？',w:28,v:work(4,3),v2:work(6,2),o:[2,3,6],a:2,y:'12 ÷ 6 ＝ 2 小時。人變多，時間變短！',n:'12 份平分給 6 個人。'})]),n:['前提：每個人做事一樣快。','答案：2 小時。課本 6-3']},
+{t:'總整理',m:2,k:'滿 60、滿 24 往左換；休息次數少 1 次',f:recap({q:'先說答案，再翻牌！',Q:[['2 分 60 秒是多久？','3 分','滿 60 秒換 1 分'],['3 日 24 時是多久？','4 日','滿 24 時換 1 日'],['3 分平分給 2 組','1 分 30 秒','剩 1 分換 60 秒'],['6 分鐘可以排幾個 1 分 30 秒？','4 個','360 ÷ 90'],['下午 2 時，過 80 分','下午 3 時 20 分','80 分是 1 時 20 分'],['3 場中間休息幾次？','2 次','比場數少 1']]}),n:['一組選一張牌，先說答案再翻。']}
+]};
+})();
+/* 第 7 單元 露營冰桶大比拼：容積 */
+(function(){
+var WT='#7CC4DC',CR='#D9634A',CB='#3A7CA5';
+var cooler=function(x,c,t,lid,thick){return '<g transform="translate('+x+' 0)">'+(lid?R(6,8,168,20,'#fff','rx="5" transform="rotate(-9 90 20)" '+INK):R(-4,52,188,24,'#fff','rx="5" '+INK))+R(0,76,180,104,c,'rx="8" '+INK)+(lid?R(thick,76,180-2*thick,104-thick,'#FFF7E2','stroke="#17323A" stroke-width="2"'):P('M60 120h60','','stroke="#fff" stroke-width="9" stroke-linecap="round"'))+T(90,206,t,19)+'</g>';};
+var duo=function(l){return svg(430,228,'<g transform="translate(0 12)">'+cooler(15,CR,'甲：厚厚的',l,34)+cooler(235,CB,'乙：薄薄的',l,9)+'</g>');};
+/* 從上面往下看 */
+var topv=function(){var f=function(x,c,th,n){return '<g transform="translate('+x+' 14)"><g data-k="0" data-m="這裡是邊邊的厚度，不能裝東西。">'+R(0,0,180,130,c,'rx="8" '+INK)+'</g><g data-k="1">'+R(th,th,180-2*th,130-2*th,'#FFF7E2',INK)+T(90,72,'？',26)+'</g>'+T(90,156,n,19)+'</g>';};return svg(430,186,f(15,CR,34,'甲')+f(235,CB,9,'乙'));};
+var topd=function(){return svg(430,186,[[15,CR,34,'甲：裡面比較小'],[235,CB,9,'乙：裡面比較大']].map(function(a){return '<g transform="translate('+a[0]+' 14)">'+R(0,0,180,130,a[1],'rx="8" '+INK)+R(a[2],a[2],180-2*a[2],130-2*a[2],'#F6BE2C',INK)+T(90,156,a[3],19)+'</g>';}).join(''));};
+var fill=function(n){return iso([[0,0,0,4,2,3,'ghost']].concat(cubes(4,2,n,'#F6BE2C')),{T:dims(4,2,3)});};
+/* 切開看厚度：dir h=左右，v=上下 */
+var wall=function(n,name,lid){var s=40,W=n*s,o='';if(!lid)o=R(0,0,W,130,'#FFF7E2',INK)+'<g data-k="1">'+R(0,0,s,130,CR,INK)+T(s/2,70,'1',20)+'</g><g data-k="1">'+R(W-s,0,s,130,CR,INK)+T(W-s/2,70,'1',20)+'</g>'+P('M0 146H'+W,'','stroke="#17323A" stroke-width="2.5"')+T(W/2,170,'外面'+name+' '+n+' 公分',19)+T(W/2,72,'裡面',20);
+  else o=P('M0 -14V160H200V-14','#FFF7E2',INK)+R(0,-14,26,174,CR,INK)+R(174,-14,26,174,CR,INK)+'<g data-k="0" data-m="上面沒有蓋子，不用扣。">'+R(26,-14,148,34,'#fff','stroke="#8195A0" stroke-width="2" stroke-dasharray="6 5"')+T(100,10,'沒有蓋子',17)+'</g><g data-k="1">'+R(0,120,200,40,CR,INK)+T(100,147,'底 1 公分',18)+'</g>'+T(260,80,'外面高',18)+T(260,104,n+' 公分',18);
+  return '<svg viewBox="-20 -20 '+((lid?330:W+40))+' 200" style="max-height:34vh">'+o+'</svg>';};
+var tank=function(w,wmax,o){o=o||{};return iso([[0,0,0,3,3,o.H||3,'ghost']].concat(w?[[0,0,0,3,3,w,WT]]:[]),{T:[[1.5,0,0,'長 3',0,24],[3,1.5,0,'寬 3',32,16]].concat(w?[[0,0,w/2,o.t||('水深 '+w),-44,6]]:[]),m:64});};
+var cyl=function(n,st){var y=function(v){return 200-v*4.4;};return svg(300,230,R(100,y(n),100,200-y(n),WT,n>20?'class="rise" style="--dy:35px"':'')+bars(5,function(i){return P('M100 '+y((i+1)*8)+'h22','','stroke="#17323A" stroke-width="2.5"')+T(80,y((i+1)*8)+6,(i+1)*8,16);})+P('M100 10V200H200V10','','stroke="#17323A" stroke-width="4"')+P(st?'M128 198l-8-22 16-16 26-2 18 18-6 22z':'M238 80l-8-22 16-16 26-2 18 18-6 22z','#8C8C8C',INK)+T(150,224,'水面在 '+n+' 毫升',17),38);};
+var bott=function(n){return svg(500,150,bars(10,function(i){return '<g transform="translate('+(12+i*48)+' 14)">'+P('M12 0h12v14l8 10v66q0 6-6 6H10q-6 0-6-6V24l8-10z',i<n?WT:'#EEF3F4',INK)+(i<n?T(18,66,'100',14):'')+'</g>';})+T(250,140,n*100+' 瓶（1 瓶 1 公升）',19));};
+UNITS[7]={name:'容積',theme:'露營冰桶大比拼',wall:'#0B6E8E',wall2:'#074F67',bg:'#DDF2F7',ic:svg(200,200,'<g transform="translate(0 12)">'+cooler(10,CR,'',1,20)+'</g>'),S:[
+{t:'選哪個冰桶',m:1,k:'今天要學：一個容器裡面可以裝多少',f:open({q:'兩個冰桶外面一樣大。打開看看裡面！',tap:'打開蓋子',v:duo(0),v2:duo(1),w:32,q2:'去露營，哪一個冰桶裝得比較多？投票！',o:['甲：厚的','乙：薄的','一樣多']}),n:['先投票，不公布答案，下一頁就會知道。','按下按鈕後，計時自動開始。']},
+{t:'打開看裡面',m:3,k:'容積是「裡面的空間」有多大',f:seq([
+  taps({q:'從上面往下看。東西可以放在哪裡？點出兩個冰桶裡面的空間。',w:32,v:topv(),v2:topd(),y:function(){return '黃色是裡面的空間，乙比較大，裝得比較多！'+gs('乙：薄的');}}),
+  Q({q:'體積和容積，哪一個要看「裡面」？',w:32,v:topd(),o:['體積','容積'],a:'容積',y:'體積看外面有多大，容積看裡面的空間有多大。',n:'「容」是容納，可以裝東西。'})]),n:['拿一個有厚度的盒子，讓學生把手伸進去摸一摸裡面。','課本 7-1']},
+{t:'放滿小方塊',m:2,k:'容積 ＝ 裡面的長 × 寬 × 高',f:seq([
+  adder({q:'小冰桶裡面長 4、寬 2、高 3 公分。放 1 立方公分的方塊，放到滿。',w:28,max:3,label:'放 1 層（4 × 2 ＝ 8 個）',draw:fill,say:function(n){return n+' 層，'+n*8+' 個';},y:'放滿了，3 層！'}),
+  Q({q:'容積是 4 × 2 × 3 ＝ ？ 立方公分',w:28,v:fill(3),o:[9,24,14],a:24,y:'8 × 3 ＝ 24，容積是 24 立方公分。',n:'一層 8 個，有 3 層。'})]),n:['算法和第 3 單元的體積一樣，只是要用「裡面」的長度。','答案：24 立方公分。課本 7-1']},
+{t:'扣掉厚度',m:3,k:'裡面 ＝ 外面 − 厚度',f:seq([
+  taps({q:'冰桶外面長 6 公分，邊邊厚 1 公分。點出要扣掉的地方。',w:24,v:wall(6,'長'),y:'左邊、右邊都要扣：6 − 1 − 1 ＝ 4 公分。'}),
+  Q({q:'外面寬 4 公分，厚 1 公分。裡面寬幾公分？',w:24,v:wall(4,'寬').replace(/data-k="\d"/g,''),o:[2,3,4],a:2,y:'兩邊都扣：4 − 1 − 1 ＝ 2 公分。',n:'左邊、右邊各扣 1 公分。'}),
+  taps({q:'外面高 4 公分，沒有蓋子。高要扣哪裡？點它。',w:24,v:wall(4,'高',1),y:'沒有蓋子，只扣底部 1 次：4 − 1 ＝ 3 公分。'})]),n:['口訣：有蓋子，高扣 2 次；沒蓋子，高只扣 1 次。','裡面是 4、2、3 公分，就是上一頁的小冰桶。課本 7-1']},
+{t:'倒水進去',m:2,k:'1 立方公分 ＝ 1 毫升，1000 立方公分 ＝ 1 公升',f:seq([
+  stages({q:'把 24 個小方塊拿出來，換成水。1 立方公分的水，就是 1 毫升。',w:28,v:fill(3),S:[{b:'換成水',v:iso([[0,0,0,4,2,3,WT]],{T:dims(4,2,3)}),m:'裝滿水了！'}]}),
+  Q({q:'容積是 24 立方公分，最多可以裝幾毫升的水？',w:28,v:iso([[0,0,0,4,2,3,WT]],{T:dims(4,2,3)}),o:['24 毫升','240 毫升','24 公升'],a:'24 毫升',y:'24 立方公分 ＝ 24 毫升。',n:'1 立方公分就是 1 毫升，數字不變。'}),
+  Q({q:'1000 立方公分是幾公升？',v:eqn('1000 立方公分 ＝ 1000 毫升'),v2:eqn('1000 毫升 ＝ 1 公升'),o:['1 公升','10 公升','1000 公升'],a:'1 公升',y:'1000 毫升是 1 公升。',n:'一大瓶水 1000 毫升，就是 1 公升。'})]),n:['拿一個 1 立方公分的積木，和 1 毫升的水比一比。','課本 7-2']},
+{t:'超大水箱',m:2,k:'1 立方公尺 ＝ 1000 公升 ＝ 1 度水',f:seq([
+  adder({q:'營地的水箱是 1 立方公尺。用 1 公升的瓶子來裝，每次裝 100 瓶。',w:34,max:10,label:'裝 100 瓶',draw:bott,say:function(n){return n*100+' 瓶';},y:'要 1000 瓶！1 立方公尺 ＝ 1000 公升，也叫 1 度水。'})]),n:['拿出水費單，看看家裡用了幾度水。','課本 7-2']},
+{t:'水有多深',m:2,k:'水的體積 ＝ 長 × 寬 × 水深',f:seq([
+  adder({q:'水箱裡面長 3、寬 3 公分。倒水，每次高 1 公分，倒到水深 2 公分。',w:22,max:2,label:'倒水',draw:function(n){return tank(n);},say:function(n){return '水深 '+n+' 公分，'+n*9+' 立方公分';},y:'3 × 3 ＝ 9，9 × 2 ＝ 18 立方公分。'}),
+  Q({q:'反過來想：水有 18 立方公分，底面是 3 × 3 ＝ 9。水深是多少？',w:22,v:tank(2,0,{t:'？'}),v2:tank(2),o:['2 公分','9 公分','27 公分'],a:'2 公分',y:'18 ÷ 9 ＝ 2 公分。',n:'9 乘多少是 18？'})]),n:['水沒有裝滿時，要看水深，不是看水箱的高。','答案：18 立方公分；2 公分。課本 7-2']},
+{t:'石頭放進水裡',m:3,k:'水上升多少，石頭的體積就是多少',f:seq([
+  stages({q:'石頭形狀很奇怪，不能用長 × 寬 × 高。放進水裡看看！',w:22,v:cyl(20,0),S:[{b:'放進石頭',v:cyl(28,1),m:'水從 20 毫升，上升到 28 毫升。'}]}),
+  Q({q:'石頭的體積是多少？',w:22,v:cyl(28,1),o:['8 立方公分','28 立方公分','48 立方公分'],a:'8 立方公分',y:'28 − 20 ＝ 8 毫升，就是 8 立方公分。',n:'後來的 28，減掉原來的 20。'}),
+  Q({q:'把石頭拿出來，水面會怎樣？',w:22,v:cyl(28,1),v2:cyl(20,0),o:['上升','下降','不變'],a:'下降',y:'水面下降到 20 毫升。下降的，也是石頭的體積。',n:'石頭不在裡面了，水會變高還是變低？'})]),n:['準備量筒和小石頭實際做一次，石頭要完全在水裡。','答案：8 立方公分。課本 7-3']},
+{t:'總整理',m:2,k:'算容積看裡面，量石頭看水上升',f:recap({q:'先說答案，再翻牌！',Q:[['容積要看裡面還是外面？','裡面','可以裝東西的空間'],['裡面長 4、寬 2、高 3 公分','24 立方公分','4 × 2 × 3'],['外面長 6，兩邊各厚 1','裡面長 4','6 − 1 − 1'],['1 立方公分是幾毫升？','1 毫升','1000 毫升是 1 公升'],['1 度水是幾公升？','1000 公升','1 立方公尺'],['水從 20 升到 28 毫升','8 立方公分','石頭的體積']]}),n:['一組選一張牌，先說答案再翻。','請學生回家找一個容器，看看標籤寫的是幾毫升。']}
+]};
+})();
+/* 第 8 單元 手機還剩多少電：比率與百分率 */
+(function(){
+var GN='#4DB06A',col=function(p){return p<=20?'#D9432F':p<=50?'#F6BE2C':GN;};
+var phone=function(x,p,t,k,lbl){return '<g transform="translate('+x+' 6)" '+(k===undefined?'':'data-k="'+k+'"')+'>'+R(0,0,104,186,'#22264F','rx="16"')+R(8,16,88,150,'#F2F4FF','rx="5"')+R(38,40,28,8,'#17323A')+R(26,48,52,82,'#fff','rx="6" '+INK)+R(30,52+74*(1-p/100),44,74*p/100,col(p),'rx="3"')+T(52,155,lbl===undefined?p+'%':lbl,20)+T(52,212,t||'',18)+'</g>';};
+var three=function(k){return svg(420,226,phone(20,100,'甲',k?0:undefined)+phone(158,50,'乙',k?0:undefined)+phone(296,5,'丙',k?1:undefined),38);};
+var dark=function(){return svg(420,226,[20,158,296].map(function(x){return '<g transform="translate('+x+' 6)">'+R(0,0,104,186,'#22264F','rx="16"')+R(8,16,88,150,'#3D4275','rx="5"')+'</g>';}).join(''),38);};
+/* 橫的電池，m 格亮 n 格 */
+var bat=function(n,m,t,k,y){var w=400/m;return '<g transform="translate(20 '+(y||0)+')">'+R(-6,8,412,66,'#fff','rx="8" stroke="#22264F" stroke-width="5"')+R(408,28,12,26,'#22264F')+bars(m,function(i){return R(i*w+3,16,w-6,50,i<n?GN:'#E6E9F0','rx="4" '+(k?'data-k="1"':''));})+(t?T(200,102,t,19):'')+'</g>';};
+var B1=function(n,m,t,k){return svg(450,t?112:86,bat(n,m,t,k),26);};
+var two=function(n,m){return svg(490,186,'<g transform="translate(38 0)">'+bat(n,m,'',0,0)+bat(7,10,'',0,94)+'</g>'+T(20,50,'甲',26)+T(20,144,'乙',26),34);};
+var g100=function(n){return svg(290,290,R(0,0,290,290,'#fff')+bars(100,function(i){return R((i%10)*28+5,Math.floor(i/10)*28+5,26,26,i<n?GN:'#E6E9F0','rx="3"');}),38);};
+var money=function(n,p){return svg(420,150,bars(n,function(i){return '<g transform="translate('+(20+i*200)+' 10)">'+R(0,0,180,80,'#fff',INK)+R(0,0,p?144:180,80,'#E88A8A',INK)+T(p?72:90,48,p?'付 80 元':'100 元',21)+(p?T(162,48,'省 20',13):'')+'</g>';})+T(210,130,n*100+' 元',21));};
+var shop=svg(420,190,R(20,20,120,160,'#F28CB1','rx="20" '+INK)+R(38,38,34,34,'#22264F','rx="8"')+P('M80 95l9 19 21 2-16 14 5 21-19-11-19 11 5-21-16-14 21-2z','#fff',INK)+R(200,30,190,70,'#fff','rx="8" '+INK)+T(295,75,'200 元',32)+P('M195 118h200v56H195z','#D9432F','stroke="#17323A" stroke-width="2.5"')+T(295,157,'打 8 折',32,'style="fill:#fff"'),30);
+UNITS[8]={name:'比率與百分率',theme:'手機還剩多少電',wall:'#373C86',wall2:'#25295F',bg:'#E4E7FB',ic:svg(110,200,phone(3,80)),S:[
+{t:'快沒電了',m:1,k:'今天要學：用比率和百分率，說出占全部的多少',f:seq([
+  stages({q:'三支手機，打開看看電量！',v:dark(),w:32,S:[{b:'打開螢幕',v:three(0),m:function(){tick(true);return '100%、50%、5%，你看過這個符號嗎？';}}]}),
+  taps({q:'哪一支最需要充電？點它。',w:32,v:three(1),n:'看看電池，還有沒有更少的？',y:'丙只剩 5%，快沒電了！'})]),n:['問學生：在哪裡看過 % 這個符號？','按下「打開螢幕」後，計時自動開始。']},
+{t:'亮了幾格',m:3,k:'比率 ＝ 部分 ÷ 全部',f:seq([
+  adder({q:'電池有 10 格。幫它充電，充到 7 格。',w:34,max:7,label:'充 1 格',draw:function(n){return B1(n,10);},say:function(n){return '亮 '+n+' 格';},y:'亮了 7 格，全部有 10 格。'}),
+  Q({q:'全部有幾格？寫在分數的下面。',w:34,v:B1(7,10)+eqn(F('？','？')),v2:B1(7,10)+eqn(F('？',10)),o:[7,3,10],a:10,y:'全部是 10，寫下面。',n:'亮的和沒亮的都要數。'}),
+  Q({q:'亮的有幾格？寫在分數的上面。',w:34,v:B1(7,10)+eqn(F('？',10)),v2:B1(7,10)+eqn(F(7,10)),o:[7,3,10],a:7,y:'亮的占全部的 '+F(7,10)+'，這就是比率。',n:'部分就是亮的那幾格。'})]),n:['口訣：部分寫上面，全部寫下面。','答案：7/10。課本 8-1']},
+{t:'亮的和沒亮的',m:2,k:'所有比率合起來是 1；部分 ＝ 全部 × 比率',f:seq([
+  Q({q:'亮的占 '+F(7,10)+'。沒亮的占幾分之幾？',w:34,v:B1(7,10),v2:B1(7,10)+eqn(F(7,10)+' ＋ '+F(3,10)+' ＝ 1'),o:[F(3,10),F(3,7),F(7,3)],big:1,a:F(3,10),y:'沒亮的有 3 格，是 '+F(3,10)+'。合起來就是全部，也就是 1。',n:'沒亮的有 3 格，全部還是 10 格。'}),
+  taps({q:'另一支手機的電池有 8 格，亮了 '+F(3,4)+'。8 分成 4 份，每份 2 格，點亮 3 份。',w:34,v:B1(0,8,'',1),need:6,on:function(k,p,t){t.setAttribute('fill',GN);},say:function(k){return '亮了 '+k+' 格';},y:'8 × '+F(3,4)+' ＝ 6 格。'})]),n:['8 ÷ 4 × 3 ＝ 6，和第 2 單元「分數倍」一樣。','答案：3/10；6 格。課本 8-1']},
+{t:'誰比較滿',m:2,k:'用比率比大小：先換成一樣的分母',f:seq([
+  Q({q:'甲 5 格亮 4 格，乙 10 格亮 7 格。把甲換成 10 格，是亮幾格？',w:34,v:two(4,5),v2:two(8,10),o:[8,4,9],a:8,y:F(4,5)+' ＝ '+F(8,10)+'，每 1 格切成 2 格。',n:'每 1 格切成 2 格，4 格變成幾格？'}),
+  Q({q:'甲是 '+F(8,10)+'，乙是 '+F(7,10)+'。誰的電比較滿？',w:34,v:two(8,10),o:['甲','乙'],a:'甲',y:'甲比較滿！亮的格數少，不一定電比較少。',n:'分母一樣，比上面的數。'})]),n:['先讓學生直接猜，很多人會選「亮 7 格」的乙。','答案：甲。課本 8-1']},
+{t:'電池有 100 格',m:3,k:'% 讀作「百分之」，100 格裡的 1 格是 1%',f:seq([
+  adder({q:'把全部切成 100 格，1 格就是 1%。充到 45%！',w:18,max:45,by:[10,1],label:['充 10 格','充 1 格'],draw:g100,say:function(n){return n+' 格，是 '+n+'%';},n:'會超過 45 了，改用「充 1 格」。',y:'45 格，就是 45%，讀作「百分之四十五」。'}),
+  taps({q:'45% 還可以怎麼寫？找出 2 張一樣的卡片。',v:eqn('45%')+'<div class="row">'+[[F(45,100),1],['4.5',0],[F(45,10),0],['0.45',1]].map(function(a){return '<button class="btn bigb" data-k="'+a[1]+'">'+a[0]+'</button>';}).join('')+'</div>',v2:eqn('45% ＝ '+F(45,100)+' ＝ 0.45'),n:'45% 是 100 格裡的 45 格。',y:'三種寫法，說的是同一件事。'})]),n:['學生可以在 100 格方格紙上，塗出自己想要的電量。','課本 8-2']},
+{t:'換成百分率',m:2,k:'先把分母變成 100，分子就是百分之幾',f:seq([
+  Q({q:'5 格亮 4 格，是 '+F(4,5)+'。把分母變成 100：'+F(4,5)+' ＝ '+F('？',100),w:34,v:B1(4,5),v2:B1(4,5)+eqn(F(4,5)+' ＝ '+F(80,100)+' ＝ 80%'),o:[40,80,45],a:80,y:'5 × 20 ＝ 100，4 × 20 ＝ 80，就是 80%。',n:'全部 100 分成 5 份，每份 20。4 份是多少？'}),
+  Q({q:'0.6 是百分之幾？',v:eqn('0.6 ＝ 0.60'),v2:eqn('0.60 ＝ '+F(60,100)+' ＝ 60%'),o:['6%','60%','0.6%'],a:'60%',y:'0.60 是 100 格裡的 60 格，是 60%。',n:'0.60 是百分之六十。'})]),n:['常見錯誤：0.6 答成 6%。提醒先補成兩位小數 0.60。','課本 8-2']},
+{t:'還剩多少',m:2,k:'全部是 100%',f:seq([
+  stages({q:'手機充滿電是 100%。出去玩，用掉 30%。',w:18,v:g100(100),S:[{b:'用掉 30%',v:g100(70),m:'少了 30 格。'}]}),
+  Q({q:'還剩百分之幾？',w:18,v:g100(70),o:['70%','30%','130%'],a:'70%',y:'100% − 30% ＝ 70%。合起來就是 100%。',n:'100 格拿走 30 格。'}),
+  Q({q:'滿電用掉 60%，還剩百分之幾？',v:eqn('100% − 60%'),v2:eqn('100% − 60% ＝ 40%'),o:['60%','40%','50%'],a:'40%',y:'還剩 40%。',n:'100 − 60 是多少？'})]),n:['合起來一定是 100%，可以用加法檢查。','課本 8-2']},
+{t:'買手機殼',m:3,k:'8 折是付 80%，5 成是 50%',f:seq([
+  Q({q:'手機殼 200 元，打 8 折。8 折是付原價的百分之幾？',w:28,v:shop,o:['8%','20%','80%'],a:'80%',y:'8 折就是付 80%，省 20%。',n:'幾折，就是付百分之幾十。'}),
+  stages({q:'80% 是每 100 元付 80 元。',w:32,v:money(2,0),S:[{b:'每 100 元付 80 元',v:money(2,1).replace('200 元','80 ＋ 80'),m:'200 元有 2 個 100 元。'}]}),
+  Q({q:'一共要付多少元？ 200 × 80% ＝ ？',w:32,v:money(2,1).replace('200 元','80 ＋ 80'),o:['160 元','80 元','180 元'],a:'160 元',y:'80 × 2 ＝ 160 元。',n:'80 元加 80 元。'}),
+  Q({q:'店員說：「今天賣掉 5 成。」5 成是百分之幾？',w:34,v:B1(5,10),o:['5%','50%','15%'],a:'50%',y:'1 成是 10%，5 成是 50%，就是一半。',n:'全部分成 10 份，5 份就是 5 成。'})]),n:['常見錯誤：以為 8 折是便宜 80%。請說「付」80%。','答案：80%、160 元、50%。課本 8-3']},
+{t:'總整理',m:2,k:'全部是 1，也是 100%',f:recap({q:'先說答案，再翻牌！',Q:[['10 格亮 7 格的比率',F(7,10),'部分寫上面，全部寫下面'],['所有比率合起來是多少？','1','也是 100%'],['45% 怎麼寫成小數？','0.45',F(45,100)],[F(4,5)+' 是百分之幾？','80%',F(80,100)],['用掉 30%，剩多少？','70%','100% − 30%'],['200 元打 8 折','160 元','付 80%']]}),n:['一組選一張牌，先說答案再翻。','問學生：還在哪裡看過 %？例如電量、特價、果汁含量。']}
+]};
+})();
+/* 第 9 單元 禮物包裝店：表面積 */
+(function(){
+var RD='#E2556D',YL='#F6BE2C',BL='#5BA3D0',PL='#F3D9C4';
+var C3={f:RD,t:YL,r:BL};
+var gift=function(w,d,t,c,dm){return iso([[0,0,0,w,d,t,PL,c||{}]],{T:dm?dims(w,d,t):[]});};
+var wrap=function(){return iso([[0,0,0,5,3,2,RD]],{}).replace('</svg>','')+P('M100 -80V0M100 -80L163.2 -121','','stroke="#F6BE2C" stroke-width="16"')+P('M132 -104q-50-46-46-6 6 12 46 8q50-40 48-2-6 12-48 0',YL,INK)+'</svg>';};
+/* 展開圖：上下、前後、左右 */
+var NET=[['後',90,0,150,60,'fb'],['上',90,60,150,90,'tb'],['左',0,150,90,60,'lr'],['前',90,150,150,60,'fb'],['右',240,150,90,60,'lr'],['下',90,210,150,90,'tb']],NC={fb:RD,tb:YL,lr:BL};
+var net=function(now,seen){return svg(334,304,'<g transform="translate(2 2)">'+NET.map(function(n){var is=now&&n[0]===now[0],twin=now&&n[0]===now[1],on=seen.indexOf(n[5])>=0||is;
+  return '<g '+(now&&!is?'data-k="'+(twin?1:0)+'"':'')+'>'+R(n[1],n[2],n[3],n[4],on?NC[n[5]]:'#F4F1EC',INK)+T(n[1]+n[3]/2,n[2]+n[4]/2+7,n[0],22)+'</g>';}).join('')+'</g>',42);};
+var twin=function(a,b,seen,sz){return taps({q:'「'+a+'」面的雙胞胎是哪一面？點它。',w:28,v:net([a,b],seen),n:'想一想，把盒子摺起來，哪一面在它的對面？',v2:net(null,seen.concat(NET.filter(function(n){return n[0]===a;})[0][5])),y:a+'面和'+b+'面相對，一樣大。',nx:'下一對'});};
+var face=function(q,c,o,a,y,n){return Q({q:q,w:26,v:gift(5,3,2,c,1),o:o,a:a,y:y,n:n,nx:'下一面'});};
+var cake=function(g,cut){return iso([[0,0,0,2,2,2,'#F7DCA8',g?{r:'#E2556D'}:{}],[2+g,0,0,2,2,2,'#F7DCA8',{}]].concat(cut?[]:[]),{T:g?[]:[[2,0,0,'長 4',0,24],[4,1,0,'寬 2',32,16],[0,0,1,'高 2',-34,6]]});};
+var pair=function(g){return iso([[0,0,0,2,2,2,BL,g?{r:'#E2556D'}:{}],[2+g,0,0,2,2,2,'#8CC97A',{}]],{T:[[1,0,1,g?'24':'',0,8],[3+g,0,1,g?'24':'',0,8]]});};
+UNITS[9]={name:'表面積',theme:'禮物包裝店',wall:'#A32E3B',wall2:'#7A1F2A',bg:'#FDE3E3',ic:wrap(),S:[
+{t:'客人上門',m:1,k:'今天要學：包一個盒子，要用多少包裝紙',f:open({q:'客人要包禮物，外面要全部貼滿。看看盒子！',tap:'包起來',v:gift(5,3,2),v2:wrap(),w:26,q2:'盒子的外面有幾個面要貼？有些面現在看不到喔。',o:['3 個面','5 個面','6 個面']}),n:['拿一個真的紙盒，轉一轉，讓學生邊摸邊數。','按下按鈕後，計時自動開始。']},
+{t:'找雙胞胎',m:3,k:'表面積是 6 個面的面積總和，相對的面一樣大',f:seq([
+  stages({q:'把盒子拆開，攤平看看。',w:28,v:gift(5,3,2),S:[{b:'拆開',v:net(null,[]),m:function(){return '一共有 6 個面！'+gs('6 個面');}}]}),
+  twin('上','下',[]),twin('前','後',['tb']),twin('左','右',['tb','fb'])]),n:['用三種顏色的貼紙貼真的紙盒，相對的兩面貼同一色。','答案：上下、前後、左右，共 3 對。課本 9-1']},
+{t:'算包裝紙',m:4,k:'長方體：先算 3 個不同的面，再乘 2',f:seq([
+  face('盒子長 5、寬 3、高 2 公分。上面（黃色）是長 × 寬：5 × 3 ＝ ？',{t:YL},[8,15,10],15,'上面是 15 平方公分。','上面用到長 5 和寬 3。'),
+  face('前面（紅色）是長 × 高：5 × 2 ＝ ？',{f:RD},[10,7,15],10,'前面是 10 平方公分。','前面用到長 5 和高 2。'),
+  face('右面（藍色）是寬 × 高：3 × 2 ＝ ？',{r:BL},[5,10,6],6,'右面是 6 平方公分。','右面用到寬 3 和高 2。'),
+  Q({q:'三個面合起來 15 ＋ 10 ＋ 6 ＝ 31。還有哪些面沒算到？',w:26,v:gift(5,3,2,C3,1),o:['都算完了','下面、後面、左面','只有下面'],a:'下面、後面、左面',y:'每一面都有雙胞胎，所以要乘 2。',n:'每一種顏色都有 2 個面。'}),
+  Q({q:'31 × 2 ＝ ？',v:eqn('（15 ＋ 10 ＋ 6）× 2'),v2:eqn('31 × 2 ＝ 62'),o:[33,62,312],a:62,y:'表面積是 62 平方公分。',n:'31 加 31 是多少？'})]),n:['不用背公式，記得「3 個面加起來，再乘 2」就好。','答案：62 平方公分。課本 9-1']},
+{t:'包方盒',m:2,k:'正方體表面積 ＝ 邊長 × 邊長 × 6',f:seq([
+  Q({q:'每邊 3 公分的正方體。一個面是 3 × 3 ＝ ？',w:20,v:iso([[0,0,0,3,3,3,PL,{f:RD}]],{T:dims(3,3,3)}),o:[6,9,12],a:9,y:'一個面是 9 平方公分。',n:'3 × 3，不是 3 ＋ 3。'}),
+  Q({q:'6 個面都一樣大。9 × 6 ＝ ？',w:20,v:iso([[0,0,0,3,3,3,PL,C3]],{T:dims(3,3,3)}),v2:eqn('3 × 3 × 6 ＝ 54'),o:[54,18,36],a:54,y:'表面積是 54 平方公分。',n:'背九九：六九⋯⋯'})]),n:['答案：54 平方公分。課本 9-1']},
+{t:'包外面、裝滿裡面',m:2,k:'表面積算外面，用平方公分；體積算裡面裝多少，用立方公分',kt:'表面積算外面，用平方公分。體積用立方公分',f:seq([
+  Q({q:'同一個方盒，每邊 3 公分。要買包裝紙，算哪一個？',w:20,v:iso([[0,0,0,3,3,3,PL,C3]]),o:['表面積','體積'],a:'表面積',y:'包外面，算表面積：54 平方公分。',n:'包裝紙是貼在外面的。'}),
+  Q({q:'要用 1 立方公分的積木，疊出一樣大的方塊，算哪一個？',w:20,v:iso(cubes(3,3,3,YL)),o:['表面積','體積'],a:'體積',y:'算體積：3 × 3 × 3 ＝ 27 立方公分。',n:'積木是一塊一塊疊滿的。'})]),n:['一手拿包好的方盒，一手拿積木，讓學生比較。','54 是平方公分，27 是立方公分，不能比大小。課本 9-1']},
+{t:'蛋糕切一刀',m:3,k:'切 1 刀，多 2 個面，表面積變大',f:seq([
+  stages({q:'長 4、寬 2、高 2 公分的小蛋糕，從中間切開。',w:28,v:cake(0),S:[{b:'切一刀',v:cake(1),m:'看，出現新的切面（紅色）！'}]}),
+  Q({q:'切 1 刀，多了幾個新的面？兩塊蛋糕都要看。',w:28,v:cake(1),o:[1,2,4],a:2,y:'左邊一塊有 1 個，右邊一塊也有 1 個，共 2 個。',n:'左邊一塊有切面，右邊一塊呢？'}),
+  Q({q:'一個切面是 2 × 2 ＝ 4。表面積多了多少？',w:28,v:cake(1),o:[4,8,16],a:8,y:'4 × 2 ＝ 8，多了 8 平方公分。',n:'有 2 個新的面，每個是 4。'})]),n:['用黏土或吐司切切看，把新的面塗上顏色。','答案：多 2 個面，多 8 平方公分。課本 9-2']},
+{t:'兩盒綁一起',m:3,k:'黏 1 處，少 2 個面，表面積變小',f:seq([
+  Q({q:'兩個方盒，每邊 2 公分，表面積都是 24。分開時，一共是多少？',w:28,v:pair(1),o:[24,48,44],a:48,y:'24 ＋ 24 ＝ 48 平方公分。',n:'24 加 24 是多少？'}),
+  stages({q:'把兩盒黏在一起。',w:28,v:pair(1),S:[{b:'黏起來',v:pair(0),m:'中間黏住的面，看不到了。'}]}),
+  Q({q:'黏住的地方，少了幾個面？',w:28,v:pair(0),o:[1,2,3],a:2,y:'兩盒各少 1 個面，共少 2 個。',n:'左邊一盒少 1 個，右邊一盒也少 1 個。'}),
+  Q({q:'每個面是 4，少了 4 × 2 ＝ 8。現在的表面積是多少？',w:28,v:pair(0),o:[56,40,44],a:40,y:'48 − 8 ＝ 40 平方公分。包在一起比較省紙！',n:'48 減 8。'})]),n:['用兩塊方形積木，先分開貼貼紙，再黏在一起看少了哪些面。','答案：40 平方公分。課本 9-2']},
+{t:'總整理',m:2,k:'6 個面都要包；切開變大，黏起來變小',f:recap({q:'先說答案，再翻牌！',Q:[['長方體有幾個面？','6 個','3 對雙胞胎'],['3 個面是 15、10、6','62','31 × 2，平方公分'],['每邊 3 公分的正方體','54','3 × 3 × 6，平方公分'],['買包裝紙，算哪一個？','表面積','不是體積'],['切 1 刀，表面積會怎樣？','變大','多 2 個面'],['黏在一起，表面積會怎樣？','變小','少 2 個面']]}),n:['一組選一張牌，先說答案再翻。']}
+]};
+})();
+/* 第 10 單元 剪紙小店：線對稱圖形 */
+(function(){
+var BL='#5BA3D0',PK='#E0368C',RD='#D9432F',idn=0;
+var HEART='M100 60C84 22 20 24 22 78c2 44 50 74 78 100 28-26 76-56 78-100C180 24 116 22 100 60z';
+var AX=function(x,y1,y2){return P('M'+x+' '+y1+'V'+y2,'','stroke="'+PK+'" stroke-width="4" stroke-dasharray="10 7"');};
+/* inner 是整個圖形；half=1 只畫左半，fold=1 右半往左摺 */
+var sym=function(inner,mode,ax){var a='c'+(++idn),b='c'+(++idn);return '<defs><clipPath id="'+a+'"><rect x="0" y="0" width="100" height="200"/></clipPath><clipPath id="'+b+'"><rect x="100" y="0" width="100" height="200"/></clipPath></defs><g clip-path="url(#'+a+')">'+inner+'</g>'+
+  (mode==='half'?'':'<g '+(mode==='fold'?'class="fold" style="transform-origin:100px 100px" opacity=".72"':'')+'><g clip-path="url(#'+b+')">'+(mode==='fold'?inner.replace(/fill="#5BA3D0"/g,'fill="#F28CB1"'):inner)+'</g></g>')+(ax?AX(100,6,196):'');};
+var fly='<g>'+P('M100 70C70 10 10 10 14 60c2 34 40 44 60 40-34 6-44 40-24 62 20 20 46-10 50-42 4 32 30 62 50 42 20-22 10-56-24-62 20 4 58-6 60-40C190 10 130 10 100 70z',BL,INK)+'<circle cx="46" cy="56" r="13" fill="#F6BE2C"/><circle cx="154" cy="56" r="13" fill="#F6BE2C"/><circle cx="66" cy="142" r="8" fill="#fff"/><circle cx="134" cy="142" r="8" fill="#fff"/>'+R(94,58,12,84,'#17323A','rx="6"')+P('M97 60Q90 36 78 30M103 60Q110 36 122 30','','stroke="#17323A" stroke-width="4" stroke-linecap="round"')+'</g>';
+var wrap=function(s){return svg(200,204,s,40);};
+var SH={'等腰三角形':P('M100 20L170 180H30z',BL,INK),'一般的平行四邊形':P('M60 50H190L140 150H10z',BL,INK),'國字「中」':P('M92 16h16v32h62v78h-62v58H92v-58H30V48h62zM46 64v46h46V64zM108 64v46h46V64z',BL,INK+' fill-rule="evenodd"'),'國字「上」':P('M92 24h16v56h56v16h-56v64h72v16H20v-16h72z',BL,INK)};
+var isq=function(n,yes,why){return Q({q:n+'，沿虛線對摺，兩邊會完全疊合嗎？先猜！',w:18,v:wrap(sym(SH[n],'',1)),v2:wrap(sym(SH[n],'fold',1)),o:['是線對稱','不是線對稱'],a:yes?'是線對稱':'不是線對稱',y:why,n:'想像沿著虛線摺過去，兩邊一樣嗎？',nx:'下一個'});};
+/* 對稱軸：角度清單，good 是對的 */
+var axes=function(shape,good,bad){var ln=function(a,k){var r=a*Math.PI/180,x=112*Math.cos(r),y=112*Math.sin(r);return '<g data-k="'+k+'" class="ax">'+P('M'+(120-x).toFixed(1)+' '+(120-y).toFixed(1)+'L'+(120+x).toFixed(1)+' '+(120+y).toFixed(1),'','stroke="#8195A0" stroke-width="4" stroke-dasharray="9 6"')+'<circle cx="'+(120+x).toFixed(1)+'" cy="'+(120+y).toFixed(1)+'" r="12" fill="#fff" stroke="#8195A0" stroke-width="4"/></g>';};
+  return svg(264,264,'<g transform="translate(12 12)">'+shape+bad.map(function(a){return ln(a,0);}).join('')+good.map(function(a){return ln(a,1);}).join('')+'</g>',42);};
+var poly=function(n,st){var p=[];for(var i=0;i<n;i++){var r=(st+i*360/n)*Math.PI/180;p.push((120+88*Math.cos(r)).toFixed(1)+' '+(120+88*Math.sin(r)).toFixed(1));}return P('M'+p.join('L')+'z',BL,INK);};
+var axq=function(n,shape,good,bad,y){return taps({q:n+'有幾條對稱軸？點線旁邊的圓圈，全部找出來。',w:20,v:axes(shape,good,bad),n:'沿這條線對摺，兩邊疊不起來。',say:function(k){return '找到 '+k+' 條，還有嗎？';},y:y,nx:'下一個圖形'});};
+var reg=function(n,st){var a=[];for(var i=0;i<n;i++)a.push(st+i*180/n);return a;};
+/* 紙風箏：甲乙丙在左，丁戊己在右 */
+var PT={'甲':[60,30],'乙':[24,110],'丙':[90,190],'丁':[240,30],'戊':[276,110],'己':[210,190]};
+var kite=function(o){var L=function(a,b,c,k){return P('M'+PT[a].join(' ')+'L'+PT[b].join(' '),'','stroke="'+c+'" stroke-width="'+(k===undefined?9:11)+'" stroke-linecap="round" '+(k===undefined?'':'data-k="'+k+'"'));},
+  ang=function(n,c,k){var r=n==='乙'||n==='甲'||n==='丙',p=PT[n],q={'乙':['甲','丙'],'戊':['丁','己'],'丁':['戊','頂'],'己':['戊','底']}[n].map(function(m){var t=m==='頂'?[150,60]:m==='底'?[150,160]:PT[m],d=Math.sqrt(Math.pow(t[0]-p[0],2)+Math.pow(t[1]-p[1],2));return [(p[0]+(t[0]-p[0])*44/d).toFixed(1),(p[1]+(t[1]-p[1])*44/d).toFixed(1)].join(' ');});return P('M'+p.join(' ')+'L'+q[0]+'L'+q[1]+'z',c,'stroke="#17323A" stroke-width="2" '+(k===undefined?'':'data-k="'+k+'"'));};
+  return svg(348,240,'<g transform="translate(24 12)">'+P('M150 60L60 30 24 110 90 190 150 160 210 190 276 110 240 30z','#CDE8F6',INK)+AX(150,6,220)+(o.x||'')+(o.L||[]).map(function(a){return L.apply(null,a);}).join('')+(o.A||[]).map(function(a){return ang.apply(null,a);}).join('')+Object.keys(PT).map(function(n){var p=PT[n],l=p[0]<150,k=o.P&&!l?(o.P===n?1:0):undefined;return '<g '+(k===undefined?'':'data-k="'+k+'"')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(o.P?12:6)+'" fill="'+(o.P&&(o.now===n)?PK:'#fff')+'" '+INK+'/></g>'+T(p[0]+(l?-1:1)*(o.P?26:20),p[1]+(n==='丙'||n==='己'?20:-10),n,19);}).join('')+'</g>',42);};
+/* 方格紙 */
+var gx=function(x){return 20+x*30;},grid2=function(w,hh,axis,inner,cand){var o='';for(var i=0;i<=w;i++)o+=P('M'+gx(i)+' 20V'+gx(hh),'','stroke="#B9C7CC" stroke-width="1.5"');for(i=0;i<=hh;i++)o+=P('M20 '+gx(i)+'H'+gx(w),'','stroke="#B9C7CC" stroke-width="1.5"');
+  return svg(40+w*30,40+hh*30,R(0,0,40+w*30,40+hh*30,'#fff')+o+AX(gx(axis),6,gx(hh)+14)+inner+(cand||[]).map(function(c){return '<circle cx="'+gx(c[0])+'" cy="'+gx(c[1])+'" r="13" fill="'+(c[2]===undefined?PK:'#fff')+'" fill-opacity="'+(c[2]===undefined?1:.75)+'" stroke="#0D5560" stroke-width="2" '+(c[2]===undefined?'':'data-k="'+c[2]+'" data-m="'+(c[3]||'')+'"')+'/>';}).join(''),42);};
+var dot=function(x,y,t){return '<circle cx="'+gx(x)+'" cy="'+gx(y)+'" r="9" fill="'+PK+'" '+INK+'/>'+T(gx(x)-18,gx(y)-10,t||'',19);};
+var hs=[[5,1],[2,3],[3,3],[3,6],[5,6]],pp=function(a){return 'M'+a.map(function(p){return gx(p[0])+' '+gx(p[1]);}).join('L');},mir=hs.map(function(p){return [10-p[0],p[1]];});
+var half=P(pp(hs),BL,'stroke="#17323A" stroke-width="4" stroke-linejoin="round" fill-opacity=".6"');
+var cutp=function(s){return svg(300,204,s==='flat'?R(50,4,200,196,'#E2556D',INK):s==='fold'?R(50,4,100,196,'#E2556D',INK)+P('M150 60C134 22 70 24 72 78c2 44 50 74 78 100','','stroke="#fff" stroke-width="4" stroke-dasharray="8 6"'):s==='cut'?P('M150 60C134 22 70 24 72 78c2 44 50 74 78 100z','#E2556D',INK):'<g transform="translate(50 0)">'+P(HEART,'#E2556D',INK)+(s==='ax'?AX(100,30,196):'')+'</g>',40);};
+var axsel=function(){return svg(300,204,'<g transform="translate(50 0)">'+P(HEART,'#E2556D',INK)+[['M100 26V190',1,100,14],['M10 90H190',0,196,90],['M40 24L160 176',0,34,18]].map(function(a){return '<g data-k="'+a[1]+'">'+P(a[0],'','stroke="#17323A" stroke-width="5" stroke-dasharray="10 7"')+'<circle cx="'+a[2]+'" cy="'+a[3]+'" r="11" fill="#fff" '+INK+'/></g>';}).join('')+'</g>',40);};
+UNITS[10]={name:'線對稱圖形',theme:'剪紙小店',wall:'#1C6B57',wall2:'#114A3B',bg:'#DDF1EA',ic:wrap(fly),S:[
+{t:'只有一半',m:1,k:'今天要學：剪一半，就能得到一整個',f:open({q:'剪紙小店掉了半隻蝴蝶。拿鏡子照照看！',tap:'放上鏡子',v:wrap(sym(fly,'half',1)),v2:wrap(sym(fly,'',1)),w:20,q2:'變成完整的蝴蝶了！左邊和右邊，有什麼一樣的地方？',o:['形狀一樣','大小一樣','都一樣'],y:'仔細看，形狀和大小都一樣，只是左右相反。'}),n:['先問「另一半長什麼樣子？」，再按「放上鏡子」。','可以用真的小鏡子，放在半張圖的邊邊。計時會自動開始。']},
+{t:'動手剪',m:4,k:'對摺後兩邊完全疊合，是線對稱圖形；摺線叫對稱軸',f:seq([
+  stages({q:'拿出色紙，跟著一起做。',w:26,v:cutp('flat'),S:[{b:'對摺',v:cutp('fold'),m:'沿著摺線，畫半顆愛心。'},{b:'剪下來',v:cutp('cut'),m:'小心剪，剪好先不要打開。'},{b:'打開！',hot:1,v:cutp('open'),m:'半顆變成一整顆愛心！'}]}),
+  taps({q:'哪一條線是剛才的摺線？點線旁邊的圓圈。',w:26,v:axsel(),v2:cutp('ax'),n:'沿這條線摺，兩邊疊不起來。',y:'這條摺線，叫做「對稱軸」。'})]),n:['先發安全剪刀，並畫好半顆愛心的線。提醒：摺線那一邊不要剪斷。','剪完請學生用色筆描出對稱軸。課本 10-1']},
+{t:'是不是',m:2,k:'兩邊能完全疊合，才是線對稱圖形',f:seq([
+  isq('等腰三角形',1,'完全疊合，是線對稱圖形。'),isq('一般的平行四邊形',0,'兩邊沒有疊在一起，不是線對稱圖形。'),isq('國字「中」',1,'左右完全疊合，是線對稱圖形。'),isq('國字「上」',0,'右邊多了一橫，疊不起來，不是。')]),n:['先用手勢猜，再按答案看它對摺。','菱形和長方形是特別的平行四邊形，它們是線對稱圖形；這裡用的是一般的平行四邊形。課本 10-1']},
+{t:'有幾條對稱軸',m:2,k:'正幾邊形，就有幾條對稱軸',f:seq([
+  axq('長方形',R(20,60,200,120,BL,INK),[0,90],[31,-31],'長方形有 2 條。斜的對摺，疊不起來！'),
+  axq('正三角形',poly(3,-90),reg(3,-90),[0],'正三角形有 3 條。'),
+  axq('正方形',poly(4,-45),reg(4,-45),[],'正方形有 4 條，斜的也可以！'),
+  Q({q:'正三角形 3 條，正方形 4 條。正五邊形有幾條？',w:18,v:svg(240,230,poly(5,-90),36),v2:axes(poly(5,-90),reg(5,-90),[]).replace(/data-k="1" class="ax"/g,'class="ax hit"'),o:[4,5,10],a:5,y:'正五邊形有 5 條。正幾邊形，就有幾條！',n:'看規律：正三角形 3 條，正方形 4 條。'})]),n:['準備長方形和正方形的紙，讓學生實際斜著摺看看。','答案：2、3、4、5 條。課本 10-1']},
+{t:'找好朋友',m:3,k:'對摺後疊在一起的，是對稱點、對稱邊、對稱角',f:seq([
+  taps({q:'紙風箏對摺後，甲點會和哪一點疊在一起？點它。',w:28,v:kite({P:'丁',now:'甲'}),n:'甲在上面。對摺後，會碰到同樣高的點。',y:'丁和甲是「對稱點」。'}),
+  taps({q:'粉紅色的「甲乙」邊，對稱邊是哪一條？',w:28,v:kite({L:[['甲','乙',PK],['丁','戊','#17323A',1],['戊','己','#17323A',0]]}),n:'甲的對稱點是丁，乙的對稱點是戊。',y:'「丁戊」邊和「甲乙」邊是「對稱邊」。'}),
+  taps({q:'粉紅色的角乙，對稱角是哪一個？',w:28,v:kite({A:[['乙',PK],['丁','#fff',0],['戊','#fff',1],['己','#fff',0]]}),n:'乙的對稱點是哪一點？',y:'角戊和角乙是「對稱角」。'})]),n:['用剪好的紙蝴蝶或愛心，標上點，再對摺檢查。','答案：丁、丁戊、角戊。課本 10-2']},
+{t:'一樣長、一樣大',m:2,k:'對稱邊一樣長，對稱角一樣大',f:seq([
+  Q({q:'甲乙邊長 5 公分。丁戊邊長多少？',w:28,v:kite({L:[['甲','乙',PK],['丁','戊',BL]],x:T(22,62,'5',20)+T(276,62,'？',22)}),o:['5 公分','10 公分','不知道'],a:'5 公分',y:'對稱邊一樣長，不用量就知道！',n:'對摺後，這兩條邊會疊在一起。'}),
+  Q({q:'角乙是 116 度。角戊是幾度？',w:28,v:kite({A:[['乙',PK],['戊',BL]],x:T(94,116,'116 度',17)+T(222,116,'？',22)}),o:['64 度','116 度','100 度'],a:'116 度',y:'對稱角一樣大，也是 116 度。',n:'對摺後，這兩個角會疊在一起。'})]),n:['圖是示意圖，邊長和角度不用拿尺量。','答案：5 公分、116 度。課本 10-2']},
+{t:'離線一樣遠',m:2,k:'對稱點到對稱軸一樣遠，連線和對稱軸垂直',f:seq([
+  taps({q:'甲離對稱軸 3 格。它的對稱點在哪裡？點它。',w:28,v:grid2(10,5,5,dot(2,2,'甲'),[[7,2,0,'數一數，離對稱軸只有 2 格。'],[8,2,1],[9,2,0,'太遠了，離對稱軸有 4 格。'],[8,4,0,'要和甲在同一排。']]),v2:grid2(10,5,5,P('M'+gx(2)+' '+gx(2)+'H'+gx(8),'','stroke="#E0368C" stroke-width="4"')+R(gx(5),gx(2)-13,13,13,'none','stroke="#17323A" stroke-width="2.5"')+T(gx(3.5),gx(2)-8,'3 格',18)+T(gx(6.7),gx(2)-8,'3 格',18)+dot(2,2,'甲')+dot(8,2)),y:'右邊也是 3 格。兩點的連線，和對稱軸垂直。'})]),n:['請學生用手指從對稱軸開始數：1 格、2 格、3 格。','課本 10-2']},
+{t:'畫另一半',m:2,k:'先找對稱點，再連線',f:seq([
+  taps({q:'小房子只有左半邊。從對稱軸開始數格子，點出右邊的 3 個對稱點。',w:28,v:grid2(10,7,5,half,[[8,3,1],[7,3,1],[7,6,1],[9,3,0,'左邊的屋簷離線 3 格，右邊也要 3 格。'],[8,6,0,'左邊的牆離線 2 格，右邊也要 2 格。'],[6,3,0,'左邊離線幾格？再數一次。']]),on:function(k,p,t){t.setAttribute('fill',PK);},y:'3 個對稱點都找到了！',nx:'連起來'}),
+  stages({q:'點找好了，把點連起來！',w:28,v:grid2(10,7,5,half+[[8,3],[7,3],[7,6]].map(function(a){return dot(a[0],a[1]);}).join('')),S:[{b:'連線',v:grid2(10,7,5,half+P(pp(mir),'#F28CB1','stroke="#17323A" stroke-width="4" stroke-linejoin="round" fill-opacity=".6"')),m:'房子完成了！左右兩邊一樣。'}]})]),n:['發方格紙，學生可以跟著畫一次。','三步驟：數格子、點點、連線。課本 10-3']},
+{t:'總整理',m:2,k:'摺得起來、疊得剛好，就是線對稱',f:recap({q:'先說答案，再翻牌！',Q:[['對摺後的摺線叫什麼？','對稱軸','兩邊完全疊合'],['一般的平行四邊形是線對稱嗎？','不是','疊不起來'],['長方形有幾條對稱軸？','2 條','斜的不行'],['正五邊形有幾條？','5 條','正幾邊形就有幾條'],['對稱邊 5 公分，另一邊呢？','5 公分','一樣長'],['左邊離線 3 格，右邊呢？','3 格','一樣遠']]}),n:['展示學生的剪紙，請他們指出對稱軸。','最後找一找，教室裡有什麼東西是線對稱。']}
+]};
+})();
+/* ===== 換頁、計時、選單 ===== */
+var ok1={};
+function dots(){$('#dots').innerHTML='';S.forEach(function(s,i){var b=h('<button type="button" aria-label="第 '+(i+1)+' 頁 '+s.t+'" class="'+(okd[i]?'ok ':'')+(i===cur?'now':'')+'">'+(i+1)+'</button>');b.onclick=function(){go(i);};$('#dots').append(b);});$('#prev').disabled=!cur;$('#next').disabled=cur===S.length-1;}
+function go(i){run++;cur=i;var s=S[i];try{speechSynthesis.cancel();}catch(e){}act.innerHTML='';msg('');$('#ttl').textContent=s.t;$('#min').textContent='建議 '+s.m+' 分鐘';$('#key').innerHTML=s.k;$('#key').classList.remove('on');$('#note').innerHTML=s.n.map(function(x){return '<p>'+x+'</p>';}).join('');s.f();dots();scrollTo(0,0);if(location.hash!=='#u'+U.n+'-'+(i+1))location.hash='u'+U.n+'-'+(i+1);}
+$('#prev').onclick=function(){if(cur)go(cur-1);};$('#next').onclick=function(){if(cur<S.length-1)go(cur+1);};
+$('#redo').onclick=function(){delete okd[cur];go(cur);};
+$('#noteb').onclick=function(){var n=$('#note');n.hidden=!n.hidden;this.classList.toggle('on',!n.hidden);this.setAttribute('aria-expanded',!n.hidden);};
+$('#say').onclick=function(){var t=$('#ask').textContent;if($('#key').classList.contains('on'))t+='。重點：'+(S[cur].kt||S[cur].k);say(t.replace(/×/g,'乘以').replace(/÷/g,'除以').replace(/＝/g,'等於'));};
+document.addEventListener('keydown',function(e){if(!U)return;if(e.key==='ArrowRight'||e.key==='PageDown')$('#next').click();if(e.key==='ArrowLeft'||e.key==='PageUp')$('#prev').click();});
+var sec=0,tm=0;function tick(only){if(tm){if(only)return;clearInterval(tm);tm=0;}else tm=setInterval(function(){sec++;show();},1000);show();}
+function show(){var z=function(n){return (n<10?'0':'')+n;};$('#clock').textContent=(tm?'計時 ':sec?'暫停 ':'計時 ')+z(Math.floor(sec/60))+':'+z(sec%60);$('#clock').classList.toggle('on',sec>=1200);}
+$('#clock').onclick=function(){tick();};
+function fromHash(){var m=/^#(?:u(\d+)-|p)(\d+)$/.exec(location.hash),u=m?+(m[1]||1):0;if(!u||!UNITS[u])return null;return [u,Math.min(m[2],UNITS[u].S.length)-1];}
+function route(){var a=fromHash();if(!a)return home();if(U&&U.n===a[0]&&cur===a[1]&&!$('main').hidden)return;enter(a[0],a[1]);}
+function chrome(on){$('main').hidden=$('nav').hidden=!on;$('#home').hidden=on;$$('header .tool').forEach(function(b){b.hidden=!on;});$('#portal').hidden=on||location.hostname!=='seteacherko.github.io';}
+function enter(n,i){if(!U||U.n!==n){U=UNITS[n];S=U.S;okd=ok1[n]=ok1[n]||{};if(tm)clearInterval(tm);tm=0;sec=0;show();document.documentElement.style.setProperty('--wall',U.wall);document.documentElement.style.setProperty('--wall2',U.wall2);$('h1').textContent=U.theme+'：'+U.name;}chrome(true);go(i);}
+function home(){run++;U=null;try{speechSynthesis.cancel();}catch(e){}if(tm)clearInterval(tm);tm=0;document.documentElement.style.setProperty('--wall','#0D5560');document.documentElement.style.setProperty('--wall2','#0A434C');$('h1').textContent='五下數學概念互動教材';chrome(false);
+  $('.units').innerHTML='';UNITS.forEach(function(u,i){if(!i)return;var d=ok1[i]?Object.keys(ok1[i]).length:0,b=h('<button type="button"><span class="art" style="background:'+u.bg+'">'+u.ic+'</span><span class="tx"><b>'+u.theme+'</b>第 '+i+' 單元　'+u.name+(d?'<br><span class="st">完成 '+d+' / '+u.S.length+' 頁</span>':'')+'</span></button>');b.onclick=function(){location.hash='u'+i+'-1';};$('.units').append(b);});scrollTo(0,0);}
+UNITS.forEach(function(u,i){if(u)u.n=i;});
+$('#menu').onclick=function(){location.hash='menu';};
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
