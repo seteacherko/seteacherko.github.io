@@ -1885,7 +1885,7 @@ function toSpeech(el){
   const c=el.cloneNode(true);
   c.querySelectorAll('svg,.no-say,table.ladder').forEach(x=>x.remove());
   c.querySelectorAll('.fr').forEach(f=>f.replaceWith(f.getAttribute('aria-label')||'多少'));
-  c.querySelectorAll('.peek').forEach(p=>{const v=p.querySelector('.peek-v');p.replaceWith(v&&!v.hidden?v.textContent:'多少');});
+  c.querySelectorAll('.peek').forEach(p=>{const v=p.querySelector('.peek-v');const t=v?v.textContent.trim():'';p.replaceWith(v&&!v.hidden?t:/\d/.test(t)&&!/^[+−×÷]/.test(t)?'多少':'什麼');});
   c.querySelectorAll('button').forEach(x=>x.remove());
   c.querySelectorAll('input').forEach(i=>i.replaceWith('多少'));
   return c.textContent.replace(/×/g,'乘').replace(/÷/g,'除以').replace(/＝|=/g,'等於').replace(/≈/g,'大約是').replace(/−/g,'減').replace(/\+|＋/g,'加').replace(/→/g,'變成')
