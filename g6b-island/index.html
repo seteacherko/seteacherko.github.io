@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>115B-6K 環島闖關隊</title>
+<title>115B-6K 環島大冒險</title>
 <meta name="claude:search" content="六年級下學期數學習作複習遊戲，用臺灣環島旅行當主題。從臺北出發，經過臺中、臺南、高雄、臺東、花蓮，六站就是六個單元：趕走搗蛋鬼、點亮店家、翻卡片、打關主。有一般版和簡化版，題目會依照答題表現變難或變簡單，有學習紀錄和老師頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -121,7 +121,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 <div class="app">
   <header>
     <button class="pill" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>返回</button>
-    <h1 id="ttl">115B-6K　環島闖關隊</h1>
+    <h1 id="ttl">115B-6K　環島大冒險</h1>
     <div id="mini"></div>
     <button class="pill" id="who" aria-label="換代號"><b></b><span></span></button>
     <button class="pill" id="readT" aria-pressed="false">朗讀</button>
@@ -862,8 +862,8 @@ const show=(cls,h)=>{stopSpeak();main.className=cls;main.innerHTML=h;window.scro
 const got=p=>CARD.map((c,i)=>i).filter(i=>p.C[i]);
 /* ---------- 選版本和代號 ---------- */
 const SITE=location.hostname==='seteacherko.github.io';
-function pickWho(){head('115B-6K　環島闖關隊','');if(SITE){$('home').style.display='';$('home').onclick=()=>{location.href='../'}}
-  const v=DB.v;show('who',`<section class="hero">${BG[0]}<div class="ht"><h2>環島闖關隊</h2><p>搗蛋鬼把每一站的燈都弄熄了！<br>環島六站，答對題目，把燈點亮。</p></div><div class="hc">${cardH(39,3)}${cardH(17,2)}${cardH(4,1)}</div><div class="hi">${IMP(IC[0])}</div></section>
+function pickWho(){head('115B-6K　環島大冒險','');if(SITE){$('home').style.display='';$('home').onclick=()=>{location.href='../'}}
+  const v=DB.v;show('who',`<section class="hero">${BG[0]}<div class="ht"><h2>環島大冒險</h2><p>搗蛋鬼把每一站的燈都弄熄了！<br>環島六站，答對題目，把燈點亮。</p></div><div class="hc">${cardH(39,3)}${cardH(17,2)}${cardH(4,1)}</div><div class="hi">${IMP(IC[0])}</div></section>
   <section class="pickw"><h3>1. 選版本</h3><div class="vers">${['a','b'].map(x=>`<button data-v="${x}" aria-pressed="${v===x}">${VN[x]}</button>`).join('')}</div><h3>2. 選你的隊員代號</h3><div class="team">${TEAM.map((n,i)=>{const p=DB.P[v+i];return `<button data-w="${i}" class="${DB.cur===v+i?'cur':''}"><b>${FACE[i]}</b><span>${n}</span><small>${p&&p.L.length?`${got(p).length} 張卡片`:'新隊員'}</small></button>`}).join('')}</div>
   <p class="note">${canSave?'紀錄會存在這台平板。每次請選同一個版本和代號。':'這個瀏覽器不能存紀錄，關掉後紀錄會不見。'}</p><button class="txt" id="tea">老師查看紀錄</button></section>`);
   main.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{DB.v=b.dataset.v;save();pickWho()});
@@ -872,7 +872,7 @@ function pickWho(){head('115B-6K　環島闖關隊','');if(SITE){$('home').style
 let MU=-1;
 const bestCards=(p,L)=>L.filter(i=>p.C[i]).concat(L.filter(i=>!p.C[i]));
 function map(){if(!DB.cur)return go('who');const p=me(),g=got(p);if(MU<0||!uOpen(p,MU))MU=hereU(p);const u=MU,A=STA[u],U=UNITS[u],f=flagged(p,u),won=UNITS.filter((x,i)=>flagged(p,i)).length;let run=0;while(run<UNITS.length&&flagged(p,run))run++;
-  head(`115B-6K　環島闖關隊<small>${VN[ver()]}</small>`,'');
+  head(`115B-6K　環島大冒險<small>${VN[ver()]}</small>`,'');
   const all=ALL.filter(k=>{const s=status(p.S[k]);return s===1||s===2}),wk=keysOf(u).filter(k=>all.indexOf(k)>=0).sort((a,b)=>status(p.S[a])-status(p.S[b])||p.S[a].o-p.S[b].o),lit=keysOf(u).filter(k=>p.S[k]&&p.S[k].rd).length,done=keysOf(u).some(k=>p.S[k]&&p.S[k].n);
   show('map',`<section class="isl"><div class="iw">${TWMAP(run)}${STOP.map((s,i)=>{const q=XY([s[1],s[2]]),o=uOpen(p,i),w=flagged(p,i);return `<button class="stp${o?w?' won':' op':' soon'}${i===u?' now':''}${i===1||i===2||i===3?' lf':''}" data-u="${i}" ${o?'':'disabled'} ${i===u?'aria-current="true"':''} style="left:${q[0]/4.4}%;top:${q[1]/6.68}%"><i>${o?w?'★':i+1:LOCK}</i><span><b>${s[0]}</b><small>單元 ${i+1}</small></span></button>`}).join('')}</div></section>
   <section class="mr"><div class="tk"><em>第 ${u+1} 站　單元 ${U.no}</em><h2>${A.n}</h2><p>${U.name}</p><div class="lamps">${A.s.map((x,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}<span>亮燈 ${lit} / ${A.s.length}</span></div>
@@ -1022,7 +1022,7 @@ const ids=()=>Object.keys(DB.P).filter(i=>DB.P[i].L.length).sort(),nm=i=>`${TEAM
 const advise=(p,k)=>{const S=p.S[k],t=status(S);return t===3?(S.c3?'已能做延伸題':'可以挑戰火車'):t===2?'再練 1、2 回':S.lv===1?'需要陪著一步一步做':'需要再練習'};
 function rows(p){const L=[];UNITS.forEach((U,u)=>U.sk.forEach((S,s)=>{const r=p.S[sk(u,s)];if(r&&r.n)L.push([`${U.no} ${U.name}`,S.sec+' '+S.t,STN[status(r)],LV[r.lv],`${r.ok}/${r.n}`,pct(r.ok,r.n),r.d,advise(p,sk(u,s))])}));return L}
 const HDR=['單元','重點','狀態','目前難度','第一次就答對','比率','最近練習','建議'];
-function report(i){const p=DB.P[i],o=[`環島闖關隊　學習紀錄　${nm(i)}　${today()}`];o.push('關主挑戰：'+(UNITS.map((U,u)=>(p.T[u]||[]).length?`單元 ${U.no}：${p.T[u].map(x=>`${x.s}/${x.n}（${x.d}）`).join('、')}`:'').filter(Boolean).join('；')||'還沒做'),'',HDR.join('\t'));rows(p).forEach(r=>o.push(r.join('\t').replace(/(\d+)\/(\d+)/,'$1 / $2')));
+function report(i){const p=DB.P[i],o=[`環島大冒險　學習紀錄　${nm(i)}　${today()}`];o.push('關主挑戰：'+(UNITS.map((U,u)=>(p.T[u]||[]).length?`單元 ${U.no}：${p.T[u].map(x=>`${x.s}/${x.n}（${x.d}）`).join('、')}`:'').filter(Boolean).join('；')||'還沒做'),'',HDR.join('\t'));rows(p).forEach(r=>o.push(r.join('\t').replace(/(\d+)\/(\d+)/,'$1 / $2')));
   const w=p.L.filter(x=>x.r<2).slice(-30).reverse();if(w.length){o.push('','需要協助的題目（最近 30 題）',['時間','重點','難度','結果','題目','學生的答案','正確做法'].join('\t'));w.forEach(x=>o.push([x.t,SKL(x.k).t,LV[x.l],['看做法','看提示'][x.r],x.q,x.w.join('、'),x.a].join('\t')))}return o.join('\n')}
 let tw_='',tOK=false,pin='';
 /* 老師密碼：4 個數字，離開老師頁或重新整理後要再輸入一次。CODE 是換算過的值 */
