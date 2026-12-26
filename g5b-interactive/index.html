@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>5B 數學互動學習站</title>
-<meta name="claude:search" content="國小五年級下學期數學的互動學習網站。左邊看動畫，右邊動手做：填位值表、寫分數、點小數點、在方格紙上點對稱點。每題有提示和朗讀，答對才往下，並留下學習紀錄。單元：數的十進位結構、分數的計算、長方體與正方體的體積、小數、生活中的大單位、時間的乘除、容積、比率與百分率、表面積、線對稱圖形。">
+<title>5B 數學小步走</title>
+<meta name="claude:search" content="5B 數學小步走：國小五年級下學期數學的互動學習網站。左邊看動畫，右邊動手做：填位值表、寫分數、點小數點、在方格紙上點對稱點。每題有提示和朗讀，答對才往下，並留下學習紀錄。單元：數的十進位結構、分數的計算、長方體與正方體的體積、小數、生活中的大單位、時間的乘除、容積、比率與百分率、表面積、線對稱圖形。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
@@ -1477,7 +1477,7 @@ const BOOK=[
 ];
 
 
-const SITE_NAME='5B 數學互動學習站',KEY='g5b-inter-v1';
+const SITE_NAME='5B 數學小步走',KEY='g5b-inter-v1';
 /* 所有做好的小節排成一列，方便存進度 */
 const PARTS=[];BOOK.forEach(b=>(b.parts||[]).forEach(p=>{p.unit=b;PARTS.push(p);}));
 
@@ -1489,8 +1489,16 @@ const starsHTML=n=>`<span class="stars" aria-label="${n} 個笑臉">${[0,1,2].ma
 
 /* ================= speech ================= */
 const autoOn=()=>store.auto!==false;
-function toSpeech(el){const c=el.cloneNode(true);c.querySelectorAll('svg,button,.qno').forEach(x=>x.remove());c.querySelectorAll('.ns').forEach(x=>x.replaceWith('這個數'));c.querySelectorAll('.fr').forEach(f=>f.replaceWith(f.getAttribute('aria-label')||''));
-  return c.textContent.replace(/×/g,'乘').replace(/÷/g,'除以').replace(/[＝=]/g,'等於').replace(/−/g,'減').replace(/[+＋]/g,'加').replace(/○/g,'圈圈').replace(/＞/g,'大於').replace(/＜/g,'小於').replace(/[?？]/g,'？').replace(/等於\s*？/g,'等於多少？').replace(/[←→]/g,'，').replace(/(\d) (?=\d)/g,'$1').replace(/\s+/g,' ');}
+function toSpeech(el){const c=el.cloneNode(true);c.querySelectorAll('br').forEach(x=>x.replaceWith('　'));c.querySelectorAll('svg,button,.qno').forEach(x=>x.remove());c.querySelectorAll('.ns').forEach(x=>x.replaceWith('這個數'));c.querySelectorAll('.fr').forEach(f=>f.replaceWith(f.getAttribute('aria-label')||''));
+  return c.textContent.replace(/×/g,'乘').replace(/÷/g,'除以').replace(/[＝=]/g,'等於').replace(/−/g,'減').replace(/[+＋]/g,'加').replace(/○/g,'圈圈').replace(/＞/g,'大於').replace(/＜/g,'小於').replace(/([^\s])\s+？$/,'$1？').replace(/等於\s*\?/g,'等於多少？').replace(/ ?\? ?/g,'多少').replace(/等於\s*？/g,'等於多少？').replace(/[←→]/g,'，').replace(/(\d) (?=\d)/g,'$1').replace(/\s+/g,' ');}
+/* 題目的朗讀：空格要填數字，唸「多少」；要填文字，唸「什麼」 */
+const isNum=o=>/^\d/.test(o.replace(/<[^>]+>/g,'').trim());
+function qSpeech(q,el){
+  let s=toSpeech(el).trim();const word=q.t==='choice'?(q.opts.every(isNum)?'多少':/<svg/.test(q.opts[0])?'哪一個':'什麼'):'多少';
+  if(q.t==='multi'&&!q.parts.some(p=>p.d)&&(q.parts.length>1||q.parts[0].pre)){const say=x=>{const e=document.createElement('div');e.innerHTML=x||'';return toSpeech(e).trim();};
+    return s.replace(/(是|成)？$/,'$1，')+' '+q.parts.map(p=>say(p.pre)+'多少'+say(p.post)).join('，')+'？';}
+  if((q.t==='num'||q.t==='multi')&&/：$/.test(s))return s.replace(/：$/,'是多少？');
+  return s.replace(/(是|成|要)？$/,'$1'+word+'？');}
 const hush=()=>{try{speechSynthesis.cancel();}catch(e){}};
 function speak(t,keep){try{const s=speechSynthesis;if(!keep)s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/乘/g,'成').replace(/長方形/g,'常方形'));u.lang='zh-TW';u.rate=.82;const vs=s.getVoices(),v=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;s.speak(u);}catch(e){}}
 const sayBtn=f=>{const b=h(`<button class="say" type="button" aria-label="唸給我聽">${ICON.say}</button>`);b.onclick=()=>speak(f());return b;};
@@ -1510,7 +1518,7 @@ const CIRC='①②③④⑤⑥⑦⑧';
 const ansText=q=>q.t==='choice'?q.opts[q.a]:q.t==='dot'?q.num.slice(0,q.at)+'.'+q.num.slice(q.at):q.t==='grid'?'':q.t==='num'?`${q.a}${q.unit?' '+q.unit:''}`:q.t==='place'?q.cols.reduce((o,c)=>c==='.'?{s:o.s+'.',k:o.k}:{s:o.s+q.a[o.k],k:o.k+1},{s:'',k:0}).s.replace(/^(\d{1,4})(\d{4})(\d{4})$/,'$1 $2 $3'):q.parts.map(p=>`${p.pre||''} ${p.d?F(p.n,p.d):p.a} ${p.post||''}`).join('　');
 function ask(q,host,no,intro,done,c){
   const w=h(`<div class="q"><div class="qp"><div class="t"><span class="qno">${CIRC[no]}</span>${q.lead?q.lead+'<br>':''}${q.p}</div></div><div class="qa"></div><div class="fb" aria-live="polite"></div></div>`);
-  const talk=()=>q.say||toSpeech($('.qp .t',w));
+  const talk=()=>q.say||qSpeech(q,$('.qp .t',w));
   $('.qp',w).prepend(sayBtn(talk));
   /* 幫幫我：隨時可以按。先給提示和圖，再看示範或拆成小步驟，最後才給答案 */
   const H=helpOf(q,c),hb=q.t==='ten'?null:h(`<button class="helpb" type="button">${ICON.bulb}<span>幫幫我</span></button>`);let helped=0,idle=0,reveal=()=>{};
@@ -1748,7 +1756,7 @@ function records(){
 }
 function route(){const x=location.hash.slice(1),p=PARTS.find(v=>'s'+v.no===x),u=BOOK.findIndex(v=>v.parts&&'u'+v.no===x);if(x==='records')records();else if(p)start(p,false,store.at[p.no]||0);else if(u>=0)unit(u);else home();}
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',saveOpen);
-window.__T={PARTS,helpOf,demoOf,mkDrill,calcHelp,get L(){return L;},go:(pi,i)=>{start(PARTS[pi]);L.i=i;card();}};
+window.__T={PARTS,toSpeech,qSpeech,helpOf,demoOf,mkDrill,calcHelp,get L(){return L;},go:(pi,i)=>{start(PARTS[pi]);L.i=i;card();}};
 route();
 })();
 </script>
