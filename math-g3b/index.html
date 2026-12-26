@@ -2274,10 +2274,10 @@ function toSpeech(el){
   const c=el.cloneNode(true);
   c.querySelectorAll('svg,.no-say,table.ladder').forEach(x=>x.remove());
   c.querySelectorAll('.fr').forEach(f=>f.replaceWith(f.getAttribute('aria-label')||'多少'));
-  c.querySelectorAll('.peek').forEach(p=>{const v=p.querySelector('.peek-v');p.replaceWith(v&&!v.hidden?v.textContent:'多少');});
+  c.querySelectorAll('.peek').forEach(p=>{const v=p.querySelector('.peek-v');p.replaceWith(v&&!v.hidden?v.textContent:/\d/.test(v?v.textContent:'')?'多少':'什麼');});
   c.querySelectorAll('button').forEach(x=>x.remove());
   c.querySelectorAll('input').forEach(i=>i.replaceWith('多少'));
-  return c.textContent.replace(/×/g,'乘').replace(/÷/g,'除以').replace(/＝|=/g,'等於').replace(/≈/g,'大約是').replace(/−/g,'減').replace(/\+|＋/g,'加').replace(/→/g,'變成')
+  return c.textContent.replace(/(?:□|[（(][\s　]*[）)])\s*是多少/g,'空格是多少').replace(/(\d)\s*[（(][\s　]*[）)]/g,'$1 什麼').replace(/[（(][\s　]*[）)]/g,' 多少 ').replace(/×/g,'乘').replace(/÷/g,'除以').replace(/＝|=/g,'等於').replace(/≈/g,'大約是').replace(/−/g,'減').replace(/\+|＋/g,'加').replace(/→/g,'變成')
     .replace(/\s:\s/g,'比').replace(/□|\?/g,'多少').replace(/°/g,'度').replace(/公里\/時/g,'公里每小時').replace(/公尺\/分/g,'公尺每分鐘').replace(/公尺\/秒/g,'公尺每秒').replace(/\s+/g,' ');
 }
 /* 破音字：只改「念出來的聲音」，用同音字讓語音照台灣讀法念（畫面上的字不變） */const PRON=[[/((?:^|[^因餘合除概倍分小整位質個]))數(?=一數|到|過|數看|錯|漏|出來|一下|看看|清楚|上去|下去|反了|杯數|甲|乙)/g,'$1暑'],[/暑一數/g,'暑一暑'],[/暑數看/g,'暑暑看'],[/(接著|怎麼|往回|繼續|最後|排一排|一格一格|一種一種|一排一排|一隻一隻|一顆一顆|一根一根|回|多|少|後|往下|往上|往前|往後|著|再|先|就|要|只|倒|開始|重複|重新|從頭|一個一個|兩個兩個|五個五個|十個十個|左邊|右邊|哪邊|這邊|那邊|一起|自己|可以|會|能|來|去|跳|請|指著)數(?![字學量線列])/g,'$1暑'],[/(因|餘|合|除|概|倍|分|小|整|位|質|個|次|奇|偶|加|減)數/g,'$1樹'],[/數(?=列)/g,'樹'],[/評量/g,'評良'],[/((?:^|[^數容重水總質能流音考測力雨產]))量(?=一量|長度|到|了|出|看看|東西|桌子|同一|一下|家|一個)/g,'$1良'],[/良一量/g,'良一良'],[/(尺|積木|紋針|開始|來|再|先|東西|接一個|大的|短的)量/g,'$1良'],[/從重到輕/g,'從眾到輕'],[/長(?=方形|方體)/g,'常'],[/只(?=有)/g,'止'],[/幾(?=份|下|就|又|還|都|張|格就)/g,'己'],[/塊地/g,'塊弟'],[/從大到小/g,'從大的到小的'],[/(張|算|看)得(?=比較|對|出)/g,'$1的'],[/卷/g,'倦'],[/曲線/g,'屈線'],[/乘/g,'成'],[/差/g,'插'],[/教學/g,'叫學'],[/哪裡都/g,'哪裡兜'],[/倒出/g,'到出'],[/((?:^|[^的之]))和(?!差積商|插積商|不變|除以|[，。、？！：；）」]|$)/g,'$1漢'],[/(內角|外角|兩角|角)漢(?=是|為|等於|幾|[，。、？！：；）」]|$)/g,'$1和'],[/兩邊漢(?=短|長|大|小|還)/g,'兩邊和'],[/綜/g,'粽'],[/調(?=成)/g,'條'],[/括號/g,'闊號'],[/留空/g,'留控'],[/點數(?=與對應)/g,'點暑'],[/讀數/g,'讀樹']];function pron(t){t=String(t);PRON.forEach(([r,x])=>{t=t.replace(r,x);});return t;}function speak(t){
