@@ -137,8 +137,14 @@ textarea{width:100%;font:17px/1.6 "Noto Sans TC",sans-serif;padding:10px 12px;bo
  <button id="cl">關閉</button>
 </div></div>
 
+<p id="err" hidden style="position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;padding:12px 16px;background:#fff;color:#7a1230;font-size:16px"></p>
 <script>
-{
+/* 程式出錯時把訊息顯示在畫面下方，方便拍照回報 */
+window.onerror=function(m,u,l){var e=document.getElementById('err');e.hidden=false;e.textContent='遊戲沒有正常啟動，請重新整理；還是不行的話，請把這行拍下來：'+m+'（第 '+l+' 行）';};
+</script>
+<script>
+/* 一定要包在函式裡：iPadOS 16 以前的 Safari，直接用大括號包住會找不到變數 */
+(function(){'use strict';
 const $=i=>document.getElementById(i),stage=$('stage'),info=$('info');
 const rnd=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -377,5 +383,5 @@ function boot(d){
 $('up').hidden=location.hostname!=='seteacherko.github.io';
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
-}
+})();
 </script></body></html>
