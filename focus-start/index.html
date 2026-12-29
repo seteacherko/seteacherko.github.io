@@ -20,20 +20,21 @@ button.main{background:var(--hot);color:#fff;font-size:26px;min-height:68px;padd
 
 <style>
 #home{position:relative;min-height:100%;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 78%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-#land{position:absolute;inset:auto 0 0;width:100%;height:34%}
-.side{position:relative;z-index:2;padding:clamp(18px,4vh,44px) 0 24px max(4vw,16px);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);justify-content:center;align-items:flex-start}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+#land{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
+.side{position:relative;z-index:2;padding:4vh 0 24px 4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:44px;font-size:clamp(34px,5vw,52px);line-height:1.05}
+.side>*{margin-bottom:14px}
 #stages{display:grid;gap:10px;width:100%;max-width:500px}
 #stages button{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;text-align:left;padding:10px 18px 10px 12px;min-height:72px;font-size:23px;line-height:1.25}
 #stages small{display:block;font:15px/1.4 "Noto Sans TC",sans-serif}
 #stages svg{width:48px;height:48px}
 #stages em{font-style:normal;font-size:16px;background:var(--lit);border-radius:9px;padding:3px 10px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{display:flex;flex-wrap:wrap;margin:-5px;align-items:center}.row>*{margin:5px!important}.side .row{margin-bottom:9px}
 .seg{display:flex;background:var(--card);border-radius:16px;padding:4px}
 .seg button{min-height:46px;padding:4px 18px;border-radius:12px;font-size:18px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 #up{display:grid;place-items:center;min-height:52px;padding:8px 18px;border-radius:16px;background:var(--card);color:var(--ink);font:18px Huninn,"Noto Sans TC",sans-serif;text-decoration:none}
-#rocket{position:relative;z-index:1;align-self:end;justify-self:center;height:min(88vh,780px);width:100%;transition:transform 2.2s cubic-bezier(.7,0,.9,.5)}
+#rocket{position:relative;z-index:1;align-self:end;justify-self:center;height:88vh;max-height:780px;width:100%;transition:transform 2.2s cubic-bezier(.7,0,.9,.5)}
 #rocket .tank{fill:#5a2a50;transition:fill .5s}#rocket .on{fill:var(--lit)}
 #flame{opacity:0}.go #flame{opacity:1}.go{transform:translateY(-125vh)}
 @media(max-width:640px){#home{display:block}.side{padding:20px 16px 0}#rocket{height:300px;display:block;margin-top:6px}#stages{max-width:none}}
@@ -60,33 +61,33 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
 
 <style>
 #play{height:100%;min-height:440px;background:var(--deep);color:#fff8ea;display:flex;flex-direction:column}
-#bar{display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw)}
+#bar{display:flex;align-items:center;padding:10px 16px}#bar>*{margin-right:12px}#bar>:last-child{margin-right:0}
 #bar button{background:#53284d;color:#fff8ea;font-size:17px;min-height:46px;padding:4px 16px}
-#bar h2{font-size:22px;flex:1}#info{font-size:19px;font-variant-numeric:tabular-nums}
+#bar h2{white-space:nowrap;font-size:22px;flex:1}#info{font-size:19px;font-variant-numeric:tabular-nums}
 #clock{font-size:19px;font-variant-numeric:tabular-nums;min-width:3.6em;text-align:right}
-#pips{display:flex;gap:6px}#pips i{font:15px/1 "Noto Sans TC",sans-serif;padding:8px 10px;border-radius:9px;background:#451a40;color:#d9bfd3}#pips .ok{background:#7b4673;color:#fff}#pips .now{background:var(--lit);color:var(--ink)}
+#pips{display:flex}#pips i{margin-left:6px;font:15px/1 "Noto Sans TC",sans-serif;padding:8px 10px;border-radius:9px;background:#451a40;color:#d9bfd3}#pips .ok{background:#7b4673;color:#fff}#pips .now{background:var(--lit);color:var(--ink)}
 .gain{background:var(--lit);color:var(--ink);border-radius:12px;padding:6px 18px;font-size:21px}
-.pts{font:400 clamp(64px,14vh,112px)/1 Huninn,"Noto Sans TC",sans-serif;color:var(--lit)}
-.rows{display:grid;gap:9px;width:min(100%,560px);font-size:19px}
+.pts{font:400 96px/1 Huninn,"Noto Sans TC",sans-serif;font:400 clamp(64px,14vh,112px)/1 Huninn,"Noto Sans TC",sans-serif;color:var(--lit)}
+.rows{display:grid;gap:9px;width:100%;max-width:560px;font-size:19px}
 .rows div{display:grid;grid-template-columns:4.6em 1fr 4em 4.6em;gap:10px;align-items:center;text-align:right}.rows div>:first-child{text-align:left}
 .rows i{height:16px;border-radius:8px;background:#53284d;overflow:hidden}.rows i b{display:block;height:100%;background:var(--lit)}
-#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(100%,1120px);min-height:0;overflow:auto;align-items:start}
+#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:1120px;min-height:0;overflow:auto;align-items:start}
 #boards section{background:#451a40;border-radius:20px;padding:14px}#boards h3{margin:0 0 10px;font:400 24px/1.2 Huninn,"Noto Sans TC",sans-serif}
 #boards .cur h3{color:var(--lit)}#boards p{font-size:17px;padding:14px 0}
 #boards ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 #boards li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:0 8px;align-items:center;text-align:left;background:#5b2a55;border-radius:12px;padding:6px 12px;font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}
 #boards small{grid-column:2/4;font-size:14px;opacity:.9}#boards .me{background:var(--card);color:var(--ink)}
-@media(max-width:640px){#pips i:not(.now){display:none}#bar{gap:9px;flex-wrap:wrap}.rows{font-size:16px}#boards{grid-template-columns:minmax(0,1fr)}#boards .cur{order:-1}}
-#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,26px);padding:8px max(16px,2vw) 20px;text-align:center}
-#stage h2{font-size:clamp(30px,5vw,44px);line-height:1.15}
+@media(max-width:640px){#pips i:not(.now){display:none}#bar{flex-wrap:wrap}#bar>*{margin-right:8px}.rows{font-size:16px}#boards{grid-template-columns:minmax(0,1fr)}#boards .cur{order:-1}}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px 14px;text-align:center}#stage>*{margin-top:9px;margin-bottom:9px;flex-shrink:0}#stage>#boards,#stage>#box,#stage>#arena{flex-shrink:1}
+#stage h2{font-size:40px;font-size:clamp(30px,5vw,44px);line-height:1.15}
 #stage .t{font-size:20px;max-width:32em}
-.demo{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:center}.demo div{display:grid;justify-items:center;gap:10px;font-size:19px}
+.demo{display:flex;flex-wrap:wrap;justify-content:center}.demo>div{margin:8px 22px}.demo div{display:grid;justify-items:center;gap:10px;font-size:19px}
 .fr{display:grid;place-items:center;border:9px solid #fff8ea;background:#160514;width:1.75em;height:1.75em;font:400 100px/1 Huninn,"Noto Sans TC",sans-serif}
 .fr.c{border-radius:50%}
-#q{font-size:clamp(84px,21vh,170px)}
+#q{font-size:130px;font-size:clamp(84px,21vh,170px)}
 #hint{font-size:22px;min-height:1.6em}
-#ans{display:flex;gap:14px;justify-content:center;width:100%;max-width:760px}
-#ans button{flex:1;font-size:36px;min-height:88px;padding:4px}
+#ans{display:flex;justify-content:center;width:100%;max-width:760px}
+#ans button{flex:1;margin:0 6px;font-size:36px;min-height:88px;padding:4px}
 #ans .no{opacity:.28}#ans .yes{background:var(--lit)}
 #arena{position:relative;flex:1;width:100%;background:#451a40;border-radius:22px;overflow:hidden}
 .ball{position:absolute;left:0;top:0;padding:0;min-height:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--b1),var(--b2) 62%,var(--b3));will-change:transform}
@@ -94,27 +95,27 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
 .ball.t{background:var(--lit);box-shadow:0 0 0 6px #fff}
 .ball.pick{box-shadow:0 0 0 7px var(--lit)}
 .ball.miss{box-shadow:0 0 0 7px #ff7a6b;opacity:.6}
-#box{flex:1;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
-#grid{display:grid;gap:clamp(5px,1.200cqmin,10px);width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+#box{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#grid{display:grid;gap:7px;flex:none}
 #grid button{padding:0;min-height:0;border-radius:12px;font-size:var(--f)}
 #grid .done{background:#6b3b64;color:#d9bfd3}#grid .hit{background:var(--lit)}#grid .bad{background:#ff9d90}#grid .show{outline:6px solid var(--lit);outline-offset:-1px}
-#steps{display:grid;gap:12px;width:min(100%,520px)}#steps button{min-height:72px;font-size:25px}
+#steps{display:grid;gap:12px;width:100%;max-width:520px}#steps button{min-height:72px;font-size:25px}
 </style>
 <section id="play" hidden><div id="bar"><button id="back">回首頁</button><h2 id="name"></h2><div id="pips" aria-hidden="true"></div><div id="info"></div><div id="clock"></div></div><div id="stage" aria-live="polite"></div></section>
 
 <style>
-dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(680px,calc(100% - 32px));max-height:88%;padding:24px;overflow:auto}
-dialog::backdrop{background:#2b0d28b8}dialog h2{font-size:22px;margin:20px 0 6px}dialog h2:first-child{margin-top:0}
-dialog p,dialog li{margin-bottom:8px}dialog ul{margin:0;padding-left:1.3em}dialog a{color:#9c1238}
+.dlg{position:fixed;z-index:9;top:0;left:0;right:0;bottom:0;padding:16px;background:rgba(43,13,40,.72);display:flex;align-items:center;justify-content:center}
+.box{border-radius:22px;background:var(--card);color:var(--ink);width:100%;max-width:680px;max-height:100%;padding:24px;overflow:auto;-webkit-overflow-scrolling:touch}.box h2{font-size:22px;margin:20px 0 6px}.box h2:first-child{margin-top:0}
+.box p,.box li{margin-bottom:8px}.box ul{margin:0;padding-left:1.3em}.box a{color:#9c1238}
 textarea{width:100%;font:17px/1.6 "Noto Sans TC",sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
-.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;accent-color:var(--hot)}
-dialog button{background:var(--ink);color:#fff;margin-top:16px}#names button{margin:0;background:var(--lit);color:var(--ink)}#nf button,.row button{margin-top:0}#anon{background:transparent;color:var(--ink);text-decoration:underline;padding:8px 0}
+.ck{display:flex;align-items:center;min-height:44px}.ck input{flex:none;margin:0 10px 0 0;width:24px;height:24px;accent-color:var(--hot)}
+.box button{background:var(--ink);color:#fff;margin-top:16px}#names button{margin:0;background:var(--lit);color:var(--ink)}#nf button,.row button{margin-top:0}#anon{background:transparent;color:var(--ink);text-decoration:underline;padding:8px 0}
 #nn{flex:1;font:20px "Noto Sans TC",sans-serif;min-height:52px;padding:6px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}#cpm:empty{display:none}
 </style>
-<dialog id="who" aria-label="選玩家"><h2>你是誰？</h2><div class="row" id="names"></div>
+<div class="dlg" id="who" hidden><div class="box" role="dialog" aria-modal="true" aria-label="選玩家"><h2>你是誰？</h2><div class="row" id="names"></div>
  <p style="margin-top:14px">第一次玩，請輸入座號或綽號：</p><form class="row" id="nf"><input id="nn" maxlength="8" autocomplete="off" aria-label="座號或綽號"><button>加入</button></form>
- <button id="anon">不記名玩</button></dialog>
-<dialog id="tea" aria-label="給老師">
+ <button id="anon">不記名玩</button></div></div>
+<div class="dlg" id="tea" hidden><div class="box" role="dialog" aria-modal="true" aria-label="給老師">
  <h2>發射後要做的第一件事</h2><p>一行一件，最多四件。發射後，學生從中選一件馬上去做。</p>
  <textarea id="todo" rows="4" aria-label="發射後要做的事"></textarea>
  <label class="ck"><input type="checkbox" id="tm">遊戲中顯示秒數（容易緊張的學生可關掉）</label>
@@ -134,7 +135,7 @@ dialog button{background:var(--ink);color:#fff;margin-top:16px}#names button{mar
  <li>追球：<a href="https://www.researchsquare.com/article/rs-11909377/v1">一篇預印本</a>發現 ADHD 兒童表現較弱。<a href="https://zendy.io/title/10.1111/desc.12670">神經發展障礙學生的隨機試驗</a>發現訓練組注意力測驗進步，但那是 5 週 15 次的立體追蹤訓練。</li>
  <li>這個頁面是上課前的暖身活動，不是測驗或治療，成績不能用來判斷學生的注意力。</li></ul>
  <button id="cl">關閉</button>
-</dialog>
+</div></div>
 
 <script>
 {
@@ -159,10 +160,10 @@ const PILOT=[
  '<path fill="#f5a3c0" d="M176 238Q176 220 187 216Q180 200 190 200Q197 202 197 214H203Q203 202 210 200Q220 200 213 216Q224 220 224 238A24 21 0 0 1 176 238Z"/>',
  '<path fill="#2bb6c4" d="M176 216q0-5 5-5H197V204H203V211H219q5 0 5 5V250q0 6-6 6H182q-6 0-6-6Z"/>'];
 // 每次打開或換下一位：外觀隨機，而且不會跟上一次相同
-let last={};try{last=JSON.parse(localStorage.getItem('focus-look')||'{}')}catch{}
+let last={};try{last=JSON.parse(localStorage.getItem('focus-look')||'{}')}catch(e){}
 const other=(n,p)=>{let k;do k=rnd(n);while(k===p);return k};
 function dress(){
- last={l:other(LOOK.length,last.l),p:other(PILOT.length,last.p)};try{localStorage.setItem('focus-look',JSON.stringify(last))}catch{}
+ last={l:other(LOOK.length,last.l),p:other(PILOT.length,last.p)};try{localStorage.setItem('focus-look',JSON.stringify(last))}catch(e){}
  for(const[k,v]of Object.entries(LOOK[last.l]))document.documentElement.style.setProperty('--'+k,v);
  $('pilot').innerHTML=PILOT[last.p]+eye;
 }
@@ -178,10 +179,10 @@ function newRule(L){
 }
 // res[i]：本次第 i 個遊戲的成績 {s:分數,t:作答秒數}；who：null 還沒選，'' 不記名
 const S={res:[null,null,null],who:null,timer:true,board:true,todo:'拿出課本和鉛筆\n眼睛看老師\n坐好，深呼吸一次'};
-const save=()=>{try{localStorage.setItem('focus-start',JSON.stringify({timer:S.timer,board:S.board,todo:S.todo}))}catch{}};
+const save=()=>{try{localStorage.setItem('focus-start',JSON.stringify({timer:S.timer,board:S.board,todo:S.todo}))}catch(e){}};
 // 成績：n 名字、g 遊戲（0～2；3 是舊版的總分，不再使用）、l 玩到第幾關、s 分數、t 秒數、d 時間
-let DB={names:[],rec:[]};try{const d=JSON.parse(localStorage.getItem('focus-scores'));if(d&&Array.isArray(d.names)&&Array.isArray(d.rec))DB=d}catch{}
-const store=()=>{try{localStorage.setItem('focus-scores',JSON.stringify(DB));return true}catch{return false}};
+let DB={names:[],rec:[]};try{const d=JSON.parse(localStorage.getItem('focus-scores'));if(d&&Array.isArray(d.names)&&Array.isArray(d.rec))DB=d}catch(e){}
+const store=()=>{try{localStorage.setItem('focus-scores',JSON.stringify(DB));return true}catch(e){return false}};
 const better=(a,b)=>b.s-a.s||a.t-b.t;
 const bestOf=(n,g)=>DB.rec.filter(r=>r.n===n&&r.g===g).sort(better)[0];
 const sec=t=>t<60?t.toFixed(1)+' 秒':`${Math.floor(t/60)} 分 ${Math.floor(t%60)} 秒`;
@@ -214,13 +215,22 @@ function screen(name,L){
 }
 function showClock(){if(!S.timer)return;const f=()=>$('clock').textContent=Math.floor(now())+' 秒';f();tick=setInterval(f,250)}
 
+// 自己做的彈出視窗，舊平板的瀏覽器沒有 <dialog>
+const openBox=id=>{$(id).hidden=false;$(id).firstElementChild.scrollTop=0;const b=$(id).querySelector('button');if(b)b.focus()},closeBox=id=>{$(id).hidden=true};
+['who','tea'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closeBox(id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBox('who');closeBox('tea')}});
+// 大小改變時重新排版，沒有 ResizeObserver 就聽視窗大小
+function onSize(el,f){
+ if(window.ResizeObserver){const o=new ResizeObserver(()=>el.isConnected?f():o.disconnect());o.observe(el)}
+ else{const h=()=>document.contains(el)?f():window.removeEventListener('resize',h);window.addEventListener('resize',h)}
+}
 let who;
 function askWho(then){
- who=then;$('names').innerHTML=DB.names.map((n,i)=>`<button data-n="${i}">${esc(n)}</button>`).join('');$('nn').value='';$('who').showModal();
+ who=then;$('names').innerHTML=DB.names.map((n,i)=>`<button data-n="${i}">${esc(n)}</button>`).join('');$('nn').value='';openBox('who');
 }
 function setWho(n){
  if(S.who!==null&&S.who!==n){S.res=[null,null,null]}
- S.who=n;$('who').close();const f=who;who=null;home();if(f)f();
+ S.who=n;closeBox('who');const f=who;who=null;home();if(f)f();
 }
 const withWho=f=>S.who===null?askWho(f):f();
 
@@ -272,12 +282,12 @@ function stroop(L,end){
 function mot(L,end){
  screen(G[1].n,L);showClock();lastBall=other(BALL.length,lastBall);BALL[lastBall].forEach((c,i)=>document.documentElement.style.setProperty('--b'+(i+1),c));
  const T=L+2,N=[6,8,10][L],R=2,sp=[.26,.36,.46][L],t0=used;let round=0,good=0;
- stage.innerHTML='<p id="hint" class="big"></p><div id="arena"></div><button id="nr" class="main" hidden></button>';
+ stage.innerHTML='<p id="hint" class="big"></p><div id="arena"></div><button id="nr" class="main" style="visibility:hidden">下一回合</button>';
  const A=$('arena'),hint=$('hint'),nr=$('nr');let B=[],r=30,phase='';
  const put=()=>{const w=A.clientWidth,h=A.clientHeight;for(const b of B){b.x=Math.max(r,Math.min(w-r,b.x));b.y=Math.max(r,Math.min(h-r,b.y));b.el.style.transform=`translate(${b.x-r}px,${b.y-r}px)`}};
- const ro=new ResizeObserver(()=>A.isConnected?put():ro.disconnect());ro.observe(A);
+ onSize(A,put);
  function start(){
-  round++;nr.hidden=true;info.textContent=`第 ${round} / ${R} 回合`;hint.textContent=`記住這 ${T} 顆發亮的球`;phase='show';
+  round++;nr.style.visibility="hidden";info.textContent=`第 ${round} / ${R} 回合`;hint.textContent=`記住這 ${T} 顆發亮的球`;phase='show';
   const w=A.clientWidth,h=A.clientHeight;r=Math.max(22,Math.min(42,Math.min(w,h)*.085));
   const cols=Math.max(2,Math.round(Math.sqrt(N*w/h))),rows=Math.ceil(N/cols),cells=mix(Array.from({length:cols*rows},(_,i)=>i)).slice(0,N);
   A.innerHTML='';B=cells.map((c,i)=>{const a=Math.random()*6.283,el=document.createElement('button');el.className='ball'+(i<T?' t':'');el.style.width=el.style.height=2*r+'px';el.setAttribute('aria-label','球');A.append(el);
@@ -302,7 +312,7 @@ function mot(L,end){
   phase='end';clockOff();const hit=B.filter(x=>x.p&&x.t).length;good+=hit;
   later(()=>{B.forEach(x=>{x.el.classList.remove('pick');if(x.t)x.el.classList.add('t');else if(x.p)x.el.classList.add('miss')});
    hint.textContent=hit===T?`${T} 顆全部跟到了！`:`跟到 ${hit} 顆，發亮的才是答案。`;
-   nr.textContent=round<R?'下一回合':'完成這一關';nr.hidden=false},350);
+   nr.textContent=round<R?'下一回合':'完成這一關';nr.style.visibility="visible"},350);
  }
  nr.onclick=()=>round<R?start():end(good/(T*R),(used-t0)/(T*R),1,5);
  start();
@@ -310,9 +320,10 @@ function mot(L,end){
 
 function schulte(L,end){
  screen(G[2].n,L);showClock();const n=L+3,N=n*n,{seq}=rule,t0=used;let at=0,help=0,bad=0;
- stage.innerHTML=`<div class="row" style="justify-content:center"><p id="hint" class="big"></p><button id="hp" style="font-size:17px;min-height:46px">幫我找</button></div><div id="box"><div id="grid" style="grid-template:repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr));--f:${[13,10,8][L]}cqmin"></div></div>`;
- const g=$('grid'),hint=()=>{$('hint').textContent=`現在找 ${seq[at]}`;info.textContent=`${at+1} / ${N}`};
- g.innerHTML=mix(seq).map(v=>`<button data-v="${v}">${v}</button>`).join('');hint();clockOn();
+ stage.innerHTML=`<div class="row" style="justify-content:center"><p id="hint" class="big"></p><button id="hp" style="font-size:17px;min-height:46px">幫我找</button></div><div id="box"><div id="grid" style="grid-template:repeat(${n},minmax(0,1fr))/repeat(${n},minmax(0,1fr))"></div></div>`;
+ const g=$('grid'),box=$('box'),fit=()=>{const z=Math.min(box.clientWidth,box.clientHeight);g.style.width=g.style.height=z+'px';g.style.setProperty('--f',z*[.13,.1,.08][L]+'px')};onSize(box,fit);
+ const hint=()=>{$('hint').textContent=`現在找 ${seq[at]}`;info.textContent=`${at+1} / ${N}`};
+ g.innerHTML=mix(seq).map(v=>`<button data-v="${v}">${v}</button>`).join('');fit();hint();clockOn();
  $('hp').onclick=()=>{if(at>=N)return;const b=g.querySelector(`[data-v="${seq[at]}"]`);if(!b.classList.contains('show')){help++;b.classList.add('show')}};
  g.onclick=e=>{const b=e.target.closest('button');if(!b||at>=N)return;const v=+b.dataset.v;
   if(v===seq[at]){at++;b.classList.remove('show');b.classList.add('hit');later(()=>{b.classList.remove('hit');if(L<2)b.classList.add('done')},260);
@@ -349,7 +360,7 @@ $('wb').onclick=()=>{if(!$('go').disabled)askWho()};$('lb').onclick=()=>{if(!$('
 $('names').onclick=e=>{const b=e.target.closest('button');if(b)setWho(DB.names[+b.dataset.n])};
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim();if(!n)return $('nn').focus();if(!DB.names.includes(n)){DB.names.push(n);store()}setWho(n)};
 $('anon').onclick=()=>setWho('');
-$('back').onclick=home;$('tb').onclick=()=>{$('cpm').textContent='';$('cpt').hidden=true;$('wipe').textContent='清空成績和名單';sure=false;$('tea').showModal()};$('cl').onclick=()=>$('tea').close();
+$('back').onclick=home;$('tb').onclick=()=>{$('cpm').textContent='';$('cpt').hidden=true;$('wipe').textContent='清空成績和名單';sure=false;openBox('tea')};$('cl').onclick=()=>closeBox('tea');
 $('todo').oninput=e=>{S.todo=e.target.value;save()};$('tm').onchange=e=>{S.timer=e.target.checked;save()};$('bd').onchange=e=>{S.board=e.target.checked;save();home()};
 $('cp').onclick=()=>{
  if(!DB.rec.length)return $('cpm').textContent='還沒有成績。';
@@ -360,11 +371,11 @@ $('cp').onclick=()=>{
 let sure=false;
 $('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='再按一次，全部刪除';return}DB={names:[],rec:[]};store();S.who=null;S.res=[null,null,null];sure=false;$('wipe').textContent='清空成績和名單';$('cpm').textContent='已經清空。';home()};
 function boot(d){
- try{const o=JSON.parse(localStorage.getItem('focus-start')||'{}');for(const k of['timer','board','todo'])if(k in o)S[k]=o[k]}catch{}
+ try{const o=JSON.parse(localStorage.getItem('focus-start')||'{}');for(const k of['timer','board','todo'])if(k in o)S[k]=o[k]}catch(e){}
  if(d&&Array.isArray(d.res))Object.assign(S,d);$('todo').value=S.todo;$('tm').checked=S.timer;$('bd').checked=S.board;dress();home();
 }
 $('up').hidden=location.hostname!=='seteacherko.github.io';
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
 </script></body></html>
