@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <title>注意力啟動站</title>
-<meta name="claude:search" content="上課前暖身用的三個注意力小遊戲：變色字（史楚普 Stroop）、追球（多物件追蹤 MOT）、找數字（舒爾特方格 Schulte Table）。每完成一關就替火箭加滿一節燃料，三關完成後發射，再選一件馬上要做的事。天空、火箭與駕駛員每次打開都會換，題目隨機，每個遊戲依序有暖身、標準、挑戰三關，結束後有分數、作答時間和本機排行榜。">
+<meta name="claude:search" content="上課前暖身用的三個注意力小遊戲：變色字（史楚普 Stroop）、追球（多物件追蹤 MOT）、找數字（舒爾特方格 Schulte Table）。每完成一關就替火箭加滿一節燃料，三關完成後發射，再選一件馬上要做的事。天空、火箭與駕駛員每次打開都會換，題目隨機，每個遊戲依序有暖身、標準、挑戰三關，結束後有分數和作答時間，三個遊戲各有一個本機排行榜。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
@@ -44,7 +44,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
   <h1>注意力啟動站</h1>
   <p class="big" id="lead" style="font-size:20px">玩三關，把火箭燃料加滿，準備上課。</p>
   <div id="stages"></div>
-  <div class="row"><button class="main" id="go">開始啟動</button><button id="wb"></button></div>
+  <div class="row"><button class="main" id="go">開始啟動</button><button id="fl">就玩到這裡，發射</button><button id="wb"></button></div>
   <div class="row"><button id="lb" style="font-size:18px">排行榜</button><button id="tb" style="font-size:18px">給老師</button><a id="up" href="../" hidden>回潛能教室</a></div>
  </div>
  <svg id="rocket" viewBox="0 0 400 720" role="img" aria-label="火箭，三節燃料艙">
@@ -70,12 +70,13 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
 .rows{display:grid;gap:9px;width:min(100%,560px);font-size:19px}
 .rows div{display:grid;grid-template-columns:4.6em 1fr 4em 4.6em;gap:10px;align-items:center;text-align:right}.rows div>:first-child{text-align:left}
 .rows i{height:16px;border-radius:8px;background:#53284d;overflow:hidden}.rows i b{display:block;height:100%;background:var(--lit)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tabs button{background:#53284d;color:#fff8ea;font-size:18px}.tabs button[aria-pressed=true]{background:var(--lit);color:var(--ink)}
-#rank{list-style:none;margin:0;padding:0;width:min(100%,600px);display:grid;gap:7px;overflow:auto;flex:0 1 auto}
-#rank li{display:grid;grid-template-columns:2.2em 1fr auto 4.8em;gap:10px;align-items:center;text-align:left;background:#451a40;border-radius:12px;padding:8px 16px;font-size:20px;font-variant-numeric:tabular-nums}
-#rank li>:last-child{text-align:right;font-size:16px;opacity:.85}#rank .me{background:var(--card);color:var(--ink)}
-#rank li>:first-child{font-family:Huninn,sans-serif}
-@media(max-width:640px){#pips i:not(.now){display:none}#bar{gap:9px;flex-wrap:wrap}.rows{font-size:16px}#rank li{padding:8px 11px;gap:6px}}
+#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(100%,1120px);min-height:0;overflow:auto;align-items:start}
+#boards section{background:#451a40;border-radius:20px;padding:14px}#boards h3{margin:0 0 10px;font:400 24px/1.2 Huninn,"Noto Sans TC",sans-serif}
+#boards .cur h3{color:var(--lit)}#boards p{font-size:17px;padding:14px 0}
+#boards ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#boards li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:0 8px;align-items:center;text-align:left;background:#5b2a55;border-radius:12px;padding:6px 12px;font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}
+#boards small{grid-column:2/4;font-size:14px;opacity:.9}#boards .me{background:var(--card);color:var(--ink)}
+@media(max-width:640px){#pips i:not(.now){display:none}#bar{gap:9px;flex-wrap:wrap}.rows{font-size:16px}#boards{grid-template-columns:minmax(0,1fr)}#boards .cur{order:-1}}
 #stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,26px);padding:8px max(16px,2vw) 20px;text-align:center}
 #stage h2{font-size:clamp(30px,5vw,44px);line-height:1.15}
 #stage .t{font-size:20px;max-width:32em}
@@ -114,7 +115,7 @@ dialog button{background:var(--ink);color:#fff;margin-top:16px}#names button{mar
  <p style="margin-top:14px">第一次玩，請輸入座號或綽號：</p><form class="row" id="nf"><input id="nn" maxlength="8" autocomplete="off" aria-label="座號或綽號"><button>加入</button></form>
  <button id="anon">不記名玩</button></dialog>
 <dialog id="tea" aria-label="給老師">
- <h2>發射後要做的第一件事</h2><p>一行一件，最多四件。三個遊戲完成後，學生從中選一件馬上去做。</p>
+ <h2>發射後要做的第一件事</h2><p>一行一件，最多四件。發射後，學生從中選一件馬上去做。</p>
  <textarea id="todo" rows="4" aria-label="發射後要做的事"></textarea>
  <label class="ck"><input type="checkbox" id="tm">遊戲中顯示秒數（容易緊張的學生可關掉）</label>
  <label class="ck"><input type="checkbox" id="bd">顯示排行榜（關掉後，學生只會看到自己的進步）</label>
@@ -125,9 +126,9 @@ dialog button{background:var(--ink);color:#fff;margin-top:16px}#names button{mar
  <li>追球：暖身 6 顆追 2 顆；標準 8 顆追 3 顆；挑戰 10 顆追 4 顆，越來越快，每關 2 回合。</li>
  <li>找數字：暖身 3×3；標準 4×4，多了倒數；挑戰 5×5，多了兩個一數，找過的不會變暗。</li>
  <li>太難時，學生可以在標準或挑戰開始前按「先玩到這裡」，已經得到的分數會保留。</li></ul>
- <h2>怎麼計分</h2><p>每個遊戲滿分 1000：暖身 200、標準 300、挑戰 500，三個遊戲合計 3000。每關先看正確率，再看速度：全對就有七成分數，剩下三成看作答快慢。亂按搶快拿不到高分。時間只算作答的時候，看說明和球在跑的時候不算。同分時，時間短的排前面。</p>
+ <h2>怎麼計分</h2><p>每個遊戲滿分 1000：暖身 200、標準 300、挑戰 500。三個遊戲各自計分、各自排行，沒玩的不影響。每關先看正確率，再看速度：全對就有七成分數，剩下三成看作答快慢。亂按搶快拿不到高分。時間只算作答的時候，看說明和球在跑的時候不算。同分時，時間短的排前面。</p>
  <h2>每次的變化</h2><p>每次打開或換下一位，天空、火箭和駕駛員都會換。變色字的顏色組合、球的顏色和找數字的規則也會隨機更換；三個遊戲的順序固定不變，讓學生知道接下來要做什麼。</p>
- <h2>怎麼用</h2><p>每次固定玩一輪，發射後就收起遊戲、開始做事。全部玩完大約五分鐘；時間不夠時只玩一個遊戲也可以，單項也有排行榜。</p>
+ <h2>怎麼用</h2><p>每次固定玩一輪，發射後就收起遊戲、開始做事。全部玩完大約五分鐘；時間不夠時，玩完一個遊戲就可以按「就玩到這裡，發射」。</p>
  <h2>研究怎麼說</h2><ul>
  <li>變色字：統合分析結論不一致。<a href="https://pubmed.ncbi.nlm.nih.gov/15679524/">2005 年</a>與<a href="https://www.cambridge.org/core/journals/psychological-medicine/article/adhd-and-stroop-interference-from-age-9-to-age-41-years-a-metaanalysis-of-developmental-effects/1DA816FD7678481E642DFDF2D6DD721A">2008 年</a>的分析不支持 ADHD 有明顯較大的干擾，<a href="https://pubmed.ncbi.nlm.nih.gov/17402825/">2007 年</a>的分析則支持。</li>
  <li>追球：<a href="https://www.researchsquare.com/article/rs-11909377/v1">一篇預印本</a>發現 ADHD 兒童表現較弱。<a href="https://zendy.io/title/10.1111/desc.12670">神經發展障礙學生的隨機試驗</a>發現訓練組注意力測驗進步，但那是 5 週 15 次的立體追蹤訓練。</li>
@@ -176,17 +177,17 @@ function newRule(L){
  lastRule=other([2,3,4][L],lastRule);rule=all[lastRule];
 }
 // res[i]：本次第 i 個遊戲的成績 {s:分數,t:作答秒數}；who：null 還沒選，'' 不記名
-const S={res:[null,null,null],who:null,saved:false,timer:true,board:true,todo:'拿出課本和鉛筆\n眼睛看老師\n坐好，深呼吸一次'};
+const S={res:[null,null,null],who:null,timer:true,board:true,todo:'拿出課本和鉛筆\n眼睛看老師\n坐好，深呼吸一次'};
 const save=()=>{try{localStorage.setItem('focus-start',JSON.stringify({timer:S.timer,board:S.board,todo:S.todo}))}catch{}};
-// 成績：n 名字、g 遊戲（0～2，3 是總分）、s 分數、t 秒數、d 時間
+// 成績：n 名字、g 遊戲（0～2；3 是舊版的總分，不再使用）、l 玩到第幾關、s 分數、t 秒數、d 時間
 let DB={names:[],rec:[]};try{const d=JSON.parse(localStorage.getItem('focus-scores'));if(d&&Array.isArray(d.names)&&Array.isArray(d.rec))DB=d}catch{}
 const store=()=>{try{localStorage.setItem('focus-scores',JSON.stringify(DB));return true}catch{return false}};
 const better=(a,b)=>b.s-a.s||a.t-b.t;
 const bestOf=(n,g)=>DB.rec.filter(r=>r.n===n&&r.g===g).sort(better)[0];
 const sec=t=>t<60?t.toFixed(1)+' 秒':`${Math.floor(t/60)} 分 ${Math.floor(t%60)} 秒`;
 // 存一筆，回傳和自己以前比較的一句話
-function record(g,s,t){
- if(!S.who)return '';const old=bestOf(S.who,g);DB.rec.push({n:S.who,g,s,t:+t.toFixed(1),d:Date.now()});
+function record(g,s,t,l){
+ if(!S.who)return '';const old=bestOf(S.who,g);DB.rec.push({n:S.who,g,l,s,t:+t.toFixed(1),d:Date.now()});
  if(!store())return '這台平板現在不能存檔，這次的成績沒有留下來。';
  return !old?'第一筆紀錄，已經存好了！':s>old.s?`比自己以前最好的多了 ${s-old.s} 分！`:`自己的最佳紀錄是 ${old.s} 分。`;
 }
@@ -204,8 +205,8 @@ function home(){
  document.querySelectorAll('.tank').forEach((t,i)=>t.classList.toggle('on',!!S.res[i]));
  const k=S.res.filter(Boolean).length;
  $('go').textContent=k===3?'發射！':k?'繼續下一個':'開始啟動';$('go').disabled=false;
- $('wb').textContent=S.who===null?'選玩家':'玩家：'+(S.who||'不記名');$('lb').hidden=!S.board;
- $('lead').textContent=k===3?'燃料滿了，可以發射！':k?`已經加滿 ${k} 節，還差 ${3-k} 節。`:'每個遊戲都有暖身、標準、挑戰三關。';
+ $('fl').hidden=k!==1&&k!==2;$('wb').textContent=S.who===null?'選玩家':'玩家：'+(S.who||'不記名');$('lb').hidden=!S.board;
+ $('lead').textContent=k===3?'燃料滿了，可以發射！':k?`已經加滿 ${k} 節，可以繼續玩，也可以現在發射。`:'每個遊戲都有暖身、標準、挑戰三關。';
 }
 function screen(name,L){
  run++;clearInterval(tick);$('home').hidden=true;$('play').hidden=false;$('name').textContent=name;info.textContent='';$('clock').textContent='';scrollTo(0,0);
@@ -218,7 +219,7 @@ function askWho(then){
  who=then;$('names').innerHTML=DB.names.map((n,i)=>`<button data-n="${i}">${esc(n)}</button>`).join('');$('nn').value='';$('who').showModal();
 }
 function setWho(n){
- if(S.who!==null&&S.who!==n){S.res=[null,null,null];S.saved=false}
+ if(S.who!==null&&S.who!==n){S.res=[null,null,null]}
  S.who=n;$('who').close();const f=who;who=null;home();if(f)f();
 }
 const withWho=f=>S.who===null?askWho(f):f();
@@ -236,14 +237,15 @@ function level(i,L,pts,gain){
  // acc 正確率 0～1，per 平均每題秒數，fast／slow 是速度滿分與零分的界線
  $('ok').onclick=()=>[stroop,mot,schulte][i](L,(acc,per,fast,slow)=>{
   const v=Math.max(0,Math.min(1,(slow-per)/(slow-fast))),p=Math.round(W[L]*acc*(.7+.3*v)),sum=pts+p;
-  if(L<2)level(i,L+1,sum,`${LV[L]}過關，得到 ${p} 分！`);else over(i,sum);
+  if(L<2)level(i,L+1,sum,`${LV[L]}過關，得到 ${p} 分！`);else over(i,sum,2);
  });
- if(L)$('stop').onclick=()=>over(i,pts);
+ if(L)$('stop').onclick=()=>over(i,pts,L-1);
 }
-function over(i,pts){
- screen(G[i].n);const t=used,o=S.res[i];if(!o||better({s:pts,t},o)<0){S.res[i]={s:pts,t};S.saved=false}
- const msg=record(i,pts,t);
- stage.innerHTML=`<h2>第${'一二三'[i]}節燃料加滿！</h2><div class="pts">${pts}</div><p class="t">滿分 1000，作答時間 ${sec(t)}</p>${msg?`<p class="gain big">${msg}</p>`:''}<div class="row" style="justify-content:center"><button class="main" id="nx">${all()?'回到火箭':'下一個遊戲'}</button>${S.board?'<button id="sb">看排行榜</button>':''}<button id="ag">再玩一次</button></div>`;
+function over(i,pts,lv){
+ screen(G[i].n);const t=used,o=S.res[i];if(!o||better({s:pts,t},o)<0){S.res[i]={s:pts,t,l:lv}}
+ const msg=record(i,pts,t,lv);
+ stage.innerHTML=`<h2>第${'一二三'[i]}節燃料加滿！</h2><div class="pts">${pts}</div><p class="t">滿分 1000，作答時間 ${sec(t)}</p>${msg?`<p class="gain big">${msg}</p>`:''}<div class="row" style="justify-content:center"><button class="main" id="nx">${all()?'回到火箭':'下一個遊戲'}</button>${S.board?'<button id="sb">看排行榜</button>':''}<button id="ag">再玩一次</button>${all()?'':'<button id="fly">就玩到這裡，發射</button>'}</div>`;
+ if(!all())$('fly').onclick=()=>{home();launch()};
  $('nx').onclick=()=>all()?home():game(nextGame());$('ag').onclick=()=>game(i);
  if(S.board)$('sb').onclick=()=>board(i,()=>all()?home():game(nextGame()),all()?'回到火箭':'下一個遊戲');
 }
@@ -319,32 +321,31 @@ function schulte(L,end){
 }
 
 function launch(){
- const r=run;$('go').textContent='3';let k=3;$('go').disabled=true;
+ const r=run;$('fl').hidden=true;$('go').textContent='3';let k=3;$('go').disabled=true;
  const t=setInterval(()=>{if(r!==run){clearInterval(t);return}if(--k)$('go').textContent=k;else{clearInterval(t);$('go').textContent='出發！';$('home').scrollIntoView({block:'end'});$('rocket').classList.add('go');later(total,2300)}},800);
 }
-let totalMsg='';
 function total(){
- screen('火箭升空了');const s=S.res.reduce((a,x)=>a+x.s,0),t=S.res.reduce((a,x)=>a+x.t,0);
- if(!S.saved){totalMsg=record(3,s,t);S.saved=true}
- stage.innerHTML=`<h2>${S.who?esc(S.who)+'的總分':'總分'}</h2><div class="pts">${s}</div><p class="t">滿分 3000，作答時間 ${sec(t)}</p>${totalMsg?`<p class="gain big">${totalMsg}</p>`:''}<div class="rows">${S.res.map((x,i)=>`<div><span>${G[i].n}</span><i><b style="width:${x.s/10}%"></b></i><span>${x.s} 分</span><span>${sec(x.t)}</span></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="main" id="nx">準備上課</button>${S.board?'<button id="sb">看排行榜</button>':''}</div>`;
- $('nx').onclick=todo;if(S.board)$('sb').onclick=()=>board(3,todo,'準備上課');
+ screen('火箭升空了');
+ stage.innerHTML=`<h2>${S.who?esc(S.who)+'今天的成績':'今天的成績'}</h2><div class="rows">${S.res.map((x,i)=>x?`<div><span>${G[i].n}</span><i><b style="width:${x.s/10}%"></b></i><span>${x.s} 分</span><span>${sec(x.t)}</span></div>`:'').join('')}</div><div class="row" style="justify-content:center"><button class="main" id="nx">準備上課</button>${S.board?'<button id="sb">看排行榜</button>':''}</div>`;
+ $('nx').onclick=todo;if(S.board)$('sb').onclick=()=>board(-1,todo,'準備上課');
 }
-// 每個人只列自己最好的一次
-function board(g,next,label){
- screen('排行榜');const tabs=[[3,'總分'],...G.map((x,i)=>[i,x.n])];
- const list=DB.names.map(n=>bestOf(n,g)).filter(Boolean).sort(better),mine=list.findIndex(x=>x.n===S.who);
- const li=(x,i)=>`<li class="${x.n===S.who?'me':''}"><span>${i+1}</span><span>${esc(x.n)}</span><span>${x.s} 分</span><span>${sec(x.t)}</span></li>`;
- stage.innerHTML=`<div class="tabs">${tabs.map(([k,n])=>`<button data-g="${k}" aria-pressed="${k===g}">${n}</button>`).join('')}</div>${list.length?`<ol id="rank">${list.slice(0,10).map(li).join('')}${mine>9?li(list[mine],mine):''}</ol>`:`<p class="t">${g===3?'還沒有總分。三個遊戲都玩完，發射火箭後就會出現在這裡。':'還沒有成績。選好玩家，玩完這個遊戲就會出現在這裡。'}</p>`}<button class="main" id="nx">${label}</button>`;
- stage.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)board(+b.dataset.g,next,label)};$('nx').onclick=next;
+// 三個遊戲各自一榜，每個人只列自己最好的一次；cur 是剛玩完的遊戲
+function board(cur,next,label){
+ screen('排行榜');
+ const li=(x,i)=>`<li class="${x.n===S.who?'me':''}"><span>${i+1}</span><span>${esc(x.n)}</span><span>${x.s} 分</span><small>${x.l===undefined?'':'玩到'+LV[x.l]+'，'}${sec(x.t)}</small></li>`;
+ stage.innerHTML=`<div id="boards">${G.map((o,g)=>{const list=DB.names.map(n=>bestOf(n,g)).filter(Boolean).sort(better),mine=list.findIndex(x=>x.n===S.who);
+  return `<section class="${g===cur?'cur':''}"><h3>${o.n}</h3>${list.length?`<ol>${list.slice(0,10).map(li).join('')}${mine>9?li(list[mine],mine):''}</ol>`:'<p>還沒有成績</p>'}</section>`}).join('')}</div><button class="main" id="nx">${label}</button>`;
+ $('nx').onclick=next;
 }
 function todo(){
  screen('準備上課');const a=S.todo.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4);
  stage.innerHTML=`<h2>我現在要做的第一件事</h2><div id="steps">${(a.length?a:['開始上課']).map(s=>`<button>${esc(s)}</button>`).join('')}</div>`;
- $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stage.innerHTML=`<p class="t">現在就去：</p><h2>${esc(b.textContent)}</h2><button id="re">換下一位</button>`;S.res=[null,null,null];S.saved=false;S.who=null;$('re').onclick=()=>{dress();home()}};
+ $('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stage.innerHTML=`<p class="t">現在就去：</p><h2>${esc(b.textContent)}</h2><button id="re">換下一位</button>`;S.res=[null,null,null];S.who=null;$('re').onclick=()=>{dress();home()}};
 }
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b&&!$('go').disabled)withWho(()=>game(+b.dataset.i))};
 $('go').onclick=()=>all()?launch():withWho(()=>game(nextGame()));
-$('wb').onclick=()=>{if(!$('go').disabled)askWho()};$('lb').onclick=()=>{if(!$('go').disabled)board(3,home,'回首頁')};
+$('fl').onclick=()=>{if(!$('go').disabled)launch()};
+$('wb').onclick=()=>{if(!$('go').disabled)askWho()};$('lb').onclick=()=>{if(!$('go').disabled)board(-1,home,'回首頁')};
 $('names').onclick=e=>{const b=e.target.closest('button');if(b)setWho(DB.names[+b.dataset.n])};
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim();if(!n)return $('nn').focus();if(!DB.names.includes(n)){DB.names.push(n);store()}setWho(n)};
 $('anon').onclick=()=>setWho('');
@@ -357,7 +358,7 @@ $('cp').onclick=()=>{
  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>$('cpm').textContent='複製好了，可以直接貼到試算表。',fail);else fail();
 };
 let sure=false;
-$('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='再按一次，全部刪除';return}DB={names:[],rec:[]};store();S.who=null;S.res=[null,null,null];S.saved=false;sure=false;$('wipe').textContent='清空成績和名單';$('cpm').textContent='已經清空。';home()};
+$('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='再按一次，全部刪除';return}DB={names:[],rec:[]};store();S.who=null;S.res=[null,null,null];sure=false;$('wipe').textContent='清空成績和名單';$('cpm').textContent='已經清空。';home()};
 function boot(d){
  try{const o=JSON.parse(localStorage.getItem('focus-start')||'{}');for(const k of['timer','board','todo'])if(k in o)S[k]=o[k]}catch{}
  if(d&&Array.isArray(d.res))Object.assign(S,d);$('todo').value=S.todo;$('tm').checked=S.timer;$('bd').checked=S.board;dress();home();
