@@ -218,7 +218,7 @@ function gradePage(g,sem,want){
   h+='<section class="shelf" style="--c:'+cur.color+'">'+big.map(stepCard).join('')+(small.length?'<div class="cards'+(big.length?' extra':'')+'">'+small.map(card).join('')+'</div>':'')+'</section>';
   /* 九九乘法的紀錄存在各年級上學期的教材裡，上下學期都連到同一處，紀錄才會接續 */
   h+='<section class="shelf"><h2>計算練功房</h2><div class="drills">'+
-    drill('×','九九乘法精熟','#2F6FB8','math-g'+g.n+'a/#times')+drill('±','加減特訓站','#1B7680','MATH-ADDSUB/')+
+    drill('×','乘法練功坊','#2F6FB8','math-g'+g.n+'a/#times')+drill('±','加減特訓站','#1B7680','MATH-ADDSUB/')+
     drill('10','十的分解合成','#3A7262','MATH-TEN/')+drill('時','小小時鐘教室','#2B5D8A','MATH-CLOCK/')+'</div></section>';
   $('main').innerHTML=h;
   /* 換大項時不增加「上一頁」的紀錄，按上一頁就會直接回到選年級 */
