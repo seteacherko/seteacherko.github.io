@@ -2716,7 +2716,10 @@ function asReward(n,done){
   document.body.append(w);asChime();speak(`連續答對 ${n} 題，${words[0]}`);setTimeout(close,2600);$('button',w).focus({preventScroll:true});
 }
 
-/* 學習紀錄裡的練習遊戲成績 */function drillProgress(){const D=drillStore();const pc=r=>Math.round(r.r/r.n*100);
+/* 從首頁進乘法練功坊時，成績存在上學期的網站（math3a-v1），這裡把兩邊合起來顯示，只讀取、不改動 */function ttMerged(){const own=drillStore();let o={};try{o=(JSON.parse(localStorage.getItem('math3a-v1')||'{}')||{}).dr||{};}catch(e){}
+  const D={tt:{},qz:{},as:own.as},ot=o.tt||{},A=ttQz(own),B=ttQz(o);TABLES.forEach(n=>{D.tt[n]=Object.assign({},ot[n],own.tt[n]);});
+  TT_QT.forEach(([k])=>{const a=A[k],b=B[k];if(!a||!b){if(a||b)D.qz[k]=a||b;return;}D.qz[k]={last:(b.last.t||0)>(a.last.t||0)?b.last:a.last,best:b.best.r/b.best.n>a.best.r/a.best.n?b.best:a.best};});return D;}
+/* 學習紀錄裡的練習遊戲成績 */function drillProgress(){const D=ttMerged();const pc=r=>Math.round(r.r/r.n*100);
   return `<h2 style="margin:.2rem 0 .6rem">計算練功房</h2><div class="card drill-prog">
    <div><b>乘法練功坊</b><div class="tt-mini">${TABLES.map(n=>{const m=D.tt[n]||{};const c=TT_STEPS.filter(k=>m[k]).length;return `<span class="${c===TT_STEPS.length?'master':c?'doing':''}">${n}<small>${c===TT_STEPS.length?'精熟':c+' / '+TT_STEPS.length}</small></span>`;}).join('')}</div>
    <span class="muted">${TT_QT.filter(x=>ttQz(D)[x[0]]).map(x=>{const z=ttQz(D)[x[0]];return `小測驗・${x[1]}　最近一次 ${z.last.r} / ${z.last.n}（${pc(z.last)} 分）・最佳 ${z.best.r} / ${z.best.n}（${pc(z.best)} 分）`;}).join('<br>')||'還沒做過小測驗'}</span></div>
