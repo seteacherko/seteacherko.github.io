@@ -139,8 +139,8 @@ var MATERIALS=[
   {subject:'math',grade:'2下',title:'二下數學小步走',path:'math-g2b/',key:'math2b-v1',ready:true},
   {subject:'math',grade:'2下',group:'concept',title:'115B-2K 校園小幫手',tags:['單元 1～10・習作總複習'],path:'g2b-quest/',ready:true},
   {subject:'math',grade:'3上',title:'三上數學小步走',path:'math-g3a/',key:'math3a-v1',ready:true},
-  {subject:'math',grade:'3下',title:'三下數學小步走',path:'math-g3b/',key:'math3b-v1',ready:true},
-  {subject:'math',grade:'3下',group:'concept',title:'115B-3K 園遊會大作戰',tags:['單元 1～9・習作複習闖關'],path:'g3b-fair/',ready:true},
+  {subject:'math',grade:'3下',title:'三下數學小步走',door:'數學小步走',path:'math-g3b/',key:'math3b-v1',ready:true},
+  {subject:'math',grade:'3下',group:'concept',title:'115B-3K 園遊會大作戰',door:'園遊會大作戰',tags:['單元 1～9・習作複習闖關'],path:'g3b-fair/',ready:true},
   {subject:'math',grade:'5上',title:'五上數學小步走',path:'math-g5a/',key:'math5a-v1',ready:true},
   {subject:'math',grade:'5上',title:'小步走複習站 B組',path:'g5a-review-b/',ready:true},
   {subject:'math',grade:'5上',group:'concept',title:'面積變形魔法',tags:['單元 8・面積'],path:'area-magic/',ready:true},
@@ -167,7 +167,7 @@ var SPECIAL=[
   {title:'構音問題評估（老師用）',path:'articulation/assess.html',icon:'師',color:'#0E6E66'}
 ];
 /* 這些學期不分大項，一進去就直接看到每一份教材的入口；door 是入口上的名稱，color 是入口的顏色（不寫就用大項的顏色） */
-var DIRECT=['5b','6b'];
+var DIRECT=['3b','5b','6b'];
 /* ========================= */
 /* 把上面的寫法整理成程式用的格式：id 是 '6a'（六上）、'6b'（六下） */
 MATERIALS=MATERIALS.filter(function(m){return m.ready;}).map(function(m){
