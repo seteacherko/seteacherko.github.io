@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>115B-6K 環島大冒險</title>
-<meta name="claude:search" content="六年級下學期數學習作複習遊戲，用臺灣環島旅行當主題。從臺北出發，經過臺中、臺南、高雄、臺東、花蓮，六站就是六個單元：趕走搗蛋鬼、點亮店家、翻卡片、打關主。有一般版和簡化版，題目會依照答題表現變難或變簡單，有學習紀錄和老師頁。">
+<meta name="claude:search" content="六年級下學期數學習作複習遊戲，用臺灣環島旅行當主題。從臺中出發，經過臺北、花蓮、臺東、高雄、臺南，六站就是六個單元：趕走搗蛋鬼、點亮店家、翻卡片、打關主。有一般版和簡化版，題目會依照答題表現變難或變簡單，有學習紀錄和老師頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -420,7 +420,7 @@ const hSpin=(wh,w,b,pic)=>{const seq=wh?['筆','膠水','筆','筆','筆']:['白
 const hBox=(a,b)=>{const R=(n,i)=>{const v=i?b:a,x=i?460:180;return BOX(x,v[0],v[1],v[2])+(n>i?PPW(T(x,310,`黑球 ${v[2]} 顆`,RD,'',30)):'')};return HF('都有 20 顆球，黑球比較多的那一箱，比較容易抽到黑球。',[[`點${a[0]}，數黑球。`,YT(HOT(80,40,200,250)+R(0,0))+R(0,1)+HANDP(190,140)],[`點${b[0]}，數黑球。`,R(1,0)+YT(HOT(360,40,200,250)+R(1,1))],['',R(2,0)+R(2,1)]])};
 
 /* 第 1 單元　小數與分數的計算。每個重點 mk(t,m,o)：t＝數字難度 1–3，m＝引導方式 1–3，o＝用習作原題的數字 */
-const U1={no:1,name:'小數與分數的計算',peak:'臺北夜市',sk:[
+const U1={no:1,name:'小數與分數的計算',peak:'臺中夜市',sk:[
 {t:'計算的順序',sec:'1-1',src:'P6 第1題④',key:'先算<b>括號</b>，再算<b>乘除</b>，最後算<b>加減</b>。',mk(t,m,o){
   const mk=(ex,f,w,tip,l2,n2_)=>W(m,{first:1,q:`算算看。<br><span class="bigex">${ex}</span>`,eq:[f,[w,tip]],st:[['先算 '+f.replace(/[()]/g,''),f.replace(/[()]/g,'')],['再算下一步',n2_(ev(f))]],pic:''});
   if(o)return mk('9.1＋11.7×4','11.7×4','9.1＋11.7','有加、有乘，要先算乘。','',v=>`9.1＋${v}`);
@@ -704,7 +704,8 @@ function plan(P,keys,n,must,rep){const has=keys.filter(k=>P.S[k]&&P.S[k].n);let 
 const LL=[[121.54,25.3],[121.75,25.17],[122,25.01],[121.86,24.86],[121.83,24.72],[121.87,24.59],[121.77,24.35],[121.65,24.08],[121.61,23.95],[121.52,23.6],[121.45,23.25],[121.36,23.07],[121.17,22.75],[120.98,22.5],[120.9,22.3],[120.87,22.03],[120.85,21.9],[120.73,21.94],[120.7,22.1],[120.6,22.35],[120.43,22.46],[120.28,22.6],[120.18,22.8],[120.07,23.02],[120.05,23.15],[120.12,23.4],[120.14,23.62],[120.22,23.8],[120.4,24.05],[120.52,24.3],[120.66,24.55],[120.83,24.73],[120.92,24.9],[121.03,25.05],[121.2,25.12],[121.4,25.15],[121.43,25.24]];
 const XY=p=>[(p[0]-119.75)*168,(25.42-p[1])*184];
 const smooth=P=>{let d='';const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],c=m(a,b);d+=(i?'':'M'+m(P[n-1],a).map(n2).join(' '))+`Q${n2(a[0])} ${n2(a[1])} ${n2(c[0])} ${n2(c[1])}`}return d+'Z'};
-const STOP=[['臺北',121.5,24.98,'夜市','小數與分數的計算'],['臺中',120.72,24.18,'鐵道','速率的應用'],['臺南',120.24,23.12,'古城','柱體體積與表面積'],['高雄',120.42,22.62,'港邊','基準量與比較量'],['臺東',121.08,22.85,'熱氣球','怎樣解題'],['花蓮',121.5,23.86,'市集','圓形圖']];
+/* 第一站是臺中，往北繞臺灣一圈。第 5 個值：1＝名牌放在左邊 */
+const STOP=[['臺中',120.72,24.18,'夜市',1],['臺北',121.5,24.98,'鐵道',0],['花蓮',121.5,23.86,'市集',0],['臺東',121.08,22.85,'熱氣球',0],['高雄',120.42,22.62,'港邊',1],['臺南',120.24,23.12,'古城',1]];
 const TWMAP=(n)=>{ /* n＝已經通過幾站：走過的路變黃色 */const S=STOP.map(s=>XY([s[1],s[2]]));return `<svg class="tw" viewBox="0 0 440 668" aria-hidden="true"><path d="${smooth(LL.map(XY))}" transform="translate(7 9)" fill="#0f6f86"/><path d="${smooth(LL.map(XY))}" fill="#8ed08a" stroke="#fff" stroke-width="5"/>
   ${[[318,160,1],[300,235,1.2],[278,300,1.3],[262,365,1.25],[240,430,1.1],[214,492,.9]].map(p=>`<path d="M${p[0]-24*p[2]} ${p[1]+20*p[2]}L${p[0]-4*p[2]} ${p[1]-20*p[2]}L${p[0]+8*p[2]} ${p[1]-2*p[2]}L${p[0]+14*p[2]} ${p[1]-10*p[2]}L${p[0]+30*p[2]} ${p[1]+20*p[2]}Z" fill="#5fae6c"/>`).join('')}
   <path d="M${S.map(p=>p.map(n2).join(' ')).join('L')}Z" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/>${n?`<path d="M${S.concat([S[0]]).slice(0,n+1).map(p=>p.map(n2).join(' ')).join('L')}" fill="none" stroke="#ffb52e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`:''}</svg>`};
@@ -730,7 +731,7 @@ const CARD=[
 {n:'翡翠樹蛙',k:'動物',f:'臺灣特有種，全身像翡翠一樣綠。',a:sky('#c8ecf5','#2f8f5b')+`<path d="M14 134Q60 84 186 108Q150 150 14 134Z" fill="#56b36a" ${st_}/><path d="M52 112Q46 66 100 62Q154 66 148 112Q100 128 52 112Z" fill="#35c08a" ${st_}/><path d="M66 108Q100 122 134 108Q130 90 100 90T66 108Z" fill="#fdfbe0"/><circle cx="72" cy="58" r="16" fill="#35c08a" ${st_}/><circle cx="128" cy="58" r="16" fill="#35c08a" ${st_}/><circle cx="72" cy="57" r="8" fill="#ffd23f"/><circle cx="128" cy="57" r="8" fill="#ffd23f"/><path d="M66 57h12M122 57h12" stroke="${K}" stroke-width="4"/><path d="M80 84q20 14 40 0" fill="none" ${st_}/><path d="M52 112q-20 2-24 14M148 112q20 2 24 14" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`},
 {n:'穿山甲',k:'動物',f:'身上有鱗片，遇到危險會捲成一顆球。',a:sky('#ffe3b3','#a5784a')+`<path d="M34 118Q28 58 96 52Q152 50 160 92Q176 104 192 128Q150 132 130 118Z" fill="#a9825a" ${st_}/>${[[70,72],[94,66],[118,68],[60,90],[84,88],[108,88],[132,90],[74,106],[98,106],[122,106],[150,108]].map(p=>`<path d="M${p[0]-11} ${p[1]-5}q11-9 22 0l-11 14Z" fill="#c9a274" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>`).join('')}<path d="M46 100Q24 96 8 116Q26 128 50 118Z" fill="#e3c39b" ${st_}/><circle cx="34" cy="107" r="3.500" fill="${K}"/><path d="M62 118v12M112 118v12" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`},
 {n:'臺灣獼猴',k:'動物',f:'臺灣特有種。看到牠們時，不要餵食。',a:sky('#cfeac0','#5ea55d')+`<path d="M58 150Q58 104 100 104T142 150Z" fill="#8d7a66" ${st_}/><circle cx="52" cy="66" r="15" fill="#e9bfa0" ${st_}/><circle cx="148" cy="66" r="15" fill="#e9bfa0" ${st_}/><circle cx="100" cy="66" r="46" fill="#8d7a66" ${st_}/><path d="M66 66Q66 44 84 48Q100 54 116 48Q134 44 134 66Q136 100 100 102Q64 100 66 66Z" fill="#f2cdb0" ${st_}/>${face(100,68,15)}<path d="M150 122q30-8 24-44" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`},
-{n:'珍奶大胃王',k:'關主',f:'臺北夜市的關主。打敗牠以後，變成你的夥伴。',a:`<rect width="200" height="150" fill="#3a2f7a"/><path d="M100 75L0 20V0H40ZM100 75L160 0H200V24ZM100 75L200 120V150H160ZM100 75L40 150H0V116Z" fill="#5a4bab"/><svg x="38" y="6" width="124" height="142" viewBox="0 0 240 270">${BOSS(0).replace(/<\/?svg[^>]*>/g,'')}</svg>`}];
+{n:'珍奶大胃王',k:'關主',f:'臺中夜市的關主。打敗牠以後，變成你的夥伴。',a:`<rect width="200" height="150" fill="#3a2f7a"/><path d="M100 75L0 20V0H40ZM100 75L160 0H200V24ZM100 75L200 120V150H160ZM100 75L40 150H0V116Z" fill="#5a4bab"/><svg x="38" y="6" width="124" height="142" viewBox="0 0 240 270">${BOSS(0).replace(/<\/?svg[^>]*>/g,'')}</svg>`}];
 const BOSSC=12;
 const cardH=(i,s,big)=>`<span class="cd k${CARD[i].k==='關主'?'b':''}${s>=3?' gold':''}${big?' big':''}"><span class="cp"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CARD[i].a}</svg></span><b>${CARD[i].n}</b><small>${CARD[i].k}　<i>${'★'.repeat(s)}${'☆'.repeat(Math.max(0,3-s))}</i></small>${big?`<em>${CARD[i].f}</em>`:''}</span>`;
 /* ---------- 夜市攤位（200 × 210）：lit＝亮燈 ---------- */
@@ -750,21 +751,24 @@ const NIGHT=`<svg class="night" viewBox="0 0 1000 500" preserveAspectRatio="xMid
 /* ---------- 其他五站：店面、背景、關主、卡片 ---------- */
 const SHOP=['霓虹燈牌','地瓜球攤','三角旗攤','雞蛋糕攤','湯頭麵攤','手搖飲料攤','圍巾髮圈攤'];
 const STA=[
-{n:'臺北夜市',go:'夜市',b:'珍奶大胃王',s:SHOP},
-{n:'臺中鐵道',go:'車站',b:'火車頭大王',s:['自行車租借站','來回車票亭','玩具車店','相約咖啡亭','跑步用品店','遊船碼頭']},
-{n:'臺南古城',go:'古城',b:'糕餅大王',s:['磚塊行','三角飯糰店','罐頭店','甜甜圈店','禮盒店','燈籠店']},
-{n:'高雄港邊',go:'港邊',b:'貨櫃大王',s:['飲料店','糖果店','撲滿店','文具店','皮包店','球鞋店','鮮奶舖']},
-{n:'臺東熱氣球',go:'熱氣球廣場',b:'熱氣球大王',s:['蛋糕店','棒棒糖店','相片館','雞兔農場','早餐店','疊杯店']},
-{n:'花蓮市集',go:'市集',b:'麻糬大王',s:['糕餅店','披薩店','存錢店','零食店','統計看板','抽獎攤']}];
+{n:'臺中夜市',go:'夜市',b:'珍奶大胃王',s:SHOP},
+{n:'臺北鐵道',go:'車站',b:'火車頭大王',s:['自行車租借站','來回車票亭','玩具車店','相約咖啡亭','跑步用品店','遊船碼頭']},
+{n:'花蓮市集',go:'市集',b:'麻糬大王',s:['磚塊行','三角飯糰店','罐頭店','甜甜圈店','禮盒店','燈籠店']},
+{n:'臺東熱氣球',go:'熱氣球廣場',b:'熱氣球大王',s:['飲料店','糖果店','撲滿店','文具店','皮包店','球鞋店','鮮奶舖']},
+{n:'高雄港邊',go:'港邊',b:'貨櫃大王',s:['蛋糕店','棒棒糖店','相片館','雞兔農場','早餐店','疊杯店']},
+{n:'臺南古城',go:'古城',b:'糕餅大王',s:['糕餅店','披薩店','存錢店','零食店','統計看板','抽獎攤']}];
+/* 背景和關主的圖照原來畫的順序放，這裡對應到每一站 */
+const ART=[0,1,5,4,3,2];
 const EMS=(a,b)=>em(76,116,a,40)+em(124,116,b||a,40);
 const FOODS=[FOOD,[EMS('🚲'),EMS('🎫','🚆'),EMS('🚗','🚙'),EMS('☕','🍰'),EMS('👟','🏃'),EMS('⛵','🌊')],[EMS('🧱'),EMS('🍙'),EMS('🥫'),EMS('🍩'),EMS('🎁'),EMS('🏮')],[EMS('🥤','🍵'),EMS('🍬'),EMS('🐷','💰'),EMS('✏️','📏'),EMS('👜','👗'),EMS('👟'),EMS('🥛','🐄')],[EMS('🎂'),EMS('🍭'),EMS('📷','👨‍👧'),EMS('🐔','🐰'),EMS('🍔','🥚'),EMS('🥤')],[EMS('🍪','🎁'),EMS('🍕'),EMS('💰','👛'),EMS('🍿','🍫'),EMS('📊','📈'),EMS('🎡','🎁')]];
 const bg_=(sky,land,inner,stars)=>`<svg class="night" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1000" height="500" fill="${sky}"/>${(stars||[[90,70],[210,40],[330,90],[470,46],[600,84],[730,38],[960,150],[40,160]]).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff"/>`).join('')}<circle cx="890" cy="76" r="30" fill="#ffe9a8"/>${inner}<path d="M0 420H1000V500H0Z" fill="${land}"/></svg>`;
-const BG=[NIGHT,
+const BG_=[NIGHT,
  bg_('#1d4a63','#123247',`<path d="M0 260L160 170L300 250L470 150L640 250L800 180L1000 270V420H0Z" fill="#183d53"/><path d="M0 330H1000V350H0ZM60 350v80M200 350v80M340 350v80M480 350v80M620 350v80M760 350v80M900 350v80" fill="#123247" stroke="#123247" stroke-width="22"/><path d="M180 286h170q34 0 34 40H180Z M400 286h150v40H400Z M566 286h150v40H566Z" fill="#2b6d86"/>${[200,240,280,420,460,500,586,626,666].map(x=>`<rect x="${x}" y="296" width="24" height="16" fill="#ffd98a"/>`).join('')}`),
  bg_('#57294a','#3b1933',`<path d="M120 420V300H60Q110 280 130 240H470Q490 280 540 300H480V420Z" fill="#421d39"/><path d="M190 240V190H150Q180 176 196 150H404Q420 176 450 190H410V240Z" fill="#4d2342"/><path d="M640 420V330H600Q630 316 646 290H854Q870 316 900 330H860V420Z" fill="#421d39"/>${[[210,320],[290,320],[370,320],[700,350],[780,350]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="26" height="40" rx="12" fill="#e8a24c"/>`).join('')}`),
  bg_('#163d6e','#0e2a50',`<path d="M120 400V180H140V400M120 190H330M330 190v60M250 190v40M560 400V150H582V400M560 160H800M700 160v70" fill="none" stroke="#0f2f59" stroke-width="16"/><path d="M0 380H420L390 430H30Z" fill="#0f2f59"/>${[[50,340,'#a3432f'],[120,340,'#b98426'],[190,340,'#2f7a6d'],[260,340,'#a3432f'],[85,302,'#2f7a6d'],[155,302,'#b98426']].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="66" height="36" fill="${p[2]}"/>`).join('')}<path d="M760 420V250l26-34 26 34V420Z" fill="#23558c"/><circle cx="786" cy="262" r="12" fill="#ffd98a"/>`),
  bg_('#3b2f6e','#2a5a4c',`${[[170,170,1.2,'#b0503f'],[430,110,.8,'#b98426'],[640,190,1,'#2f7a6d'],[800,140,.6,'#8a4a8f']].map(p=>`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]})"><path d="M0-80C60-80 76-20 50 20L18 64H-18L-50 20C-76-20-60-80 0-80Z" fill="${p[3]}"/><path d="M0-80C22-60 24 20 8 64H-8C-24 20-22-60 0-80Z" fill="#fff" opacity=".35"/><rect x="-14" y="76" width="28" height="22" fill="#6b4a34"/></g>`).join('')}<path d="M0 380L200 290L420 370L640 280L860 360L1000 310V430H0Z" fill="#244f48"/>`),
  bg_('#1b4a4c','#0f3b57',`<path d="M0 400L120 210L220 300L360 130L500 290L620 190L760 330L900 230L1000 320V430H0Z" fill="#163c3c"/><path d="M360 130L330 190L352 184L372 210L392 176L404 184Z" fill="#cfe3df" opacity=".6"/><path d="M0 440q40-16 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0" fill="none" stroke="#3b7fa0" stroke-width="6"/>`)];
+const BG=ART.map(i=>BG_[i]);
 /* 關主 */
 const FACEB=h=>h?'<path d="M80 108l22 16M102 108l-22 16M138 108l22 16M160 108l-22 16" stroke="#23203a" stroke-width="7" stroke-linecap="round"/><ellipse cx="120" cy="150" rx="15" ry="11" fill="#23203a"/>':'<ellipse cx="92" cy="118" rx="17" ry="19" fill="#fff"/><ellipse cx="148" cy="118" rx="17" ry="19" fill="#fff"/><circle cx="97" cy="121" r="8.500" fill="#23203a"/><circle cx="143" cy="121" r="8.500" fill="#23203a"/><path d="M70 94l36 10M170 94l-36 10" stroke="#23203a" stroke-width="7" stroke-linecap="round"/><path d="M90 146Q120 172 150 146" fill="none" stroke="#23203a" stroke-width="7" stroke-linecap="round"/>';
 const ks=`stroke="${K}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`;
@@ -774,11 +778,12 @@ const BODY=[0,
  `<rect x="44" y="70" width="152" height="172" rx="8" fill="#e2733a" ${ks}/><path d="M62 74V238M84 190V238M106 190V238M128 190V238M150 190V238M178 74V238" stroke="#b9541f" stroke-width="7"/><path d="M44 184H196" ${ks}/><rect x="70" y="84" width="100" height="92" rx="10" fill="#f5a56f"/>`,
  `<path d="M84 196L96 226H144L156 196" fill="none" ${ks}/><path d="M92 224h56v32H92Z" fill="#a8693a" ${ks}/><circle cx="120" cy="124" r="84" fill="#e2503f" ${ks}/><path d="M120 40C70 60 60 180 96 204M120 40C170 60 180 180 144 204" fill="none" stroke="#ffd23f" stroke-width="16"/><circle cx="120" cy="124" r="84" fill="none" ${ks}/><ellipse cx="120" cy="130" rx="62" ry="50" fill="#ffb59c"/>`,
  `<path d="M36 214C24 130 60 62 120 62S216 130 204 214C200 250 40 250 36 214Z" fill="#fbe3ea" ${ks}/>${[[70,190],[96,216],[130,200],[164,214],[178,180],[62,150],[180,146]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#d98aa0"/>`).join('')}`];
-const BOSSX=(u,h)=>u===0?BOSS(h):`<svg viewBox="0 0 240 270" aria-hidden="true"><ellipse cx="120" cy="260" rx="76" ry="8" fill="#000" opacity=".2"/><path d="M54 150Q24 148 18 118M186 150Q216 148 222 118" fill="none" stroke="#23203a" stroke-width="7" stroke-linecap="round"/><circle cx="17" cy="112" r="10" fill="#ffd8b0" stroke="#23203a" stroke-width="5"/><circle cx="223" cy="112" r="10" fill="#ffd8b0" stroke="#23203a" stroke-width="5"/>${BODY[u]}<g transform="translate(0 ${[0,0,6,-1,4,10][u]})"><path d="M76 56L70 22l26 20L120 14l24 28 26-20-6 34Z" fill="#ffd23f" stroke="#23203a" stroke-width="5" stroke-linejoin="round" transform="translate(0 ${[0,8,2,14,-8,10][u]})"/></g>${FACEB(h)}</svg>`;
+const BOSSA=(u,h)=>u===0?BOSS(h):`<svg viewBox="0 0 240 270" aria-hidden="true"><ellipse cx="120" cy="260" rx="76" ry="8" fill="#000" opacity=".2"/><path d="M54 150Q24 148 18 118M186 150Q216 148 222 118" fill="none" stroke="#23203a" stroke-width="7" stroke-linecap="round"/><circle cx="17" cy="112" r="10" fill="#ffd8b0" stroke="#23203a" stroke-width="5"/><circle cx="223" cy="112" r="10" fill="#ffd8b0" stroke="#23203a" stroke-width="5"/>${BODY[u]}<g transform="translate(0 ${[0,0,6,-1,4,10][u]})"><path d="M76 56L70 22l26 20L120 14l24 28 26-20-6 34Z" fill="#ffd23f" stroke="#23203a" stroke-width="5" stroke-linejoin="round" transform="translate(0 ${[0,8,2,14,-8,10][u]})"/></g>${FACEB(h)}</svg>`;
+const BOSSX=(u,h)=>BOSSA(ART[u],h);
 /* 卡片（每站 6 張＋關主 1 張） */
 const p_=(d,c,w)=>`<path d="${d}" fill="${c||'none'}" stroke="${K}" stroke-width="${w||4}" stroke-linejoin="round" stroke-linecap="round"/>`,l_=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`,f_=(d,c)=>`<path d="${d}" fill="${c}"/>`,c_=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${K}" stroke-width="4"/>`,o_=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,e_=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${K}" stroke-width="4"/>`,b_=c=>`<rect width="200" height="150" fill="${c}"/>`;
 const wav=(y,c)=>l_(`M0 ${y}q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0`,c,4),tri3=(x,y,s,c)=>p_(`M${x} ${y-s}L${x+s*.8} ${y}H${x-s*.8}Z`,c);
-const bossCard=(u,c,d)=>`<rect width="200" height="150" fill="${c}"/><path d="M100 75L0 20V0H40ZM100 75L160 0H200V24ZM100 75L200 120V150H160ZM100 75L40 150H0V116Z" fill="${d}"/><svg x="38" y="4" width="124" height="144" viewBox="0 0 240 270">${BOSSX(u,0).replace(/<\/?svg[^>]*>/g,'')}</svg>`;
+const bossCard=(u,c,d)=>`<rect width="200" height="150" fill="${c}"/><path d="M100 75L0 20V0H40ZM100 75L160 0H200V24ZM100 75L200 120V150H160ZM100 75L40 150H0V116Z" fill="${d}"/><svg x="38" y="4" width="124" height="144" viewBox="0 0 240 270">${BOSSA(u,0).replace(/<\/?svg[^>]*>/g,'')}</svg>`;
 CARD.push(
 {n:'高美濕地',k:'景點',f:'可以看到大風車和夕陽，還有很多小螃蟹。',a:b_('#ffb47a')+o_(150,70,20,'#fff0b8')+f_('M0 92H200V150H0Z','#d98a6a')+wav(108,'#ffd9b0')+wav(128,'#ffd9b0')+[[40,30,1],[88,44,.75]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})">${p_('M-3 4L-5 70H5L3 4Z','#fff',3)}${[0,120,240].map(a=>`<path d="M0 0Q8-14 0-32Q-6-14 0 0Z" fill="#fff" stroke="${K}" stroke-width="3" transform="rotate(${a})"/>`).join('')}${o_(0,0,4,K)}</g>`).join('')+e_(140,128,15,10,'#e2503f')+l_('M124 122l-8-8M156 122l8-8',K)+o_(135,125,2.5,K)+o_(145,125,2.5,K)},
 {n:'湖心亭',k:'景點',f:'臺中公園裡，蓋在湖中央的雙併涼亭。',a:sky('#bfe6f5','#6fb36c')+f_('M0 104H200V150H0Z','#5aa9d6')+wav(122,'#d5effa')+wav(138,'#d5effa')+[58,112].map(x=>p_(`M${x-22} 66V108M${x+22} 66V108`)+p_(`M${x-34} 68L${x} 28L${x+34} 68Z`,'#e2673f')+o_(x,26,5,'#ffd23f')).join('')+p_('M24 104H146V114H24Z','#f0d6ae')+p_('M146 109H196',0,6)},
@@ -786,7 +791,7 @@ CARD.push(
 {n:'太陽餅',k:'美食',f:'外皮一層一層酥酥的，裡面包麥芽糖。',a:b_('#ffd98a')+e_(100,112,80,24,'#fff')+c_(100,78,46,'#f0b860')+l_('M100 44a34 34 0 0 1 34 34M100 112a34 34 0 0 1-34-34M100 58a20 20 0 0 1 20 20M100 98a20 20 0 0 1-20-20','#c98435',4)+o_(100,78,9,'#e2503f')},
 {n:'石虎',k:'動物',f:'臺灣現在唯一的野生貓科動物，耳朵後面有白斑。',a:sky('#e6f0c4','#7fae5c')+p_('M56 150Q54 108 100 108T144 150Z','#c99a5c')+p_('M60 52L56 14L88 34M140 52L144 14L112 34','#c99a5c')+c_(100,70,46,'#d9ac6c')+l_('M88 28V48M112 28V48',K,5)+l_('M88 30V50M112 30V50','#fff',2)+[[66,82],[134,82],[72,60],[128,60]].map(q=>e_(q[0],q[1],5,4,'#7a5232')).join('')+e_(100,90,20,13,'#fff')+c_(82,68,8,'#ffe27a')+c_(118,68,8,'#ffe27a')+o_(82,68,3.5,K)+o_(118,68,3.5,K)+f_('M94 82h12l-6 8Z','#d96a6a')+l_('M100 90v5M50 88l-18-4M50 96l-18 2M150 88l18-4M150 96l18 2',K,3)},
 {n:'櫻花鉤吻鮭',k:'動物',f:'臺灣的國寶魚，只住在很冷又乾淨的溪水裡。',a:b_('#8fd0ec')+wav(24,'#d5effa')+wav(44,'#d5effa')+e_(40,140,40,14,'#8a8f98')+e_(150,144,56,14,'#a3a9b3')+p_('M150 84L190 58V112Z','#e8a0a8')+p_('M20 84Q60 44 110 56T162 84Q140 112 96 112T20 84Z','#b9c9b0')+p_('M84 54L96 34L118 56Z','#e8a0a8')+f_('M34 92Q80 112 146 94Q110 110 90 110T34 92Z','#f7d7c8')+[60,78,96,114,132].map(x=>e_(x,82,4,9,'#6d8a72')).join('')+c_(42,78,6,'#fff')+o_(42,78,3,K)},
-{n:'火車頭大王',k:'關主',f:'臺中鐵道的關主。打敗牠以後，載你去下一站。',a:bossCard(1,'#1d4a63','#2b6d86')},
+{n:'火車頭大王',k:'關主',f:'臺北鐵道的關主。打敗牠以後，載你去下一站。',a:bossCard(1,'#1d4a63','#2b6d86')},
 {n:'赤崁樓',k:'景點',f:'三百多年前荷蘭人在這裡蓋城堡，叫普羅民遮城。',a:sky('#ffe3b3','#8fae5c')+p_('M20 108H180V140H20Z','#c9744a')+l_('M20 124H180M52 108v16M92 108v16M132 108v16M72 124v16M112 124v16M152 124v16','#8f4a2c',3)+p_('M50 72H150V108H50Z','#fff1d6')+p_('M34 74Q50 68 56 52H144Q150 68 166 74Z','#c23b2c')+p_('M66 34H134V52H66Z','#fff1d6')+p_('M52 36Q64 30 70 16H130Q136 30 148 36Z','#c23b2c')+p_('M90 84H110V108H90Z','#7a3a28')+c_(68,90,7,'#7a3a28')+c_(132,90,7,'#7a3a28')},
 {n:'四草綠色隧道',k:'景點',f:'坐竹筏慢慢划，兩邊的紅樹林像綠色隧道。',a:b_('#2f7a4c')+f_('M30 150Q20 30 100 26T170 150Z','#d8f0b8')+f_('M0 0H200V60Q150 6 100 14T0 60Z','#1f5c38')+f_('M0 110H200V150H0Z','#6fb39a')+wav(134,'#bfe6d2')+p_('M54 112H146L134 128H66Z','#c98b4c')+[78,100,122].map((x,i)=>c_(x,92,9,'#ffd8b0')+p_(`M${x-10} 112q0-12 10-12t10 12Z`,['#e23d33','#ffb52e','#3aa6a0'][i])).join('')+l_('M10 60q14 30 4 60M190 60q-14 30-4 60M34 40q8 20 2 40','#5a3e2a',5)},
 {n:'擔仔麵',k:'美食',f:'小小一碗，上面有肉燥和一隻蝦子。',a:b_('#ffcfa8')+l_('M70 26q-8-10 0-18M100 22q-8-10 0-18M130 26q-8-10 0-18','#fff',5)+p_('M30 70H170Q166 134 128 138H72Q34 134 30 70Z','#fff')+l_('M40 96Q100 112 160 96','#c23b2c',6)+e_(100,70,70,22,'#e8a95c')+l_('M50 70q14-10 28 0t28 0 28 0M56 80q14-8 28 0t28 0','#fff0b8',5)+e_(82,62,20,9,'#8a4a2c')+p_('M112 66Q116 44 138 50Q152 58 142 70Q136 60 126 66Z','#ff8a5c')+l_('M118 72l-8 4','#2f8f5b',6)},
@@ -816,7 +821,7 @@ CARD.push(
 {n:'飛旋海豚',k:'動物',f:'會跳出海面，在空中轉圈圈。花蓮外海看得到。',a:b_('#bfe6f5')+f_('M0 108H200V150H0Z','#2f7fb0')+wav(124,'#bfe6f5')+wav(140,'#bfe6f5')+p_('M38 108Q26 50 84 32Q130 20 160 48L186 54Q188 62 170 64Q150 76 124 66Q80 62 66 112Z','#6d8fae')+f_('M58 110Q66 62 120 64Q150 74 168 62Q140 56 118 58Q64 56 50 108Z','#e6f2fa')+p_('M96 30Q96 8 116 6Q112 20 124 28Z','#5a7a98')+p_('M100 62Q92 84 104 92Q114 78 120 66Z','#5a7a98')+o_(150,50,4,K)+l_('M28 112l-8-12M76 112l10-12M52 116V104','#fff',5)},
 {n:'麻糬大王',k:'關主',f:'花蓮市集的關主。身體軟軟的，怎麼打都不生氣。',a:bossCard(5,'#1b4a4c','#2f7375')});
 /* 每一站的卡片編號 */
-const CSET=[[0,1,2,3,4,5,6,7,8,9,10,11,12]].concat([0,1,2,3,4].map(i=>{return Array.from({length:7},(_,j)=>13+i*7+j)}));
+const r7=(a,b)=>Array.from({length:b-a+1},(_,j)=>a+j),CSET=[r7(13,18).concat([12]),r7(0,11).concat([19]),r7(41,47),r7(34,40),r7(27,33),r7(20,26)];
 const BC=u=>CSET[u][CSET[u].length-1];
 
 /* ---------- 狀態與紀錄（只存在這台平板） ---------- */
@@ -824,6 +829,8 @@ const UNITS=[U1,U2,U3,U4,U5,U6],KEY='g6b-island-v1',VN={a:'一般版',b:'簡化�
 const TEAM=['黑熊','山羊','水鹿','山椒魚','藍鵲','帝雉','石虎','飛鼠','獼猴','雲豹','穿山甲','樹蛙'],FACE=['🐻','🐐','🦌','🦎','🐦','🐓','🐱','🐿️','🐒','🐆','🦔','🐸'];
 let DB={cur:'',v:'a',open:false,nocalc:false,sfx:true,read:false,P:{}},canSave=true;
 try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&o.P)DB=o}}catch(e){canSave=false}
+/* 2027-01 改成從臺中出發：單元 3～6 換了關主，已經打敗關主的學生，關主卡跟著單元換過去 */
+if(DB.rt!==2){Object.keys(DB.P).forEach(k=>{const C=DB.P[k].C||{};[[26,47],[33,40]].forEach(x=>{const a=C[x[0]],b=C[x[1]];if(b)C[x[0]]=b;else delete C[x[0]];if(a)C[x[1]]=a;else delete C[x[1]]})});DB.rt=2}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));canSave=true}catch(e){canSave=false}};
 {const m=location.search.match(/[?&]v=([ab])/);if(m){DB.v=m[1];if(DB.cur.charAt(0)!==m[1])DB.cur=''}}
 /* S 各重點、T 關主挑戰、G 練過後續、L 每題紀錄、C 卡片（編號→星數）、D 還能翻幾張、J 已送過「學會」獎勵的重點 */
@@ -874,7 +881,7 @@ const bestCards=(p,L)=>L.filter(i=>p.C[i]).concat(L.filter(i=>!p.C[i]));
 function map(){if(!DB.cur)return go('who');const p=me(),g=got(p);if(MU<0||!uOpen(p,MU))MU=hereU(p);const u=MU,A=STA[u],U=UNITS[u],f=flagged(p,u),won=UNITS.filter((x,i)=>flagged(p,i)).length;let run=0;while(run<UNITS.length&&flagged(p,run))run++;
   head(`115B-6K　環島大冒險<small>${VN[ver()]}</small>`,'');
   const all=ALL.filter(k=>{const s=status(p.S[k]);return s===1||s===2}),wk=keysOf(u).filter(k=>all.indexOf(k)>=0).sort((a,b)=>status(p.S[a])-status(p.S[b])||p.S[a].o-p.S[b].o),lit=keysOf(u).filter(k=>p.S[k]&&p.S[k].rd).length,done=keysOf(u).some(k=>p.S[k]&&p.S[k].n);
-  show('map',`<section class="isl"><div class="iw">${TWMAP(run)}${STOP.map((s,i)=>{const q=XY([s[1],s[2]]),o=uOpen(p,i),w=flagged(p,i);return `<button class="stp${o?w?' won':' op':' soon'}${i===u?' now':''}${i===1||i===2||i===3?' lf':''}" data-u="${i}" ${o?'':'disabled'} ${i===u?'aria-current="true"':''} style="left:${q[0]/4.4}%;top:${q[1]/6.68}%"><i>${o?w?'★':i+1:LOCK}</i><span><b>${s[0]}</b><small>單元 ${i+1}</small></span></button>`}).join('')}</div></section>
+  show('map',`<section class="isl"><div class="iw">${TWMAP(run)}${STOP.map((s,i)=>{const q=XY([s[1],s[2]]),o=uOpen(p,i),w=flagged(p,i);return `<button class="stp${o?w?' won':' op':' soon'}${i===u?' now':''}${s[4]?' lf':''}" data-u="${i}" ${o?'':'disabled'} ${i===u?'aria-current="true"':''} style="left:${q[0]/4.4}%;top:${q[1]/6.68}%"><i>${o?w?'★':i+1:LOCK}</i><span><b>${s[0]}</b><small>單元 ${i+1}</small></span></button>`}).join('')}</div></section>
   <section class="mr"><div class="tk"><em>第 ${u+1} 站　單元 ${U.no}</em><h2>${A.n}</h2><p>${U.name}</p><div class="lamps">${A.s.map((x,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}<span>亮燈 ${lit} / ${A.s.length}</span></div>
    <p class="nx">${won===UNITS.length?'環島完成，六個關主都打敗了！可以再練習，把卡片升級成閃卡。':f?`打敗${A.b}了！點地圖，去下一站。`:wk.length?`先練還不熟的：${wk.slice(0,2).map(k=>SKL(k).t).join('、')}`:done?'繼續去下一家店。':'從第一家店開始。'}</p>
    <div class="acts"><button class="btn go" id="st">${done?`回到${A.go}`:'出發'}</button>${all.length||won?'<button class="btn w" id="fu">練還不熟的</button>':''}${p.D?`<button class="btn y" id="dr">翻卡片（${p.D}）</button>`:''}</div></div>
