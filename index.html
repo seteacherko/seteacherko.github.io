@@ -98,7 +98,11 @@ main{max-width:1100px;margin:0 auto;padding:1.4rem 16px 3rem}
 .fold[open] summary svg{transform:rotate(-90deg)}
 .fold .drills{padding-bottom:1rem}
 .help{border-top:1px solid var(--line);padding-top:.8rem;font-size:.75rem;color:var(--mute)}
-@media (max-width:640px){html{font-size:18px}.top h1{font-size:1.35rem}.grades{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr 1fr;grid-gap:1rem}
+.duo .card-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:8rem;font-size:1.8rem}
+.duo .card-head small{font-family:var(--body,inherit);font-size:.95rem;font-weight:400;margin-top:.2rem}
+.duo .unit{text-align:center}.duo .two{max-width:none;margin-top:auto;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))}
+@media (max-width:640px){.duo{grid-template-columns:1fr}.duo .card-head{min-height:6rem}html{font-size:18px}.top h1{font-size:1.35rem}.grades{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -152,14 +156,16 @@ var MATERIALS=[
   {subject:'math',grade:'6上',group:'interactive',title:'圓面積與扇形面積',path:'g6a-circle-area/',ready:true},
   {subject:'math',grade:'6上',group:'interactive',title:'認識速率',path:'g6a-speed/',ready:true},
   {subject:'math',grade:'6上',group:'interactive',title:'放大圖、縮圖與比例尺',path:'g6a-scale/',ready:true},
-  {subject:'math',grade:'6下',title:'六下數學小步走',path:'math-g6b/',key:'math6b-v1',ready:true},
-  {subject:'math',grade:'6下',group:'concept',title:'115B-6K 環島大冒險',tags:['單元 1～6・習作複習'],path:'g6b-island/',ready:true}
+  {subject:'math',grade:'6下',title:'六下數學小步走',door:'數學小步走',path:'math-g6b/',key:'math6b-v1',ready:true},
+  {subject:'math',grade:'6下',group:'concept',title:'115B-6K 環島大冒險',door:'環島大冒險',tags:['單元 1～6・習作複習'],path:'g6b-island/',ready:true}
 ];
 var SPECIAL=[
   {title:'注意力啟動站',path:'focus-start/',icon:'啟',color:'#5B1C46'},
   {title:'構音冒險島',path:'articulation/',icon:'音',color:'#B8400C'},
   {title:'構音問題評估（老師用）',path:'articulation/assess.html',icon:'師',color:'#0E6E66'}
 ];
+/* 這些學期不分大項，一進去就直接看到每一份教材的入口；door 是入口上的名稱 */
+var DIRECT=['6b'];
 /* ========================= */
 /* 把上面的寫法整理成程式用的格式：id 是 '6a'（六上）、'6b'（六下） */
 MATERIALS=MATERIALS.filter(function(m){return m.ready;}).map(function(m){
@@ -204,17 +210,25 @@ function stepCard(m){
 }
 function card(m){return '<a class="card" href="'+BASE+m.path+'"><div class="card-head">'+m.title+'</div><div class="card-body">'+(m.unit?'<p class="unit">'+m.unit+'</p>':'')+'<span class="go">開始'+ARROW+'</span></div></a>';}
 
+/* 直接入口：整張卡片一個主要按鈕；有進度的教材多一個「評量」 */
+function entry(m){
+  var c=CATS.filter(function(x){return x.id===m.cat;})[0],s=sumOf(m),u=BASE+m.path;
+  return '<div class="card" style="--c:'+c.color+'"><a class="card-head" href="'+u+'">'+(m.door||m.title)+'<small>'+(m.key?c.note:c.name)+'</small></a><div class="card-body"><p class="unit">'+(m.key?(s?'★ '+(s.stars||0)+'　完成 '+s.pct+'%':'還沒開始'):m.unit)+'</p>'+
+    '<div class="two"><a class="go" href="'+u+'">'+(m.key?'學習':'開始')+ARROW+'</a>'+(m.key?'<a class="go go-alt" href="'+u+'#progress">評量'+ARROW+'</a>':'')+'</div></div></div>';
+}
+
 function gradePage(g,sem,want){
-  var id=g.n+sem,list=of(id),name=g.short+(sem==='a'?'上':'下');
+  var id=g.n+sem,list=of(id),direct=DIRECT.indexOf(id)>=0,name=g.short+(sem==='a'?'上':'下');
   var cats=CATS.filter(function(c){return list.some(function(m){return m.cat===c.id;});});
   var pick=want||store('portal-cat-'+id),cur=cats.filter(function(c){return c.id===pick;})[0]||cats[0];
   if(want)store('portal-cat-'+id,cur.id);
   document.title=name+'數學';
   $('top').innerHTML='<a class="back" href="#'+sem+'">'+BACK+'換年級</a><h1>'+name+'數學</h1>';
   var h='';
-  if(cats.length>1)h+='<nav class="cats" aria-label="教材種類">'+cats.map(function(c){return '<a class="cat" data-cat="'+c.id+'" style="--c:'+c.color+'" href="#'+id+'/'+c.id+'"'+(c===cur?' aria-current="true"':'')+'><b>'+c.name+'</b><small>'+c.note+'</small></a>';}).join('')+'</nav>';
+  if(direct)h+='<section class="shelf duo">'+list.map(entry).join('')+'</section>';
+  else if(cats.length>1)h+='<nav class="cats" aria-label="教材種類">'+cats.map(function(c){return '<a class="cat" data-cat="'+c.id+'" style="--c:'+c.color+'" href="#'+id+'/'+c.id+'"'+(c===cur?' aria-current="true"':'')+'><b>'+c.name+'</b><small>'+c.note+'</small></a>';}).join('')+'</nav>';
   var items=list.filter(function(m){return m.cat===cur.id;}),big=items.filter(function(m){return m.key;}),small=items.filter(function(m){return !m.key;});
-  h+='<section class="shelf" style="--c:'+cur.color+'">'+big.map(stepCard).join('')+(small.length?'<div class="cards'+(big.length?' extra':'')+'">'+small.map(card).join('')+'</div>':'')+'</section>';
+  if(!direct)h+='<section class="shelf" style="--c:'+cur.color+'">'+big.map(stepCard).join('')+(small.length?'<div class="cards'+(big.length?' extra':'')+'">'+small.map(card).join('')+'</div>':'')+'</section>';
   /* 九九乘法的紀錄存在各年級上學期的教材裡，上下學期都連到同一處，紀錄才會接續 */
   h+='<section class="shelf"><h2>計算練功房</h2><div class="drills">'+
     drill('×','乘法練功坊','#2F6FB8','math-g'+g.n+'a/#times')+drill('±','加減特訓站','#1B7680','MATH-ADDSUB/')+
