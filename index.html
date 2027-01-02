@@ -102,6 +102,8 @@ main{max-width:1100px;margin:0 auto;padding:1.4rem 16px 3rem}
 .duo .card-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:8rem;font-size:1.8rem}
 .duo .card-head small{font-family:var(--body,inherit);font-size:.95rem;font-weight:400;margin-top:.2rem}
 .duo .unit{text-align:center}.duo .two{max-width:none;margin-top:auto;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))}
+@media (min-width:641px){.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio .card-head{font-size:1.6rem}}
+@media (min-width:641px) and (max-width:1000px){.trio .card-head{font-size:1.3rem;padding:.75rem .5rem}}
 @media (max-width:640px){.duo{grid-template-columns:1fr}.duo .card-head{min-height:6rem}html{font-size:18px}.top h1{font-size:1.35rem}.grades{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -144,9 +146,9 @@ var MATERIALS=[
   {subject:'math',grade:'5上',group:'concept',title:'面積變形魔法',tags:['單元 8・面積'],path:'area-magic/',ready:true},
   {subject:'math',grade:'5上',group:'concept',title:'動物村的分數大冒險',tags:['單元 9・乘以幾分之一'],path:'fraction-village/',ready:true},
   {subject:'math',grade:'5上',group:'concept',title:'尋找隱藏的扇形',tags:['扇形・圓心角'],path:'sector-hunt/',ready:true},
-  {subject:'math',grade:'5下',group:'concept',title:'115B-5H 點亮數學小鎮 A組',tags:['單元 1～10・習作複習闖關'],path:'g5b-town/',ready:true},
-  {subject:'math',grade:'5下',group:'interactive',title:'5B 數學小步走 B組',tags:['單元 1～10'],path:'g5b-interactive/',ready:true},
-  {subject:'math',grade:'5下',group:'interactive',title:'5B 數學概念互動教材',tags:['單元 1～10・老師帶全班上課用'],path:'g5b-concept/',ready:true},
+  {subject:'math',grade:'5下',group:'concept',title:'115B-5H 點亮數學小鎮 A組',door:'115B-5H<br>點亮數學小鎮 A組',tags:['單元 1～10・習作複習闖關'],path:'g5b-town/',ready:true},
+  {subject:'math',grade:'5下',group:'interactive',title:'5B 數學小步走 B組',door:'5B<br>數學小步走 B組',tags:['單元 1～10'],path:'g5b-interactive/',ready:true},
+  {subject:'math',grade:'5下',group:'interactive',title:'5B 數學概念互動教材',door:'5B<br>數學概念互動教材',tags:['單元 1～10・老師帶全班上課用'],path:'g5b-concept/',color:'#1D6F8F',ready:true},
   {subject:'math',grade:'6上',title:'六上數學小步走',path:'math-g6a/',key:'math6a-v1',ready:true},
   {subject:'math',grade:'6上',group:'concept',title:'圓滾一圈有多長？',tags:['單元 6・圓周長與扇形周長'],path:'circle-roll/',ready:true},
   {subject:'math',grade:'6上',group:'concept',title:'圓形變長方形！',tags:['單元 7・圓面積與扇形面積'],path:'circle-cut/',ready:true},
@@ -164,8 +166,8 @@ var SPECIAL=[
   {title:'構音冒險島',path:'articulation/',icon:'音',color:'#B8400C'},
   {title:'構音問題評估（老師用）',path:'articulation/assess.html',icon:'師',color:'#0E6E66'}
 ];
-/* 這些學期不分大項，一進去就直接看到每一份教材的入口；door 是入口上的名稱 */
-var DIRECT=['6b'];
+/* 這些學期不分大項，一進去就直接看到每一份教材的入口；door 是入口上的名稱，color 是入口的顏色（不寫就用大項的顏色） */
+var DIRECT=['5b','6b'];
 /* ========================= */
 /* 把上面的寫法整理成程式用的格式：id 是 '6a'（六上）、'6b'（六下） */
 MATERIALS=MATERIALS.filter(function(m){return m.ready;}).map(function(m){
@@ -213,7 +215,7 @@ function card(m){return '<a class="card" href="'+BASE+m.path+'"><div class="card
 /* 直接入口：整張卡片一個主要按鈕；有進度的教材多一個「評量」 */
 function entry(m){
   var c=CATS.filter(function(x){return x.id===m.cat;})[0],s=sumOf(m),u=BASE+m.path;
-  return '<div class="card" style="--c:'+c.color+'"><a class="card-head" href="'+u+'">'+(m.door||m.title)+'<small>'+(m.key?c.note:c.name)+'</small></a><div class="card-body"><p class="unit">'+(m.key?(s?'★ '+(s.stars||0)+'　完成 '+s.pct+'%':'還沒開始'):m.unit)+'</p>'+
+  return '<div class="card" style="--c:'+(m.color||c.color)+'"><a class="card-head" href="'+u+'">'+(m.door||m.title)+'<small>'+(m.key?c.note:c.name)+'</small></a><div class="card-body"><p class="unit">'+(m.key?(s?'★ '+(s.stars||0)+'　完成 '+s.pct+'%':'還沒開始'):m.unit)+'</p>'+
     '<div class="two"><a class="go" href="'+u+'">'+(m.key?'學習':'開始')+ARROW+'</a>'+(m.key?'<a class="go go-alt" href="'+u+'#progress">評量'+ARROW+'</a>':'')+'</div></div></div>';
 }
 
@@ -225,7 +227,7 @@ function gradePage(g,sem,want){
   document.title=name+'數學';
   $('top').innerHTML='<a class="back" href="#'+sem+'">'+BACK+'換年級</a><h1>'+name+'數學</h1>';
   var h='';
-  if(direct)h+='<section class="shelf duo">'+list.map(entry).join('')+'</section>';
+  if(direct)h+='<section class="shelf duo'+(list.length>2?' trio':'')+'">'+list.map(entry).join('')+'</section>';
   else if(cats.length>1)h+='<nav class="cats" aria-label="教材種類">'+cats.map(function(c){return '<a class="cat" data-cat="'+c.id+'" style="--c:'+c.color+'" href="#'+id+'/'+c.id+'"'+(c===cur?' aria-current="true"':'')+'><b>'+c.name+'</b><small>'+c.note+'</small></a>';}).join('')+'</nav>';
   var items=list.filter(function(m){return m.cat===cur.id;}),big=items.filter(function(m){return m.key;}),small=items.filter(function(m){return !m.key;});
   if(!direct)h+='<section class="shelf" style="--c:'+cur.color+'">'+big.map(stepCard).join('')+(small.length?'<div class="cards'+(big.length?' extra':'')+'">'+small.map(card).join('')+'</div>':'')+'</section>';
