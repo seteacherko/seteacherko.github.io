@@ -324,6 +324,14 @@ table.log td.n{text-align:right}
 .demobox .row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end;margin-top:.8rem}
 @media (max-width:480px){.helpb span{font-size:.85rem}.helpb{padding:.2rem .45rem}}
 .qa .helpb{margin-left:auto}
+
+.grp{margin-bottom:1.2rem}
+.grph{display:flex;align-items:center;gap:.8rem;width:100%;min-height:3.6rem;padding:.6rem 1.2rem;margin-bottom:.9rem;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.grph .arr{width:1.5rem;height:1.5rem;fill:currentColor;transition:transform .2s;flex:none}
+.grph[aria-expanded=true] .arr{transform:rotate(90deg)}
+.grph .gt{font-family:var(--display);font-weight:700;font-size:1.45rem}
+.grph .gs{margin-left:auto;font-weight:700;color:var(--mute)}
+.units[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1657,13 +1665,16 @@ const barHTML=(p,mid,right)=>`<div class="bar" style="--u:${p.color}"><div class
 let L=null;
 const bestOf=u=>(u.parts||[]).reduce((a,p)=>a+(store['s'+p.no]||0),0);
 function leave(){saveOpen();L=null;keyHandler=null;hush();window.scrollTo(0,0);}
+/* 首頁分兩組，可收合：第一次只打開 1～5，之後記住上次的樣子 */
+const grpOpen=g=>store.grp?!!store.grp[g]:g===0;
 function home(){
   leave();setHash('');document.title=SITE_NAME;
   app.innerHTML=`<div class="wrap"><section class="hero"><div class="herotop"><div><h1>${SITE_NAME}</h1><p>五年級下學期・10 個單元${store.name?`・${esc(store.name)}，加油！`:'。點一個單元開始。'}</p></div><span class="toprow">${ON_SITE?`<a class="btn ghost" href="../">${ICON.home}潛能教室</a>`:''}${autoBtn()}<button class="btn ghost" type="button" id="rec">學習紀錄</button></span></div>
    <div class="flow" style="margin-top:0"><span>看動畫</span><i>→</i><span>動手做</span><i>→</i><span>答對才往下</span><i>→</i><span>練習</span></div></section>
-   <div class="units">${BOOK.map((u,i)=>`<button class="unit" type="button" data-u="${i}" ${u.parts?'':'disabled'} style="--u:${u.color||'#7C8A80'}"><span class="top"><span class="no">第 ${u.no} 單元</span></span><span class="nm">${u.name}</span><span class="gl">${u.glyph||''}</span><span class="go">${u.parts?`<span class="stars">${ICON.star.replace('<svg','<svg class="on"')}</span><span>${bestOf(u)} / ${u.parts.length*3}</span><span>開始 ›</span>`:'<span>準備中</span>'}</span></button>`).join('')}</div>
+   ${[[0,5],[5,10]].map(([s,e],g)=>{const open=grpOpen(g);return `<section class="grp"><button class="grph" type="button" data-g="${g}" aria-expanded="${open}" aria-controls="g${g}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z"/></svg><span class="gt">第 ${BOOK[s].no}～${BOOK[e-1].no} 單元</span><span class="gs">${open?'收起':'打開'}</span></button><div class="units" id="g${g}" ${open?'':'hidden'}>${BOOK.slice(s,e).map((u,k)=>{const i=s+k;return `<button class="unit" type="button" data-u="${i}" ${u.parts?'':'disabled'} style="--u:${u.color||'#7C8A80'}"><span class="top"><span class="no">第 ${u.no} 單元</span></span><span class="nm">${u.name}</span><span class="gl">${u.glyph||''}</span><span class="go">${u.parts?`<span class="stars">${ICON.star.replace('<svg','<svg class="on"')}</span><span>${bestOf(u)} / ${u.parts.length*3}</span><span>開始 ›</span>`:'<span>準備中</span>'}</span></button>`;}).join('')}</div></section>`;}).join('')}
    <p class="foot">按喇叭可以再聽一次。進度和學習紀錄存在這台平板上。</p></div>`;
-  $$('[data-u]',app).forEach(b=>b.onclick=()=>unit(+b.dataset.u));$('#rec').onclick=records;bindAuto();
+  $$('[data-u]',app).forEach(b=>b.onclick=()=>unit(+b.dataset.u));
+  $$('.grph',app).forEach(b=>b.onclick=()=>{const g=+b.dataset.g,o=!grpOpen(g);store.grp=[0,1].map(k=>k===g?o:grpOpen(k));save();b.setAttribute('aria-expanded',o);$('.gs',b).textContent=o?'收起':'打開';$('#g'+g).hidden=!o;});$('#rec').onclick=records;bindAuto();
 }
 function unit(bi){
   leave();const u=BOOK[bi];setHash('u'+u.no);document.title=`第 ${u.no} 單元 ${u.name}`;
