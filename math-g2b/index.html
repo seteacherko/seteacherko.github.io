@@ -326,6 +326,9 @@ details.grp>summary::before{content:'▸';color:var(--accent);font-size:1.1rem;t
 details.grp[open]>summary::before{transform:rotate(90deg)}
 .grp-t{font-family:var(--display);font-weight:700;font-size:1.55rem;flex:1}
 .grp-n{color:var(--mute);font-size:.9rem;white-space:nowrap}
+details.grp>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:18px}
+.grp-b{color:var(--accent);font-weight:700;border:2px solid var(--line);border-radius:12px;padding:.25rem .9rem;white-space:nowrap}.grp-b::after{content:'打開'}details.grp[open] .grp-b::after{content:'收起'}
+.grp-t{white-space:nowrap}@media (max-width:560px){.grp-n{display:none}}
 details.grp>.units{padding:0 1.1rem 1.1rem}
 /* 星星集點 */
 :root{--star:#D99A00}
@@ -2579,8 +2582,8 @@ function homeGroups(tile){
   const c=continueTarget();let open=null;try{open=store.grpOpen||null;}catch(e){}
   return GROUPS.map((gr,gi)=>{const [a,b]=gr;const us=[];for(let u=a;u<=b&&u<U.length;u++)us.push(u);
     const pct=Math.round(us.reduce((s,u)=>s+unitPct(u),0)/us.length);
-    const isOpen=(c?c.u>=a&&c.u<=b:gi===0)||(open?open.includes(gi):false);
-    return '<details class="grp" data-g="'+gi+'"'+(isOpen?' open':'')+'><summary><span class="grp-t">第 '+(a+1)+'～'+(b+1)+' 單元</span><span class="grp-n">'+us.length+' 單元・完成 '+pct+'%</span></summary><div class="units">'+us.map(u=>tile(U[u],u)).join('')+'</div></details>';}).join('');
+    const isOpen=open?open.includes(gi):c?c.u>=a&&c.u<=b:gi===0; /* 第一次打開正在學的那一組，之後記住上次收合的樣子 */
+    return '<details class="grp" data-g="'+gi+'"'+(isOpen?' open':'')+'><summary><span class="grp-t">第 '+(a+1)+'～'+(b+1)+' 單元</span><span class="grp-n">'+us.length+' 單元・完成 '+pct+'%</span><span class="grp-b"></span></summary><div class="units">'+us.map(u=>tile(U[u],u)).join('')+'</div></details>';}).join('');
 }
 function bindHome(){
   const sp=document.querySelector('.cont-say');const btn=document.querySelector('.cont-btn');if(sp&&btn)sp.append(sayBtn(btn));
@@ -2605,7 +2608,7 @@ function viewHome(){
     <div><b>我做</b><span>跟著步驟一格一格填</span></div>
     <div><b>我會</b><span>自己做 3 題拿星星</span></div>
   </div>
-  <div class="units">${U.map((un,u)=>{const p=unitPct(u),bb=store.q[u+'b'],ba=store.q[u+'a'];return`
+  ${homeGroups((un,u)=>{const p=unitPct(u),bb=store.q[u+'b'],ba=store.q[u+'a'];return`
     <article class="unit" style="${uvar(u)}">
       <div class="unit-head"><span class="unit-no">${u+1}</span><span class="unit-name">${un.name}</span></div>
       <div class="unit-body">
@@ -2614,7 +2617,7 @@ function viewHome(){
         <div class="bar"><i style="width:${p}%"></i></div>
         <div class="meta"><span>${p===0?'還沒開始':p===100?'全部完成':'完成 '+p+'%'}</span><span>${bb?`評量 ${bb}`:''}</span></div>
         <div class="row"><button class="btn" type="button" data-go="u${u+1}">互動教學</button><button class="btn ghost" type="button" data-go="u${u+1}-quiz">形成性評量</button></div>
-      </div></article>`;}).join('')}${COMING.map(([n,t])=>`<article class="unit" style="--u:var(--mute);opacity:.65"><div class="unit-head"><span class="unit-no">${n}</span><span class="unit-name">${t}</span></div><div class="unit-body"><div class="topics">準備中</div></div></article>`).join('')}</div>
+      </div></article>`;})}
   <p class="note">進度只存在這台平板（或電腦）的瀏覽器裡，下次打開會接著做。右上角「設定」可以開自動朗讀、減敏模式、大字，也可以關掉計算機。每一題旁邊的喇叭按鈕都可以唸題目。</p>`;
   bindGo(V());bindHome();
 }
